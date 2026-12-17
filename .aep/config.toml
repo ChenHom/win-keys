@@ -1,0 +1,21 @@
+schema_version = 1
+cli_version = "5.0.4"
+checks = []
+skill_paths = []
+
+[stores]
+ledger = "project-ledger"
+roadmap = "project-roadmap"
+rules = "project-rules"
+lessons = "lesson-learned"
+designs = "docs/design"
+
+[policy]
+max_parallel = 2
+independent_review = false
+required_checks = []
+protected_paths = [
+    ".aep/",
+    "project-rules/",
+    ".github/",
+]
