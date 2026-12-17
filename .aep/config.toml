@@ -4,9 +4,9 @@ checks = []
 skill_paths = []
 
 [stores]
-ledger = "project-ledger"
-roadmap = "project-roadmap"
-rules = "project-rules"
+ledger = ".project-ledger"
+roadmap = ".project-roadmap"
+rules = ".project-rules"
 lessons = "lesson-learned"
 designs = "docs/design"
 
@@ -16,6 +16,6 @@ independent_review = false
 required_checks = []
 protected_paths = [
     ".aep/",
-    "project-rules/",
+    ".project-rules/",
     ".github/",
 ]
