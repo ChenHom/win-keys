@@ -1,0 +1,35 @@
+schema_version: 1
+kind: story
+id: S-1
+title: 驗證在非作用中螢幕切換 Space 的可行性
+status: integrated
+description: |
+  使用者希望在一台螢幕打字時，用左 Option + 螢幕編號 + 左右方向鍵翻看另一台螢幕的 Space，放開組合鍵後回到原工作視窗。
+  2026-12-17 已在 macOS 27.3 雙螢幕實測完成。保持 SIP 開啟，暫移游標到目標螢幕，合成原生 Control + 方向鍵，放開任一前置鍵後還原游標與前景 App。SkyLight 僅用於最終實驗的狀態讀回。
+  左側 cmux 所在的 Space 6 維持不變。右側單次向右由 189 到 58；第二輪按住左 Option + 2，依序向左、向左、向右，使用者確認看到三次換頁，最後回到 189。兩輪皆還原游標及 cmux 視窗 108。測試程式已退出，暫時授權已撤銷。
+  本次只驗證可行性。常駐工具、快速連按、三螢幕與熱插拔實測不在本次完成範圍。
+refs: []
+paths:
+- docs/design/space-poc
+- docs/poc.md
+- docs/requirements.md
+- README.md
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-17T10:46:00Z
+updated_at: 2026-12-17T10:46:10.716Z
+data:
+  acceptance: 使用者參與實機測試，確認此驗證已完成並要求補登第一個 Story。
+  delivery: import-delivery-18f204b3990653b8-11672-1
+  evidence: docs/design/space-poc/README.md
+  evidence_class: imported_claim
+  legacy_status: done
+  source_commit: 46c9a9ad6d6577edfc59cb3316a6bc1b26a9bdb9

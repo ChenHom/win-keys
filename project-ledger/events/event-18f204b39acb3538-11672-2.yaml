@@ -1,0 +1,48 @@
+schema_version: 1
+kind: event
+id: event-18f204b39acb3538-11672-2
+title: Records updated
+status: recorded
+description: 依使用者要求補登已完成的雙螢幕 Space 切換 POC，核對原提交及實體快捷鍵測試紀錄。
+refs:
+- import-attempt-18f204b398fe7030-11672-0
+- import-delivery-18f204b3990653b8-11672-1
+- S-1
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-17T10:46:10.716Z
+updated_at: 2026-12-17T10:46:10.716Z
+data:
+  recorded_at: 2026-12-17T10:46:10.716Z
+  revisions:
+    S-1: 57ceace9afe581b70955723ad925d7923ba6cbddda2692c5399a923e0362fc1c
+    import-attempt-18f204b398fe7030-11672-0: 626a69934fe70326f8c2378933df25186873a28c918f067637b2881c4e5e320b
+    import-delivery-18f204b3990653b8-11672-1: d88e4d4bf501d329202d33945bf97fd707b7075ccafea3d3438fcebc5d17d066
+  transitions:
+  - after_revision: 626a69934fe70326f8c2378933df25186873a28c918f067637b2881c4e5e320b
+    before_revision: null
+    from: null
+    id: import-attempt-18f204b398fe7030-11672-0
+    kind: attempt
+    to: done
+  - after_revision: d88e4d4bf501d329202d33945bf97fd707b7075ccafea3d3438fcebc5d17d066
+    before_revision: null
+    from: null
+    id: import-delivery-18f204b3990653b8-11672-1
+    kind: delivery
+    to: integrated
+  - after_revision: 57ceace9afe581b70955723ad925d7923ba6cbddda2692c5399a923e0362fc1c
+    before_revision: cdae49df0f341366a998502d2a353280096c03696833b60bb8f63ef9ebeceb86
+    from: imported
+    id: S-1
+    kind: story
+    to: integrated

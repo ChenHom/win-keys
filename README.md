@@ -2,7 +2,7 @@
 
 小型 macOS 常駐工具，用 Windows 使用者熟悉的按鍵開啟 Finder、鎖定畫面，並直接指定要切換 Space 的螢幕。
 
-目前已建立規格與 AEP 專案設定，尚無 Rust 程式或實機結果。下一步直接以 Rust 驗證 P0，跳過 Hammerspoon。
+目前已建立規格與 AEP 專案設定，已有[非作用中螢幕切換實驗](docs/design/space-poc/README.md)，尚未建立常駐程式。
 
 1. 讀 [操作規格](docs/requirements.md)，確認哪些按鍵要攔截、哪些必須放行。
 2. 依 [Rust P0 與驗收方式](docs/poc.md) 先測按鍵判斷，再測多螢幕切換與焦點。
