@@ -54,12 +54,12 @@ brew services info win-keys-probe
 ```
 
 1. 未授權時應有權限提示。用安裝目錄下 plist 的 Label 查詢 `launchctl print gui/$(id -u)/<Label>`，確認僅啟動一次且結束碼為 1。停止後應已卸載。
-2. 由使用者在「系統設定 → 隱私權與安全性 → 輔助使用」只授權 `realpath` 列出的 win-keys。重跑上面的步驟，確認這次服務的路徑、PID、`probe=passed` 與 `tap=active` 一致。只有程序存活或預檢通過都不足以驗收。
+2. 在「系統設定 → 隱私權與安全性」開啟輔助使用權限清單。這台 macOS 27.2.1 英文介面的頁面名稱是 **Device Control and Data Access**。若清單沒有 win-keys，按「＋」，以 ⌘⇧G 前往 `realpath` 所列的檔案，選取它並打開開關。只授權測試用的 win-keys。重跑上面的步驟，確認這次服務的路徑、PID、`probe=passed` 與 `tap=active` 一致。只有程序存活或預檢通過都不足以驗收。
 3. 停止後確認原 PID 已消失，再啟動應以另一個 PID 重現成功。檢查 `~/Library/LaunchAgents` 沒有新增登入啟動項目。記錄環境、執行檔雜湊與實測結果。若無法單獨授權，保留失敗結果，先回報再討論替代方案。
 
 ## 清理
 
-停止測試服務後請使用者移除這次的輔助使用授權。僅清除本次實驗建立的資源。
+停止測試服務後，在同一設定頁選取 win-keys，按「−」移除這次的輔助使用授權。僅清除本次實驗建立的資源。
 
 ```sh
 brew uninstall win-keys-probe
@@ -68,3 +68,22 @@ brew untap local/win-keys-probe
 ```
 
 確認服務、指令與臨時 tap 已消失。移除本次測試日誌與快取，不動其他 Formula。依[完整驗收計畫](../../poc.md) 另行驗收正式安裝、升級、Finder 和鎖定。
+
+## 2026-12-19 實測結果
+
+**單檔服務授權通過。** 使用者確認 Terminal 未獲授權。只開啟測試執行檔的權限後，Homebrew 啟動的服務兩次都成功攔回自己送出的 F20 按下和放開，且停止後可重新啟動。
+
+- 測試版本為 `462517b00e482058879a9e63b1b35c88a48c7a09`，win-keys 0.1.0-dev，Rust 1.93.1。macOS 27.2.1 (26B131)，arm64，Homebrew 7.0.21-166-g45fabad。
+- 安裝路徑為 `/opt/homebrew/Cellar/win-keys-probe/0.1.0-dev/bin/win-keys`，服務標籤為 `sh.brew.win-keys-probe`。已核對 ad hoc 簽章、安裝前後位元組一致，319,024 bytes，SHA-256 為 `9e9677aa3ae88c94cce1afdb6b8e9f4418102d67a361190e0c4cd0e2bab358c8`。
+
+| 操作 | 觀察 |
+| --- | --- |
+| 尚未開啟權限 | PID 16574 顯示 `accessibility=false post=false` 與授權提示。launchd 顯示 `runs = 1`、`last exit code = 1`。之後兩次嘗試（17518、18072）仍遭拒，未送鍵。 |
+| 確認設定頁開關已開啟後執行 | PID 20621 顯示 `accessibility=true post=true`、`probe=passed down+up intercepted`、`tap=active mode=pass-through`。此時同一路徑的前景 doctor 仍回傳 1，顯示 `service=untested`。 |
+| 停止 | `Running: false`、`Loaded: false`，程序消失。 |
+| 再次執行 | PID 21342 再次攔回兩個事件。兩輪的 macOS 權限日誌都將授權對象列為上述實體路徑。兩次上層 PID 都是 1，均未新增登入啟動檔。 |
+| 資源抽樣 | 各有一個程序，啟動後 11 秒及 5 秒分別觀察到 RSS 14,624 KiB 和 14,640 KiB，CPU 均為 0.0%。高於先前 10 MB 記憶體參考值，尚未量測完整快捷鍵版本的長時間用量。 |
+
+這次只測試服務和自身合成的按鍵。未測實體快捷鍵、Finder、鎖定、升級或正式 Formula。事件測試不涉及螢幕排列或實體鍵盤配置。
+
+測後已確認服務停止、原 PID 消失，使用者回報已移除測試授權。已移除測試套件、臨時 tap、Homebrew 對測試 Formula 的信任紀錄、快取與日誌，確認 `win-keys` 指令消失且 `andrew0928/tools` 工作目錄未變更。

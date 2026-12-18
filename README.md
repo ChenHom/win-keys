@@ -2,7 +2,7 @@
 
 小型 macOS 常駐工具，目標是讓 Windows 使用者用熟悉的按鍵開啟 Finder、鎖定畫面，並直接指定要切換 Space 的螢幕。
 
-目前正在驗證[第一階段的單檔服務授權](docs/design/service-probe/README.md)。開發版會放行實體按鍵，尚未啟用 Finder、鎖定或多螢幕快捷鍵。[雙螢幕 Space 實驗](docs/design/space-poc/README.md)有獨立測試紀錄。
+已用臨時 Homebrew Formula 在 Apple Silicon Mac 驗證[單檔服務授權](docs/design/service-probe/README.md)。開發版會放行實體按鍵，尚未啟用 Finder、鎖定或多螢幕快捷鍵。[雙螢幕 Space 實驗](docs/design/space-poc/README.md)有獨立測試紀錄。
 
 ## 在 Apple Silicon Mac 上開發
 
