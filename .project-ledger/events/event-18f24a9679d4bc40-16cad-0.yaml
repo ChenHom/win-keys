@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f24a9679d4bc40-16cad-0
+title: Records updated
+status: recorded
+description: 依 Andrew 指定的三階段開發順序排定優先級
+refs:
+- RM-1
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T08:06:51.423Z
+updated_at: 2026-12-18T08:06:51.423Z
+data:
+  recorded_at: 2026-12-18T08:06:51.423Z
+  revisions:
+    RM-1: a6e0b0742b5d12e2b46ea5c567ae83197ecd5926d0ab352cac4923a2e388e53f
+  transitions:
+  - after_revision: a6e0b0742b5d12e2b46ea5c567ae83197ecd5926d0ab352cac4923a2e388e53f
+    before_revision: 6fd42b375ade120be9ab54b271cc1e0ec0f1c182f954aeee73c1dae62d821908
+    from: pending
+    id: RM-1
+    kind: roadmap
+    to: accepted
