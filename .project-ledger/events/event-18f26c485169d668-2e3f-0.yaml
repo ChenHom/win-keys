@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f26c485169d668-2e3f-0
+title: Records updated
+status: recorded
+description: 依 Andrew 同意的四項拆分追蹤 RM-1 第一階段。
+refs:
+- RM-2
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:19.133Z
+updated_at: 2026-12-18T18:24:19.133Z
+data:
+  recorded_at: 2026-12-18T18:24:19.133Z
+  revisions:
+    RM-2: e4d23a0b79d7795ddbd822b8efba47e3598f8184f3d7b0eec59cc03f67a8df6e
+  transitions:
+  - after_revision: e4d23a0b79d7795ddbd822b8efba47e3598f8184f3d7b0eec59cc03f67a8df6e
+    before_revision: 1dd47c7cb4ae7511dedd49e711cb8cd0ce953ffcce9c7659b3a9dde53e304eae
+    from: pending
+    id: RM-2
+    kind: roadmap
+    to: accepted

@@ -1,0 +1,29 @@
+schema_version: 1
+kind: change
+id: C-2
+title: 基本快捷鍵的辨識與放行
+status: accepted
+description: 用可單元測試的狀態機辨識 Option + E、Option + L。攔截成對事件、排除重複觸發、放行無關輸入與多螢幕組合。
+refs:
+- ADR-1
+- RM-1
+paths: []
+depends_on: []
+layer: L-1
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:18.951Z
+updated_at: 2026-12-18T18:24:19.633Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Andrew
+  specs:
+  - baseline: null
+    capability: hotkey-matching
+    path: .project-ledger/changes/C-2/specs/hotkey-matching/spec.md

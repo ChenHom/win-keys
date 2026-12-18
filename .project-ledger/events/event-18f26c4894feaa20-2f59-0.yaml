@@ -1,0 +1,56 @@
+schema_version: 1
+kind: event
+id: event-18f26c4894feaa20-2f59-0
+title: Records updated
+status: recorded
+description: 依 Andrew 確認順序，先執行單檔服務實機驗證。
+refs:
+- S-2
+- S-3
+- S-4
+- S-5
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:20.267Z
+updated_at: 2026-12-18T18:24:20.267Z
+data:
+  recorded_at: 2026-12-18T18:24:20.267Z
+  revisions:
+    S-2: d3c842abdad7f0f960b55985d8c8296868400cf421a0a3f72c21e5f4456c77fe
+    S-3: 0aef2c830c8cf0fffa2db43f2b7b04298a66ec4164cd56e649562005fb648cfc
+    S-4: 23b038353ded6a668e2a565e333fd6d4a61247e61bd2657056303305236df3fe
+    S-5: e08fec0ff44eb024c2f80ec535de92d774ee336c1e48f5f2ecfe3a2b98f4d971
+  transitions:
+  - after_revision: d3c842abdad7f0f960b55985d8c8296868400cf421a0a3f72c21e5f4456c77fe
+    before_revision: null
+    from: null
+    id: S-2
+    kind: story
+    to: pending
+  - after_revision: 0aef2c830c8cf0fffa2db43f2b7b04298a66ec4164cd56e649562005fb648cfc
+    before_revision: null
+    from: null
+    id: S-3
+    kind: story
+    to: pending
+  - after_revision: 23b038353ded6a668e2a565e333fd6d4a61247e61bd2657056303305236df3fe
+    before_revision: null
+    from: null
+    id: S-4
+    kind: story
+    to: pending
+  - after_revision: e08fec0ff44eb024c2f80ec535de92d774ee336c1e48f5f2ecfe3a2b98f4d971
+    before_revision: null
+    from: null
+    id: S-5
+    kind: story
+    to: pending

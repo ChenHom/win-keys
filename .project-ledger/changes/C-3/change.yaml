@@ -1,0 +1,29 @@
+schema_version: 1
+kind: change
+id: C-3
+title: 用快捷鍵開啟 Finder 與鎖定登入工作階段
+status: accepted
+description: 將已測試的辨識器接到主動事件攔截，執行固定動作，不阻塞回呼、不記錄輸入、不繞過安全輸入。
+refs:
+- ADR-1
+- RM-1
+paths: []
+depends_on: []
+layer: L-1
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:18.951Z
+updated_at: 2026-12-18T18:24:19.878Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Andrew
+  specs:
+  - baseline: null
+    capability: hotkey-actions
+    path: .project-ledger/changes/C-3/specs/hotkey-actions/spec.md

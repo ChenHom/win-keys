@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f26c48a75828b8-2f98-0
+title: Records updated
+status: recorded
+description: 連結 L-1 的四個成員與設計依據。
+refs:
+- L-1
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:20.575Z
+updated_at: 2026-12-18T18:24:20.575Z
+data:
+  recorded_at: 2026-12-18T18:24:20.575Z
+  revisions:
+    L-1: 79f43691225e589dc79dccc547af2763910c5b444a67694643a850c376a1ba35
+  transitions:
+  - after_revision: 79f43691225e589dc79dccc547af2763910c5b444a67694643a850c376a1ba35
+    before_revision: 22a78c824408e27d583ba546fed38c753743aa2b2ec8aca41d7d50ce9620e236
+    from: pending
+    id: L-1
+    kind: layer
+    to: pending

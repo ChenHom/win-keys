@@ -1,0 +1,29 @@
+schema_version: 1
+kind: change
+id: C-1
+title: 單檔 CLI 與 Homebrew 服務授權
+status: accepted
+description: 以同一個 ad hoc 簽章的 Rust 執行檔提供 run、doctor、--help、--version。以本機 Formula 實測一般帳號在 Terminal 未授權下，僅授權 win-keys 能否主動攔截與送鍵。記錄環境、限制及失敗原因。
+refs:
+- ADR-1
+- RM-1
+paths: []
+depends_on: []
+layer: L-1
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:18.951Z
+updated_at: 2026-12-18T18:24:19.384Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Andrew
+  specs:
+  - baseline: null
+    capability: service
+    path: .project-ledger/changes/C-1/specs/service/spec.md

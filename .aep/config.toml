@@ -1,6 +1,5 @@
 schema_version = 1
 cli_version = "5.0.4"
-checks = []
 skill_paths = []
 
 [stores]
@@ -19,3 +18,19 @@ protected_paths = [
     ".project-rules/",
     ".github/",
 ]
+
+[[checks]]
+id = "rust-tests"
+command = [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+]
+environment = "local"
+rules = []
+cwd = "."
+timeout_seconds = 120
+paths = []
+env = []
+required = true

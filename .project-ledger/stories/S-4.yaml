@@ -1,0 +1,29 @@
+schema_version: 1
+kind: story
+id: S-4
+title: 接上 Finder 與 macOS 鎖定動作
+status: pending
+description: 連接服務與按鍵狀態機。測試 Finder 有無視窗、鎖定後需解鎖、放行清單、權限異常及服務啟停。多螢幕切換留到第二階段。
+refs: []
+paths:
+- src
+- tests
+- Cargo.toml
+- Cargo.lock
+- docs/poc.md
+- README.md
+depends_on:
+- S-3
+layer: L-1
+wave: null
+release: null
+change: C-3
+changes: []
+owner: null
+required_checks:
+- rust-tests
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:20.261Z
+updated_at: 2026-12-18T18:24:20.261Z
+data: {}

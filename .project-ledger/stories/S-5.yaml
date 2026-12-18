@@ -1,0 +1,29 @@
+schema_version: 1
+kind: story
+id: S-5
+title: 準備 GitHub Release 與 Formula，驗收安裝和升級
+status: pending
+description: 準備可重現的發布產物、Formula 與操作說明。取得發布授權後核對 Release、安裝、服務啟停、升級後權限及移除結果。
+refs: []
+paths:
+- Cargo.toml
+- Cargo.lock
+- scripts
+- packaging
+- README.md
+- docs
+depends_on:
+- S-4
+layer: L-1
+wave: null
+release: null
+change: C-4
+changes: []
+owner: null
+required_checks:
+- rust-tests
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:20.261Z
+updated_at: 2026-12-18T18:24:20.261Z
+data: {}

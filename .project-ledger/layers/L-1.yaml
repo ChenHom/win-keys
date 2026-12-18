@@ -1,0 +1,28 @@
+schema_version: 1
+kind: layer
+id: L-1
+title: 第一階段：單檔常駐服務與 Finder、鎖定快捷鍵
+status: pending
+description: 依 RM-1 第一階段與 ADR-1，Apple Silicon Mac 使用者可從 Homebrew 安裝、手動授權及啟停 win-keys。Terminal 未獲授權時，服務仍能以 Option + E 開啟 Finder、Option + L 鎖定工作階段，放行多螢幕組合鍵，並支援升級與移除。
+refs:
+- RM-1
+- ADR-1
+- S-2
+- S-3
+- S-4
+- S-5
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:13:45.537Z
+updated_at: 2026-12-18T18:24:20.575Z
+data:
+  design_artifact: docs/poc.md

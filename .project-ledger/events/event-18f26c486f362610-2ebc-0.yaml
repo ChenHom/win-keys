@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f26c486f362610-2ebc-0
+title: Records updated
+status: recorded
+description: 依已確認的 ADR-1、操作規格、實機計畫及本次分工，接受驗收條件，實測結果待記錄。
+refs:
+- C-2
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:19.633Z
+updated_at: 2026-12-18T18:24:19.633Z
+data:
+  recorded_at: 2026-12-18T18:24:19.633Z
+  revisions:
+    C-2: 7697169832e28051b2ecd8ff56e59ca485bd59562a3820cd86323365edca7e4d
+  transitions:
+  - after_revision: 7697169832e28051b2ecd8ff56e59ca485bd59562a3820cd86323365edca7e4d
+    before_revision: 1f10e25a899422d3f8a460549d507975be4ec9555530ab8a5266e85601a9a691
+    from: pending
+    id: C-2
+    kind: change
+    to: accepted

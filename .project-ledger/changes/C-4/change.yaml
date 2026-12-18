@@ -1,0 +1,29 @@
+schema_version: 1
+kind: change
+id: C-4
+title: Apple Silicon 單檔發行與 Homebrew 管理
+status: accepted
+description: 用 GitHub Release 提供 ad hoc 簽章單一執行檔，以 andrew0928/tools/win-keys Formula 安裝、升級及移除。依 docs/poc.md 在實機驗證已發行的產物。
+refs:
+- ADR-1
+- RM-1
+paths: []
+depends_on: []
+layer: L-1
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:24:18.951Z
+updated_at: 2026-12-18T18:24:20.124Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Andrew
+  specs:
+  - baseline: null
+    capability: distribution
+    path: .project-ledger/changes/C-4/specs/distribution/spec.md
