@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2521245a63678-7966-0
+title: Records updated
+status: recorded
+description: 依使用者確認採用最小方案，服務授權歸屬待實機測試
+refs:
+- ADR-1
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T10:23:59.705Z
+updated_at: 2026-12-18T10:23:59.705Z
+data:
+  recorded_at: 2026-12-18T10:23:59.705Z
+  revisions:
+    ADR-1: 8a6bf78d40fb12618e6e086922f59586d0a5c29dbe0a07a67255a7bfceeada94
+  transitions:
+  - after_revision: 8a6bf78d40fb12618e6e086922f59586d0a5c29dbe0a07a67255a7bfceeada94
+    before_revision: b6953cef90da081a12480b8ecd7426bccb017ede2b5d639466466b90e857f892
+    from: pending
+    id: ADR-1
+    kind: decision
+    to: accepted

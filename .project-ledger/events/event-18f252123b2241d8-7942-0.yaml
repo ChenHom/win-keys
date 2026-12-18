@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f252123b2241d8-7942-0
+title: Records updated
+status: recorded
+description: 記錄 Andrew 確認的 Phase 1 最小發布與服務管理範圍
+refs:
+- ADR-1
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T10:23:59.529Z
+updated_at: 2026-12-18T10:23:59.529Z
+data:
+  recorded_at: 2026-12-18T10:23:59.529Z
+  revisions:
+    ADR-1: cfda06794835c4980c3c9c54c4a8900f47b5937ab2e5276e790d139a9924b315
+  transitions:
+  - after_revision: cfda06794835c4980c3c9c54c4a8900f47b5937ab2e5276e790d139a9924b315
+    before_revision: null
+    from: null
+    id: ADR-1
+    kind: decision
+    to: pending

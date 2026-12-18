@@ -25,4 +25,12 @@
 
 直接以 Rust 建立小型常駐 CLI，減少更新負擔、記憶體和高權限程式的攻擊面。固定動作，無網路、任意 shell 指令、外掛或自動更新。只保存辨識組合鍵需要的短期狀態，不記錄鍵盤內容。使用一般使用者權限，維持 SIP 開啟，優先採用公開 API。
 
-若指定螢幕的 Space 切換無法穩定達成，先停用這項功能，釋放相關快捷鍵，保留 Finder 和鎖定。登入啟動、簽章與 Homebrew 發行留待 P0 後評估。
+若指定螢幕的 Space 切換無法穩定達成，先停用這項功能，釋放相關快捷鍵，保留 Finder 和鎖定。登入自動啟動與選單列圖示留待後續評估。
+
+## 第一階段發布與服務管理
+
+依 [ADR-1](../.project-roadmap/decisions/ADR-1.md)，GitHub Release 提供 Apple Silicon macOS 的單一 Rust 執行檔，使用 ad hoc 簽章。可直接執行，也可由自有 Homebrew Formula 安裝、升級及移除。
+
+- `win-keys run` 在前景執行。`doctor` 檢查當次執行環境，另提供 `--version` 與 `--help`。
+- 使用一般帳號執行 `brew services run win-keys` 啟動背景服務，透過 `brew services info win-keys` 查詢、`brew services stop win-keys` 停止。不要求登入自動啟動或異常重啟。
+- 服務使用者只需在「系統設定 → 隱私權與安全性 → 輔助使用」手動授權 win-keys。升級後可要求重新授權。若必須授權 Terminal 才能使用背景服務，視為驗收失敗。

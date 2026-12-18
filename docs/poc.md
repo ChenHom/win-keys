@@ -8,6 +8,18 @@
 
 ### 第一階段：基本發布、服務管理與 Windows 風格快捷鍵
 
+先驗證 [ADR-1 的單檔服務方案](../.project-roadmap/decisions/ADR-1.md)。先前測試的是獨立 App，尚未驗證 Homebrew 啟動的裸執行檔。
+
+| 步驟 | 實機驗收 |
+| --- | --- |
+| 安裝 | 在終端機未獲輔助使用權限的測試帳號執行 `brew install andrew0928/tools/win-keys`。確認版本、執行檔實體路徑與簽章。 |
+| 未授權 | 用 `brew services run win-keys` 啟動。若缺權限，服務須提供可診斷的原因，不能誤報就緒或反覆重啟。 |
+| 只授權 win-keys | 手動授權後停止並重新執行服務。由服務本身確認能建立主動事件攔截及送鍵，並實測 Finder 與鎖定。Terminal 維持未授權。前景 doctor 與 brew services info 都不能單獨證明快捷鍵可用。 |
+| 停止與重啟 | 用 `brew services stop win-keys` 確認按鍵恢復原行為，再用 `run` 啟動並複測。確認未註冊登入啟動。 |
+| 升級與移除 | 先停服務，再執行 `brew upgrade win-keys`，核對新版路徑、簽章與權限。若失效，手動重新授權後複測。最後停服務並執行 `brew uninstall win-keys`，確認無殘留程序與指令。 |
+
+### 第一階段快捷鍵實作
+
 1. 建立 Rust CLI，將按鍵辨識寫成可單元測試的狀態機。只攔截符合規格的 Option + E、Option + L，測試長按重複、額外修飾鍵及其他按鍵放行。
 2. 用 session 級主動 CGEventTap 和 CFRunLoop 接收按下、放開及修飾鍵變更。成對處理已攔截的按下與放開，避免誤吞其他按鍵。回呼內不等待動畫，合成事件不能再次觸發快捷鍵。不記錄原始輸入。
 3. Finder 可先試 NSWorkspace，鎖定可先試合成 Control + Command + Q。檢查權限不足、Secure Input、事件監聽失效與睡眠喚醒時的行為。不可繞過安全輸入，保留原生鎖定鍵。
