@@ -8,7 +8,7 @@
 
 ### 第一階段：基本發布、服務管理與 Windows 風格快捷鍵
 
-先驗證 [ADR-1 的單檔服務方案](../.project-roadmap/decisions/ADR-1.md)。先前測試的是獨立 App，尚未驗證 Homebrew 啟動的裸執行檔。
+先驗證 [ADR-1 的單檔服務方案](../.project-roadmap/decisions/ADR-1.md)。先前的 Space 實驗使用獨立 App。S-2 的[服務授權實驗](design/service-probe/README.md)先測試攔截與送鍵。正式 Formula 與服務設定由 `andrew0928/homebrew-tools` 統一管理，以下完整驗收使用正式發布產物。
 
 | 步驟 | 實機驗收 |
 | --- | --- |

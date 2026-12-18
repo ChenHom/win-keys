@@ -1,0 +1,11 @@
+[package]
+name = "win-keys"
+version = "0.1.0-dev"
+edition = "2024"
+publish = false
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
