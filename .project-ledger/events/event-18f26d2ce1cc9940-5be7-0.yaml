@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f26d2ce1cc9940-5be7-0
+title: Records updated
+status: recorded
+description: S-2 在 macOS 27.2.1 通過實機驗收。未授權退出 1，單獨授權後兩次攔回 F20，停止後無程序。使用者已撤銷測試權限，臨時安裝已移除。詳見 docs/design/service-probe/README.md。
+refs:
+- attempt-18f26c5cf0b53640-31df-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:40:40.808Z
+updated_at: 2026-12-18T18:40:40.808Z
+data:
+  recorded_at: 2026-12-18T18:40:40.808Z
+  revisions:
+    attempt-18f26c5cf0b53640-31df-0: f933e21355d82897a53fa4900176e8c8a0709da3817635f7798709585163a7ce
+  transitions:
+  - after_revision: f933e21355d82897a53fa4900176e8c8a0709da3817635f7798709585163a7ce
+    before_revision: 4ac767b313a272ce310e5fcb8079afcb55046f616219a34df59b819837c1e91c
+    from: running
+    id: attempt-18f26c5cf0b53640-31df-0
+    kind: attempt
+    to: review

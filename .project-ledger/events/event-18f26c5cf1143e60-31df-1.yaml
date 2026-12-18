@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f26c5cf1143e60-31df-1
+title: Records updated
+status: recorded
+description: 依 Andrew 指示開工第一項，驗證 ADR-1。
+refs:
+- attempt-18f26c5cf0b53640-31df-0
+- S-2
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:25:47.711Z
+updated_at: 2026-12-18T18:25:47.711Z
+data:
+  recorded_at: 2026-12-18T18:25:47.711Z
+  revisions:
+    S-2: a1ec86502a35202ba2e559bcee3221f4b23dbe45a36ea7d7799f5f83d1f2e0d4
+    attempt-18f26c5cf0b53640-31df-0: 1d22159f81c5ee2637922c500223faa14b268d8b5cf493798b267042002267c2
+  transitions:
+  - after_revision: 1d22159f81c5ee2637922c500223faa14b268d8b5cf493798b267042002267c2
+    before_revision: null
+    from: null
+    id: attempt-18f26c5cf0b53640-31df-0
+    kind: attempt
+    to: prepared
+  - after_revision: a1ec86502a35202ba2e559bcee3221f4b23dbe45a36ea7d7799f5f83d1f2e0d4
+    before_revision: d3c842abdad7f0f960b55985d8c8296868400cf421a0a3f72c21e5f4456c77fe
+    from: pending
+    id: S-2
+    kind: story
+    to: in_progress

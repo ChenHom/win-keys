@@ -1,0 +1,48 @@
+schema_version: 1
+kind: event
+id: event-18f26d31bcdba2e8-5e9f-6
+title: Records updated
+status: recorded
+description: 依 Andrew 指示只在本機 develop 合併 S-2，已驗證臨時 Homebrew 服務單獨授權與啟停。
+refs:
+- delivery-18f26d31b70ff2b0-5e9f-0
+- S-2
+- attempt-18f26c5cf0b53640-31df-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:41:01.663Z
+updated_at: 2026-12-18T18:41:01.663Z
+data:
+  recorded_at: 2026-12-18T18:41:01.663Z
+  revisions:
+    S-2: 5fb1f262eab6585b29dc8520803ca8dbd2caac84dd45c7d8aa82bd2f4ebaeb8b
+    attempt-18f26c5cf0b53640-31df-0: ce62a5cd3257071157c093b5464180b418ed7cdbe42f627da9b822f6ecd056af
+    delivery-18f26d31b70ff2b0-5e9f-0: 8796598a54bfb71d1d35737d650b3ff3ce3480003b5aeaf0b6dc651aa6f895cf
+  transitions:
+  - after_revision: 8796598a54bfb71d1d35737d650b3ff3ce3480003b5aeaf0b6dc651aa6f895cf
+    before_revision: 5411c3e0583a1217b31bc1f2bf405b6e7ce4bbf8b8f33d854270d9b5b3fe1d09
+    from: prepared
+    id: delivery-18f26d31b70ff2b0-5e9f-0
+    kind: delivery
+    to: integrated
+  - after_revision: 5fb1f262eab6585b29dc8520803ca8dbd2caac84dd45c7d8aa82bd2f4ebaeb8b
+    before_revision: a1ec86502a35202ba2e559bcee3221f4b23dbe45a36ea7d7799f5f83d1f2e0d4
+    from: in_progress
+    id: S-2
+    kind: story
+    to: integrated
+  - after_revision: ce62a5cd3257071157c093b5464180b418ed7cdbe42f627da9b822f6ecd056af
+    before_revision: f933e21355d82897a53fa4900176e8c8a0709da3817635f7798709585163a7ce
+    from: review
+    id: attempt-18f26c5cf0b53640-31df-0
+    kind: attempt
+    to: done

@@ -87,3 +87,5 @@ brew untap local/win-keys-probe
 這次只測試服務和自身合成的按鍵。未測實體快捷鍵、Finder、鎖定、升級或正式 Formula。事件測試不涉及螢幕排列或實體鍵盤配置。
 
 測後已確認服務停止、原 PID 消失，使用者回報已移除測試授權。已移除測試套件、臨時 tap、Homebrew 對測試 Formula 的信任紀錄、快取與日誌，確認 `win-keys` 指令消失且 `andrew0928/tools` 工作目錄未變更。
+
+在本機 develop 合併後，從不同工作目錄重建相同原始碼並套用相同 ad hoc 簽章指令，SHA-256 變為 `662c926ba9e8d2a5f60888da0d067676784cf2716700aa1cebb6f1af0da08774`。逐位元組核對後，差異僅在 Mach-O 的 LC_UUID 與簽章中第一頁的 SHA-256。S-5 應直接以實際發布檔安裝驗收，並記錄升級後是否必須重新授權。

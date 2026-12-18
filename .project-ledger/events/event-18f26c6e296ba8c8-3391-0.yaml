@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f26c6e296ba8c8-3391-0
+title: Records updated
+status: recorded
+description: 正在實作單檔 Rust CLI 與本機授權測試。
+refs:
+- attempt-18f26c5cf0b53640-31df-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:27:01.671Z
+updated_at: 2026-12-18T18:27:01.671Z
+data:
+  recorded_at: 2026-12-18T18:27:01.671Z
+  revisions:
+    attempt-18f26c5cf0b53640-31df-0: 4ac767b313a272ce310e5fcb8079afcb55046f616219a34df59b819837c1e91c
+  transitions:
+  - after_revision: 4ac767b313a272ce310e5fcb8079afcb55046f616219a34df59b819837c1e91c
+    before_revision: 1d22159f81c5ee2637922c500223faa14b268d8b5cf493798b267042002267c2
+    from: prepared
+    id: attempt-18f26c5cf0b53640-31df-0
+    kind: attempt
+    to: running

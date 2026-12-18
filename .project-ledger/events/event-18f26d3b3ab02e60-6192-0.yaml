@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f26d3b3ab02e60-6192-0
+title: Records updated
+status: recorded
+description: 依本機 develop 的整合與驗收結果，將 C-1 納入專案規格。無外部發布。
+refs:
+- C-1
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:41:42.429Z
+updated_at: 2026-12-18T18:41:42.429Z
+data:
+  recorded_at: 2026-12-18T18:41:42.429Z
+  revisions:
+    C-1: 4d42ffd1acbd8698fd6810c33e1139305fc9aa9e1fb3ea7fec9f46ed1aee9812
+  transitions:
+  - after_revision: 4d42ffd1acbd8698fd6810c33e1139305fc9aa9e1fb3ea7fec9f46ed1aee9812
+    before_revision: 8011589e6f52ca4acc1f1bfa655b49f82ce118992b46335e317728884c06add5
+    from: accepted
+    id: C-1
+    kind: change
+    to: published

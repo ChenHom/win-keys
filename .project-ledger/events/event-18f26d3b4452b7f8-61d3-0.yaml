@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f26d3b4452b7f8-61d3-0
+title: Records updated
+status: recorded
+description: S-2 已合併到本機 develop，服務授權實驗及測後清理已完成，正式安裝與升級另由 S-5 驗收。
+refs:
+- C-1
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:41:42.591Z
+updated_at: 2026-12-18T18:41:42.591Z
+data:
+  recorded_at: 2026-12-18T18:41:42.591Z
+  revisions:
+    C-1: 9ddfd164556531853b4ddc032ccc085a9733562ae3f0436e5ba60ace1720ff45
+  transitions:
+  - after_revision: 9ddfd164556531853b4ddc032ccc085a9733562ae3f0436e5ba60ace1720ff45
+    before_revision: 4d42ffd1acbd8698fd6810c33e1139305fc9aa9e1fb3ea7fec9f46ed1aee9812
+    from: published
+    id: C-1
+    kind: change
+    to: closed

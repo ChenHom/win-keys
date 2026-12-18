@@ -1,0 +1,67 @@
+schema_version: 1
+kind: evidence
+id: check-18f26d2cfb4fd170-5c57-0
+title: Check rust-tests
+status: pass
+description: ''
+refs:
+- S-2
+- attempt-18f26c5cf0b53640-31df-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-18T18:40:41.236Z
+updated_at: 2026-12-18T18:40:41.236Z
+data:
+  check_id: rust-tests
+  command:
+  - cargo
+  - test
+  - --locked
+  - --offline
+  environment: local
+  fingerprint: 80be7d140644fff16993c903858ca25880239b9c3edc7322ece8a75f009bfa5a
+  finished_at: 2026-12-18T18:40:41.600Z
+  head: 2c0356aaeb7ac146ca3f280d4b056e13afc381b8
+  producer:
+    binary_sha256: 8949ff7a12f842b2a7956d9012558c9948aa6ddc58a904f898b87af5ad175ac2
+    cli_version: 5.0.5
+  result:
+    cancelled: false
+    code: 0
+    stderr: |2
+          Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+           Running unittests src/main.rs (target/debug/deps/win_keys-9935343e26b1f014)
+           Running tests/cli.rs (target/debug/deps/cli-b62cf968ebbe9d5e)
+    stdout: |2+
+
+      running 6 tests
+      test macos::tests::incomplete_or_reversed_pair_is_not_a_success ... ok
+      test macos::tests::disabled_tap_is_a_failure_even_without_an_event ... ok
+      test macos::tests::tag_pid_and_key_must_all_match ... ok
+      test macos::tests::pass_through_even_for_tagged_events_outside_probe ... ok
+      test macos::tests::untagged_f20_does_not_advance_the_probe ... ok
+      test macos::tests::only_a_complete_ordered_pair_passes ... ok
+
+      test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+      running 4 tests
+      test version_matches_the_package ... ok
+      test usage_describes_the_opt_in_probe ... ok
+      test rejects_extra_arguments_without_starting_the_service ... ok
+      test doctor_only_reports_this_process ... ok
+
+      test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+    timed_out: false
+    truncated: false
+  started_at: 2026-12-18T18:40:41.236Z
