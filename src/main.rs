@@ -8,8 +8,8 @@ use std::{env, process::ExitCode};
 const HELP: &str = "\
 Usage: win-keys <command>
 
-  run           Start the foreground event tap (pass-through, no shortcuts yet)
-  run --probe   Also post and intercept one tagged F20 down/up pair at startup
+  run           Option+E opens a new Finder window, Option+L locks the screen (foreground)
+  run --probe   Test one tagged F20 down/up pair, then stay in pass-through mode
   doctor        Check this process only, without testing the background service
   --help        Show this help
   --version     Show the version";
@@ -57,7 +57,7 @@ fn check_access(doctor: bool) -> Result<(), &'static str> {
     }
     if !trusted || !post {
         return Err(
-            "access unavailable in this process. For a Homebrew service, grant the installed win-keys executable access in System Settings > Privacy & Security > Accessibility, then stop and run the service again. Do not grant Terminal access for this test.",
+            "access unavailable in this process. For a Homebrew service, grant the installed win-keys executable access in System Settings > Privacy & Security > Accessibility (Device Control and Data Access), then stop and run the service again. Do not grant Terminal access for this test.",
         );
     }
     Ok(())
