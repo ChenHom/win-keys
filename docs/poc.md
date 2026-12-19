@@ -25,6 +25,18 @@
 3. Finder 可先試 NSWorkspace，鎖定可先試合成 Control + Command + Q。檢查權限不足、Secure Input、事件監聽失效與睡眠喚醒時的行為。不可繞過安全輸入，保留原生鎖定鍵。
 4. 提供基本發布產物及安裝、啟停服務的操作說明。從發布產物安裝後，確認啟動時兩組快捷鍵可用，停止後不再攔截，重新啟動後恢復。
 
+#### S-3 按鍵判斷
+
+在專案根目錄執行 `cargo test --locked --offline --test hotkeys`，以[合成測資](../tests/hotkeys.rs)驗證 [C-2](../.project-ledger/changes/C-2/specs/hotkey-matching/spec.md)。測試不需輔助使用權限，不會攔截或送出系統按鍵。
+
+[狀態機](../src/hotkeys.rs)使用 macOS 的 E、L 虛擬鍵碼和事件當下的旗標。左右 Option 都適用。依「僅有 Option」判斷，若另有 Command、Control、Shift、Caps Lock、Fn 等鍵盤旗標，首次按下會放行。
+
+- E 和 L 各自記住首次按下是否命中。命中時回傳 `Trigger`，代表消耗按下並要求一次動作。後續重複與放開回傳 `Suppress`，即使先放開 Option 也不會漏出字母。
+- 未命中時整次按鍵都回傳 `Pass`，中途加按 Option 也不觸發動作。修飾鍵變更、其他按鍵及呼叫端標記的合成事件直接放行，不改變配對。
+- 事件流中斷而可能遺失放鍵時，呼叫 `reset()` 清除兩鍵狀態。沒有配對的重複與放開一律放行。
+
+S-3 只驗證判斷結果。`win-keys run` 仍放行實體按鍵。S-4 再接上事件攔截、辨識自身合成事件，並實測 Finder 和鎖定。
+
 ### 第二階段：多螢幕 Space 切換與 CLI 偵測
 
 1. 讓 CLI 列出偵測到的螢幕、排列位置與快捷鍵編號 N，確認編號與操作規格一致。
