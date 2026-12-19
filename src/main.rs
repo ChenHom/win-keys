@@ -1,6 +1,7 @@
 #[cfg(not(target_os = "macos"))]
 compile_error!("win-keys requires macOS");
 
+mod instance;
 mod macos;
 
 use std::{env, process::ExitCode};
@@ -8,11 +9,13 @@ use std::{env, process::ExitCode};
 const HELP: &str = "\
 Usage: win-keys <command>
 
-  run           Start the foreground event tap (pass-through, no shortcuts yet)
-  run --probe   Also post and intercept one tagged F20 down/up pair at startup
+  run           Option+E opens a new Finder window, Option+L locks the screen (foreground)
+  run --probe   Test one tagged F20 down/up pair, then stay in pass-through mode
   doctor        Check this process only, without testing the background service
   --help        Show this help
-  --version     Show the version";
+  --version     Show the version
+
+Only one run (including --probe) per user, shared with Homebrew services.";
 
 fn main() -> ExitCode {
     let args: Vec<_> = env::args_os().skip(1).collect();
@@ -25,7 +28,7 @@ fn main() -> ExitCode {
     } else if args == ["doctor"] {
         check_access(true)
     } else if args == ["run"] || args == ["run", "--probe"] {
-        check_access(false).and_then(|()| macos::run(args.len() == 2))
+        run(args.len() == 2)
     } else {
         eprintln!("Invalid arguments.\n{HELP}");
         return ExitCode::from(2);
@@ -38,6 +41,12 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+fn run(probe: bool) -> Result<(), &'static str> {
+    let _instance = instance::acquire()?;
+    check_access(false)?;
+    macos::run(probe)
 }
 
 fn check_access(doctor: bool) -> Result<(), &'static str> {
@@ -57,7 +66,7 @@ fn check_access(doctor: bool) -> Result<(), &'static str> {
     }
     if !trusted || !post {
         return Err(
-            "access unavailable in this process. For a Homebrew service, grant the installed win-keys executable access in System Settings > Privacy & Security > Accessibility, then stop and run the service again. Do not grant Terminal access for this test.",
+            "access unavailable in this process. For a Homebrew service, grant the installed win-keys executable access in System Settings > Privacy & Security > Accessibility (Device Control and Data Access), then stop and run the service again. Do not grant Terminal access for this test.",
         );
     }
     Ok(())

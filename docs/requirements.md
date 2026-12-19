@@ -6,7 +6,7 @@
 
 | 按鍵 | 預期結果 |
 | --- | --- |
-| Option + E | 開啟 Finder 或切到既有的 Finder 視窗。沒有視窗時要能看到檔案視窗。 |
+| Option + E | 每次新增一個獨立 Finder 視窗，保留既有視窗。按住 Option、只放開 E 再按一次 E，應再開一個。位置依 Finder 的新視窗設定。 |
 | Option + L | 鎖定目前登入工作階段，等同 Control + Command + Q。只關閉顯示器不算成功。 |
 | 左 Option + N + ← 或 → | 只切換第 N 台螢幕的上一個或下一個 Space。 |
 | Control + ← 或 → | 原樣交給 macOS。 |
@@ -18,7 +18,7 @@
 - 持續按住左 Option 和數字時，左右方向鍵都作用在同一台螢幕。連按期間不覆寫原始位置與焦點，也不在方向鍵放開時還原。
 - 左 Option 或數字任一先放開即退出，只還原一次游標和原 App 的原視窗焦點。目標螢幕保留最後選定的 Space。若沒按過方向鍵，直接退出。若使用者已自行移動滑鼠，不搶回游標。
 - 只有有效編號才攔截。兩台螢幕時，左 Option + 3 至 9 仍交給原 App。有效的左 Option + 數字即使沒按方向鍵也不補送，會占用對應的特殊字元輸入。右 Option + 數字維持原行為。
-- P0 先測主鍵盤數字列。只有多螢幕組合限定左 Option，E、L 暫按左右 Option 均可驗證。額外按住 Command、Control 或 Shift 時不匹配。
+- P0 先測主鍵盤數字列。只有多螢幕組合限定左 Option，E、L 支援左右 Option。額外按住 Command、Control 或 Shift 時不匹配。按住 E 或 L 的自動重複不觸發第二次動作。詳見 [ADR-2](../.project-roadmap/decisions/ADR-2.md)。
 - 螢幕拔除或排列改變時取消舊選擇，避免操作錯誤螢幕。切換到邊界時沿用系統行為。
 
 ## 範圍與限制
@@ -32,5 +32,6 @@
 依 [ADR-1](../.project-roadmap/decisions/ADR-1.md)，GitHub Release 提供 Apple Silicon macOS 的單一 Rust 執行檔，使用 ad hoc 簽章。可直接執行，也可由自有 Homebrew Formula 安裝、升級及移除。
 
 - `win-keys run` 在前景執行。`doctor` 檢查當次執行環境，另提供 `--version` 與 `--help`。
+- [每個帳號只能執行一份](design/single-instance.md) `run`，含 `run --probe`、手動與 Homebrew 啟動。重複啟動在檢查權限之前回報 `win-keys: already running` 並以 1 退出，不干擾原程序。無法鎖定時明示原因並退出。原程序停止或崩潰後即可重試，診斷和說明不受影響。
 - 使用一般帳號執行 `brew services run win-keys` 啟動背景服務，透過 `brew services info win-keys` 查詢、`brew services stop win-keys` 停止。不要求登入自動啟動或異常重啟。
 - 服務使用者只需在「系統設定 → 隱私權與安全性 → 輔助使用」手動授權 win-keys。升級後可要求重新授權。若必須授權 Terminal 才能使用背景服務，視為驗收失敗。

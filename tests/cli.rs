@@ -13,9 +13,25 @@ fn usage_describes_the_opt_in_probe() {
         let out = cli(args);
         assert!(out.status.success());
         let message = String::from_utf8(out.stdout).unwrap();
-        for word in ["run", "--probe", "F20", "doctor", "--version"] {
+        for word in [
+            "run",
+            "Option+E",
+            "new Finder window",
+            "Option+L",
+            "lock",
+            "--probe",
+            "F20",
+            "doctor",
+            "--version",
+            "Only one run (including --probe) per user",
+        ] {
             assert!(message.contains(word), "{word}");
         }
+        let probe = message
+            .lines()
+            .find(|line| line.contains("--probe"))
+            .unwrap();
+        assert!(probe.contains("pass-through"));
     }
 }
 
