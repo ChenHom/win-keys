@@ -1,0 +1,306 @@
+use super::*;
+
+const OPTION: u64 = 1 << 19;
+const E: u16 = 14;
+const L: u16 = 37;
+
+unsafe extern "C" {
+    fn CGEventGetType(event: Ref) -> u32;
+    fn CGEventSetTimestamp(event: Ref, timestamp: u64);
+}
+
+// Exercise the callback with local Quartz objects. Never post or create a tap.
+fn deliver(session: &Session, kind: u32, event: &Owned) -> Ref {
+    unsafe {
+        handle(
+            ptr::null_mut(),
+            kind,
+            event.raw(),
+            ptr::from_ref(session).cast_mut().cast(),
+        )
+    }
+}
+
+#[test]
+fn only_a_complete_ordered_pair_passes() {
+    let down = probe_event(true).unwrap();
+    let up = probe_event(false).unwrap();
+    let session = Session::new(State::AwaitDown);
+    assert!(deliver(&session, DOWN, &down).is_null());
+    assert_eq!(session.state.get(), State::AwaitUp);
+    assert!(deliver(&session, UP, &up).is_null());
+    assert_eq!(session.state.get(), State::Complete);
+    assert_eq!(deliver(&session, DOWN, &down), down.raw());
+}
+
+#[test]
+fn incomplete_or_reversed_pair_is_not_a_success() {
+    assert_eq!(State::AwaitDown.received(UP), State::OutOfOrder);
+    assert_eq!(State::AwaitUp.received(DOWN), State::OutOfOrder);
+    assert!(State::AwaitDown.received(DOWN).pending());
+}
+
+#[test]
+fn pass_through_even_for_tagged_events_outside_probe() {
+    let session = Session::new(State::PassThrough);
+    let event = probe_event(true).unwrap();
+    assert_eq!(deliver(&session, DOWN, &event), event.raw());
+    assert_eq!(session.state.get(), State::PassThrough);
+}
+
+#[test]
+fn untagged_f20_does_not_advance_the_probe() {
+    let session = Session::new(State::AwaitDown);
+    let raw = unsafe { CGEventCreateKeyboardEvent(ptr::null_mut(), F20, true) };
+    let event = Owned::new(raw, "create plain F20").unwrap();
+    assert_eq!(deliver(&session, DOWN, &event), event.raw());
+    assert_eq!(session.state.get(), State::AwaitDown);
+}
+
+#[test]
+fn tag_pid_and_key_must_all_match() {
+    let pid = i64::from(std::process::id());
+    let f20 = i64::from(F20);
+    for (tag, source, code) in [(0, pid, f20), (PROBE_TAG, 0, f20), (PROBE_TAG, pid, 14)] {
+        assert!(!is_probe(|field| match field {
+            USER_DATA => tag,
+            SOURCE_PID => source,
+            KEYCODE => code,
+            _ => unreachable!(),
+        }));
+    }
+}
+
+#[test]
+fn disabled_tap_is_a_failure_even_without_an_event() {
+    for kind in [TIMEOUT, USER_DISABLED] {
+        let session = Session::new(State::AwaitUp);
+        unsafe {
+            handle(
+                ptr::null_mut(),
+                kind,
+                ptr::null_mut(),
+                ptr::from_ref(&session).cast_mut().cast(),
+            );
+        }
+        assert_eq!(session.state.get(), State::Disabled);
+    }
+}
+
+// New Quartz objects start with a zero timestamp and the test process's PID.
+// Supply the fields of a device event only on these unposted fixtures.
+fn fixture(code: u16, down: bool, flags: u64, at: Sample) -> Owned {
+    let event = tagged_event(code, down, flags, 0).unwrap();
+    unsafe {
+        CGEventSetIntegerValueField(event.raw(), SOURCE_PID, 0);
+        CGEventSetTimestamp(event.raw(), at.uptime);
+    }
+    event
+}
+
+fn filtered(session: &Session, event: &Owned, now: Sample) -> bool {
+    let result = unsafe { filter_shortcut(session, CGEventGetType(event.raw()), event.raw(), now) };
+    assert!(result.is_null() || result == event.raw());
+    result.is_null()
+}
+
+#[test]
+fn quartz_press_filters_both_edges_and_yields_one_deferred_action() {
+    for (code, action) in [(E, Action::OpenFinder), (L, Action::LockScreen)] {
+        let session = Session::new(State::Shortcuts);
+        let now = Sample::clock(false);
+        for side in [0x20, 0x40] {
+            let down = fixture(code, true, OPTION | side, now);
+            let up = fixture(code, false, 0, now);
+            assert!(filtered(&session, &down, now));
+            assert_eq!(session.shortcuts.borrow_mut().take(now), Some(action));
+            unsafe { CGEventSetIntegerValueField(down.raw(), AUTOREPEAT, 1) };
+            assert!(filtered(&session, &down, now));
+            assert!(!filtered(&session, &fixture(58, false, 0, now), now));
+            assert!(filtered(&session, &up, now));
+            assert!(!filtered(&session, &down, now)); // orphan repeat
+            assert_eq!(session.shortcuts.borrow_mut().take(now), None);
+        }
+    }
+}
+
+#[test]
+fn native_chords_extra_modifiers_and_probe_mode_pass_unchanged() {
+    let active = Session::new(State::Shortcuts);
+    let probe = Session::new(State::PassThrough);
+    let now = Sample::clock(false);
+    for (code, flags) in [
+        (E, 0),
+        (L, OPTION | (1 << 17)),
+        (E, OPTION | (1 << 20)),
+        (L, OPTION | (1 << 18)),
+        (19, OPTION),
+        (123, OPTION),
+        (124, OPTION),
+        (123, 1 << 18),
+        (124, 1 << 18),
+        (18, 1 << 18),
+        (12, (1 << 18) | (1 << 20)),
+    ] {
+        for down in [true, false] {
+            let event = fixture(code, down, flags, now);
+            assert!(!filtered(&active, &event, now));
+            assert_eq!(unsafe { CGEventGetFlags(event.raw()) }, flags);
+        }
+    }
+    for code in [E, L] {
+        let event = fixture(code, true, OPTION, now);
+        assert_eq!(deliver(&probe, DOWN, &event), event.raw());
+    }
+    assert!(active.shortcuts.borrow().pending_action().is_none());
+    assert!(probe.shortcuts.borrow().pending_action().is_none());
+}
+
+#[test]
+fn software_events_do_not_trigger_or_end_a_physical_press() {
+    let session = Session::new(State::Shortcuts);
+    let now = Sample::clock(false);
+    for tag in [0, LOCK_TAG, PROBE_TAG] {
+        let down = tagged_event(L, true, OPTION, tag).unwrap();
+        let up = tagged_event(L, false, 0, tag).unwrap();
+        for event in [&down, &up] {
+            unsafe {
+                CGEventSetTimestamp(event.raw(), now.uptime);
+                assert_eq!(CGEventGetIntegerValueField(event.raw(), USER_DATA), tag);
+                assert_ne!(CGEventGetIntegerValueField(event.raw(), SOURCE_PID), 0);
+            }
+        }
+        assert!(!filtered(&session, &down, now));
+        assert!(session.shortcuts.borrow().pending_action().is_none());
+        assert!(filtered(&session, &fixture(L, true, OPTION, now), now));
+        assert!(!filtered(&session, &up, now));
+        assert!(filtered(&session, &fixture(L, false, 0, now), now));
+        assert_eq!(
+            session.shortcuts.borrow_mut().take(now),
+            Some(Action::LockScreen)
+        );
+    }
+}
+
+#[test]
+fn lock_is_a_tagged_control_command_q_pair_without_option() {
+    let session = Session::new(State::Shortcuts);
+    let now = Sample::clock(false);
+    for (event, kind) in lock_pair().unwrap().into_iter().zip([DOWN, UP]) {
+        unsafe {
+            assert_eq!(CGEventGetType(event.raw()), kind);
+            assert_eq!(CGEventGetIntegerValueField(event.raw(), KEYCODE), 12);
+            assert_eq!(CGEventGetFlags(event.raw()), 0x140000);
+            assert_eq!(
+                CGEventGetIntegerValueField(event.raw(), USER_DATA),
+                LOCK_TAG
+            );
+            assert_eq!(
+                CGEventGetIntegerValueField(event.raw(), SOURCE_PID),
+                i64::from(std::process::id())
+            );
+        }
+        assert!(!filtered(&session, &event, now));
+    }
+    assert!(session.shortcuts.borrow().pending_action().is_none());
+}
+
+#[test]
+fn secure_input_passes_keys_and_cancels_in_flight_actions() {
+    let session = Session::new(State::Shortcuts);
+    let start = Sample::clock(false);
+    let secure = Sample {
+        secure: true,
+        uptime: start.uptime + 1,
+        ..start
+    };
+    let resumed = Sample {
+        secure: false,
+        uptime: secure.uptime + 1,
+        ..secure
+    };
+    assert!(filtered(&session, &fixture(E, true, OPTION, start), start));
+    assert!(!filtered(
+        &session,
+        &fixture(L, true, OPTION, secure),
+        secure
+    ));
+    assert_eq!(session.shortcuts.borrow_mut().take(resumed), None);
+    assert!(!filtered(&session, &fixture(E, false, 0, resumed), resumed));
+    assert!(filtered(
+        &session,
+        &fixture(L, true, OPTION, resumed),
+        resumed
+    ));
+    assert_eq!(
+        session.shortcuts.borrow_mut().take(Sample {
+            secure: true,
+            ..resumed
+        }),
+        None
+    );
+    assert_eq!(session.shortcuts.borrow_mut().take(resumed), None);
+}
+
+#[test]
+fn a_silent_secure_interval_or_sleep_clears_pairs_and_prevents_replay() {
+    for sleeping in [false, true] {
+        let session = Session::new(State::Shortcuts);
+        let start = Sample::clock(false);
+        let before = fixture(L, true, OPTION, start);
+        assert!(filtered(&session, &before, start));
+        let gap = Sample {
+            uptime: start.uptime + 1_000,
+            slept: start.slept + if sleeping { 2_000_000_000 } else { 0 },
+            secure: !sleeping,
+        };
+        session.shortcuts.borrow_mut().observe(gap);
+        let resumed = Sample {
+            uptime: gap.uptime + 1_000,
+            secure: false,
+            ..gap
+        };
+        assert_eq!(session.shortcuts.borrow_mut().take(resumed), None);
+        assert!(!filtered(&session, &before, resumed));
+        // The release went missing. The first new press must still work.
+        assert!(filtered(
+            &session,
+            &fixture(L, true, OPTION, resumed),
+            resumed
+        ));
+        assert_eq!(
+            session.shortcuts.borrow_mut().take(resumed),
+            Some(Action::LockScreen)
+        );
+    }
+}
+
+#[test]
+fn delayed_event_or_delayed_dispatch_never_locks_later() {
+    let session = Session::new(State::Shortcuts);
+    let now = Sample::clock(false);
+    let late = Sample {
+        uptime: now.uptime + 300_000_000,
+        ..now
+    };
+    let event = fixture(L, true, OPTION, now);
+    assert!(filtered(&session, &event, now));
+    assert_eq!(session.shortcuts.borrow_mut().take(late), None);
+    assert!(!filtered(&session, &event, late));
+    assert!(session.shortcuts.borrow().pending_action().is_none());
+    assert!(filtered(&session, &fixture(L, true, OPTION, late), late));
+}
+
+#[test]
+fn tap_loss_drops_the_pending_action_and_passes_subsequent_events() {
+    for kind in [TIMEOUT, USER_DISABLED] {
+        let session = Session::new(State::Shortcuts);
+        let now = Sample::clock(false);
+        let event = fixture(L, true, OPTION, now);
+        assert!(filtered(&session, &event, now));
+        assert_eq!(deliver(&session, kind, &event), event.raw());
+        assert_eq!(session.state.get(), State::Disabled);
+        assert!(session.shortcuts.borrow().pending_action().is_none());
+        assert_eq!(deliver(&session, DOWN, &event), event.raw());
+    }
+}

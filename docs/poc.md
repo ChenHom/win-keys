@@ -35,7 +35,27 @@
 - 未命中時整次按鍵都回傳 `Pass`，中途加按 Option 也不觸發動作。修飾鍵變更、其他按鍵及呼叫端標記的合成事件直接放行，不改變配對。
 - 事件流中斷而可能遺失放鍵時，呼叫 `reset()` 清除兩鍵狀態。沒有配對的重複與放開一律放行。
 
-S-3 只驗證判斷結果。`win-keys run` 仍放行實體按鍵。S-4 再接上事件攔截、辨識自身合成事件，並實測 Finder 和鎖定。
+S-3 只驗證判斷結果。S-4 將它接到 `win-keys run`。獨立的 `run --probe` 仍只攔截啟動時自身標記的 F20 測試事件。
+
+#### S-4 基本快捷鍵
+
+依 [C-3](../.project-ledger/changes/C-3/specs/hotkey-actions/spec.md) 驗收一般 `run`。在候選工作目錄執行 `cargo test --locked --offline`。[Quartz 測試](../src/macos/tests.rs)只在記憶體建立事件，驗證配對、合成輸入、鎖定組合鍵、過期事件、Secure Input 與攔截中斷，不送鍵、不鎖定。
+
+- [事件回呼](../src/macos.rs)交給 S-3 判斷，放行有來源程序的合成事件。只暫存要做的動作與時間，回呼返回後才執行，不保留鍵盤內容。
+- [Finder](../src/macos/finder.m)只查詢可見視窗的擁有者 PID 和圖層。排除桌面後若有 Finder 一般視窗，請系統啟用 Finder。若沒有，請 Finder 開啟家目錄。最小化或其他 Space 的視窗不在可見範圍內。
+- 鎖定使用美式鍵位 Q 的虛擬鍵碼，按下與放開都只帶 Control、Command，不更改實體 Option 狀態。其他鍵盤配置或改過的系統快捷鍵須另測。送出事件無法證明已鎖定，必須實際確認需要解鎖。
+- [中斷處理](../src/macos/shortcuts.rs)會在收到事件、取出動作及閒置時檢查安全輸入與睡眠時間變化，觀察到中斷就清除配對及待執行動作。超過 250 毫秒的舊按鍵不再觸發。攔截被停用或偵測到權限撤回時停止程序，恢復權限後手動停掉再執行。
+
+實機測試沿用 [S-2 的安裝與清理流程](design/service-probe/README.md)，專案外另建臨時 Formula `local/win-keys-s4/win-keys-s4`。只執行 `opt_bin/"win-keys", "run"`，不加 `--probe`。使用 `brew services run win-keys-s4`，不註冊登入啟動。操作前先儲存工作，離開密碼欄位。只在方便解鎖時由使用者測試鎖定。
+
+| 步驟 | 觀察 |
+| --- | --- |
+| 尚未授權 | Terminal 與測試執行檔都未授權時，確認服務提示權限、只啟動一次且以 1 退出。 |
+| 只授權安裝的 win-keys | 停止後重新執行。核對新 PID、實體路徑與 `tap=active mode=shortcuts`，測試期間不授權 Terminal。 |
+| Finder | 從空白編輯器按 Option + E，再從其他程式複測。分別測有視窗和無可見視窗，長按及先放 Option 都不應留下多餘字元。 |
+| 放行與中斷 | 核對上方放行清單。以 Terminal 的 Secure Keyboard Entry 測試，不輸入密碼，測後還原原設定。若方便讓 Mac 睡眠，喚醒後確認不補做舊動作，首次新按鍵可用。 |
+| 鎖定 | 按 Option + L 後須解鎖才能繼續，回到原程式沒有額外字元。分開測試原生 Control + Command + Q。 |
+| 停止再執行 | 停止後確認原 PID 消失、按鍵恢復原行為。重新執行再測兩組快捷鍵。停止服務，移除臨時授權、套件、信任紀錄、tap 和日誌。 |
 
 ### 第二階段：多螢幕 Space 切換與 CLI 偵測
 

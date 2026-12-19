@@ -1,26 +1,44 @@
-//! Session tap on the main run loop. Only the explicit startup probe posts events.
+//! The main run loop owns the tap. Only a decision crosses the callback boundary.
+mod shortcuts;
+
+use self::shortcuts::{Sample, Shortcuts};
 use std::{
-    cell::Cell,
+    cell::{Cell, RefCell},
     ffi::c_void,
     ptr::{self, NonNull},
+    time::{Duration, Instant},
 };
+use win_keys::hotkeys::{Action, Decision, KeyEvent, Kind};
 
 type Ref = *mut c_void;
 type Callback = unsafe extern "C" fn(Ref, u32, Ref, Ref) -> Ref;
 
 // CGEventTypes.h and HIToolbox/Events.h
+const HID: u32 = 0;
 const SESSION: u32 = 1;
 const HEAD_INSERT: u32 = 0;
 const ACTIVE: u32 = 0;
 const DOWN: u32 = 10;
 const UP: u32 = 11;
+const FLAGS_CHANGED: u32 = 12;
 const TIMEOUT: u32 = 0xffff_fffe;
 const USER_DISABLED: u32 = 0xffff_ffff;
+const AUTOREPEAT: u32 = 8;
 const KEYCODE: u32 = 9;
 const SOURCE_PID: u32 = 41;
 const USER_DATA: u32 = 42;
 const F20: u16 = 0x5a;
 const PROBE_TAG: i64 = 0x574b_5052;
+const LOCK_TAG: i64 = 0x574b_4c4b;
+const Q: u16 = 0x0c;
+const CONTROL_COMMAND: u64 = (1 << 18) | (1 << 20);
+
+#[link(name = "AppKit", kind = "framework")]
+#[link(name = "objc")]
+unsafe extern "C" {
+    fn win_keys_finder_visible() -> bool;
+    fn win_keys_open_finder(visible: bool);
+}
 
 #[link(name = "ApplicationServices", kind = "framework")]
 unsafe extern "C" {
@@ -45,6 +63,8 @@ unsafe extern "C" {
     ) -> Ref;
     fn CGEventTapIsEnabled(tap: Ref) -> bool;
     fn CGEventCreateKeyboardEvent(source: Ref, code: u16, down: bool) -> Ref;
+    fn CGEventGetFlags(event: Ref) -> u64;
+    fn CGEventGetTimestamp(event: Ref) -> u64;
     fn CGEventSetFlags(event: Ref, flags: u64);
     fn CGEventSetIntegerValueField(event: Ref, field: u32, value: i64);
     fn CGEventGetIntegerValueField(event: Ref, field: u32) -> i64;
@@ -90,12 +110,27 @@ pub fn access() -> (bool, bool) {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum State {
+    Shortcuts,
     PassThrough,
     AwaitDown,
     AwaitUp,
     Complete,
     Disabled,
     OutOfOrder,
+}
+
+struct Session {
+    state: Cell<State>,
+    shortcuts: RefCell<Shortcuts>,
+}
+
+impl Session {
+    fn new(state: State) -> Self {
+        Self {
+            state: Cell::new(state),
+            shortcuts: RefCell::new(Shortcuts::new(Sample::clock(false))),
+        }
+    }
 }
 
 impl State {
@@ -118,15 +153,20 @@ fn is_probe(field: impl Fn(u32) -> i64) -> bool {
         && field(KEYCODE) == i64::from(F20)
 }
 
-// Called serially on the run loop that owns the Cell. The source is removed
-// and the port invalidated before the Cell leaves scope. Borrowed events
-// belong to CoreGraphics. Returning null filters only the probe's own pair.
+// Called serially on the run loop that owns the Session. Its source is removed
+// and the port invalidated before the Session leaves scope. Borrowed events
+// belong to CoreGraphics. No action, wait or logging in this callback.
 unsafe extern "C" fn handle(_: Ref, kind: u32, event: Ref, context: Ref) -> Ref {
-    let state = unsafe { &*context.cast::<Cell<State>>() };
+    let session = unsafe { &*context.cast::<Session>() };
+    let state = &session.state;
     if matches!(kind, TIMEOUT | USER_DISABLED) {
         state.set(State::Disabled);
+        session.shortcuts.borrow_mut().reset(Sample::clock(false));
         unsafe { CFRunLoopStop(CFRunLoopGetCurrent()) };
         return event;
+    }
+    if state.get() == State::Shortcuts && !event.is_null() {
+        return unsafe { filter_shortcut(session, kind, event, Sample::now()) };
     }
     if !state.get().pending() || event.is_null() || !matches!(kind, DOWN | UP) {
         return event;
@@ -142,23 +182,123 @@ unsafe extern "C" fn handle(_: Ref, kind: u32, event: Ref, context: Ref) -> Ref 
     ptr::null_mut()
 }
 
-fn probe_event(down: bool) -> Result<Owned, &'static str> {
+// The event is a non-null borrowed CGEvent for the duration of this call.
+unsafe fn filter_shortcut(session: &Session, kind: u32, event: Ref, now: Sample) -> Ref {
+    if now.secure {
+        session.shortcuts.borrow_mut().reset(now);
+        return event;
+    }
+    let field = |key| unsafe { CGEventGetIntegerValueField(event, key) };
+    let kind = match kind {
+        DOWN if field(AUTOREPEAT) != 0 => Kind::Repeat,
+        DOWN => Kind::Down,
+        UP => Kind::Up,
+        FLAGS_CHANGED => Kind::FlagsChanged,
+        _ => return event,
+    };
+    let Ok(keycode) = u16::try_from(field(KEYCODE)) else {
+        return event;
+    };
+    let key = KeyEvent {
+        keycode,
+        kind,
+        flags: unsafe { CGEventGetFlags(event) },
+        synthetic: field(SOURCE_PID) != 0 || matches!(field(USER_DATA), LOCK_TAG | PROBE_TAG),
+    };
+    let timestamp = unsafe { CGEventGetTimestamp(event) };
+    let decision = session.shortcuts.borrow_mut().filter(key, timestamp, now);
+    match decision {
+        Decision::Pass => event,
+        Decision::Suppress | Decision::Trigger(_) => ptr::null_mut(),
+    }
+}
+
+fn tagged_event(code: u16, down: bool, flags: u64, tag: i64) -> Result<Owned, &'static str> {
     unsafe {
         let event = Owned::new(
-            CGEventCreateKeyboardEvent(ptr::null_mut(), F20, down),
-            "cannot create probe event",
+            CGEventCreateKeyboardEvent(ptr::null_mut(), code, down),
+            "cannot create keyboard event",
         )?;
-        CGEventSetFlags(event.raw(), 0);
-        CGEventSetIntegerValueField(event.raw(), USER_DATA, PROBE_TAG);
+        CGEventSetFlags(event.raw(), flags);
+        CGEventSetIntegerValueField(event.raw(), USER_DATA, tag);
         Ok(event)
     }
 }
 
-fn serve(tap: &Owned, state: &Cell<State>, probe: bool) -> Result<(), &'static str> {
+fn probe_event(down: bool) -> Result<Owned, &'static str> {
+    tagged_event(F20, down, 0, PROBE_TAG)
+}
+
+fn lock_pair() -> Result<[Owned; 2], &'static str> {
+    // Set the exact chord on Q itself. Do not release the user's Option key
+    // or synthesize separate Control/Command transitions.
+    Ok([
+        tagged_event(Q, true, CONTROL_COMMAND, LOCK_TAG)?,
+        tagged_event(Q, false, CONTROL_COMMAND, LOCK_TAG)?,
+    ])
+}
+
+fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
+    const RUN_TIMED_OUT: i32 = 3;
+    const RUN_HANDLED_SOURCE: i32 = 4;
+    const POLL: Duration = Duration::from_millis(250);
+    let mut last_check = Instant::now();
+    let mut last_sample = Instant::now();
+    eprintln!("pid={} tap=active mode=shortcuts", std::process::id());
+    loop {
+        // Return after handling one source. A trigger is consumed on this
+        // turn, after Quartz receives the callback's filtering decision.
+        let result = unsafe { CFRunLoopRunInMode(kCFRunLoopDefaultMode, POLL.as_secs_f64(), 1) };
+        if session.state.get() == State::Disabled {
+            return Err("session tap disabled, stopping. Check access and restart the service.");
+        }
+        if !matches!(result, RUN_TIMED_OUT | RUN_HANDLED_SOURCE) {
+            return Err("session run loop exited unexpectedly");
+        }
+        // Other run-loop sources can keep firing even when no key events
+        // arrive. Do not rely on a timeout alone to notice Secure Input.
+        if last_sample.elapsed() >= POLL {
+            session.shortcuts.borrow_mut().observe(Sample::now());
+            last_sample = Instant::now();
+        }
+        let pending = session.shortcuts.borrow().pending_action();
+        if pending.is_some() || last_check.elapsed() >= Duration::from_secs(2) {
+            if !unsafe { CGEventTapIsEnabled(tap.raw()) } || access() != (true, true) {
+                return Err(
+                    "session tap or access lost. Check Accessibility and restart the service.",
+                );
+            }
+            last_check = Instant::now();
+        }
+        match pending {
+            None => (),
+            Some(Action::OpenFinder) => {
+                let visible = unsafe { win_keys_finder_visible() };
+                if session.shortcuts.borrow_mut().take(Sample::now()) == pending {
+                    unsafe { win_keys_open_finder(visible) };
+                }
+            }
+            Some(Action::LockScreen) => {
+                let pair = lock_pair()?;
+                if session.shortcuts.borrow_mut().take(Sample::now()) == pending {
+                    for event in pair {
+                        unsafe { CGEventPost(HID, event.raw()) };
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn serve(tap: &Owned, session: &Session) -> Result<(), &'static str> {
+    let state = &session.state;
     if !unsafe { CGEventTapIsEnabled(tap.raw()) } {
         return Err("session tap disabled at startup");
     }
-    if probe {
+    if state.get() == State::Shortcuts {
+        return serve_shortcuts(tap, session);
+    }
+    {
         let pair = [probe_event(true)?, probe_event(false)?];
         if unsafe { IsSecureEventInputEnabled() } != 0 {
             return Err("Secure Input active, probe skipped. Retry after leaving secure input.");
@@ -191,7 +331,11 @@ fn serve(tap: &Owned, state: &Cell<State>, probe: bool) -> Result<(), &'static s
 }
 
 pub fn run(probe: bool) -> Result<(), &'static str> {
-    let state = Cell::new(State::PassThrough);
+    let session = Session::new(if probe {
+        State::PassThrough
+    } else {
+        State::Shortcuts
+    });
     // The input mask only contains keyboard events. If the session cannot
     // supply them, creating the active tap must fail.
     unsafe {
@@ -200,9 +344,9 @@ pub fn run(probe: bool) -> Result<(), &'static str> {
                 SESSION,
                 HEAD_INSERT,
                 ACTIVE,
-                (1 << DOWN) | (1 << UP),
+                (1 << DOWN) | (1 << UP) | (1 << FLAGS_CHANGED),
                 handle,
-                ptr::from_ref(&state).cast_mut().cast(),
+                ptr::from_ref(&session).cast_mut().cast(),
             ),
             "cannot create active session tap. Check Accessibility and the GUI session.",
         )?;
@@ -212,7 +356,7 @@ pub fn run(probe: bool) -> Result<(), &'static str> {
         )?;
         let loop_ref = CFRunLoopGetCurrent();
         CFRunLoopAddSource(loop_ref, source.raw(), kCFRunLoopDefaultMode);
-        let result = serve(&tap, &state, probe);
+        let result = serve(&tap, &session);
         CFRunLoopRemoveSource(loop_ref, source.raw(), kCFRunLoopDefaultMode);
         CFMachPortInvalidate(tap.raw());
         result
@@ -220,84 +364,4 @@ pub fn run(probe: bool) -> Result<(), &'static str> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    // Exercise the callback with local Quartz objects. Never post or create a tap.
-    fn deliver(state: &Cell<State>, kind: u32, event: &Owned) -> Ref {
-        unsafe {
-            handle(
-                ptr::null_mut(),
-                kind,
-                event.raw(),
-                ptr::from_ref(state).cast_mut().cast(),
-            )
-        }
-    }
-
-    #[test]
-    fn only_a_complete_ordered_pair_passes() {
-        let down = probe_event(true).unwrap();
-        let up = probe_event(false).unwrap();
-        let state = Cell::new(State::AwaitDown);
-        assert!(deliver(&state, DOWN, &down).is_null());
-        assert_eq!(state.get(), State::AwaitUp);
-        assert!(deliver(&state, UP, &up).is_null());
-        assert_eq!(state.get(), State::Complete);
-        assert_eq!(deliver(&state, DOWN, &down), down.raw());
-    }
-
-    #[test]
-    fn incomplete_or_reversed_pair_is_not_a_success() {
-        assert_eq!(State::AwaitDown.received(UP), State::OutOfOrder);
-        assert_eq!(State::AwaitUp.received(DOWN), State::OutOfOrder);
-        assert!(State::AwaitDown.received(DOWN).pending());
-    }
-
-    #[test]
-    fn pass_through_even_for_tagged_events_outside_probe() {
-        let state = Cell::new(State::PassThrough);
-        let event = probe_event(true).unwrap();
-        assert_eq!(deliver(&state, DOWN, &event), event.raw());
-        assert_eq!(state.get(), State::PassThrough);
-    }
-
-    #[test]
-    fn untagged_f20_does_not_advance_the_probe() {
-        let state = Cell::new(State::AwaitDown);
-        let raw = unsafe { CGEventCreateKeyboardEvent(ptr::null_mut(), F20, true) };
-        let event = Owned::new(raw, "create plain F20").unwrap();
-        assert_eq!(deliver(&state, DOWN, &event), event.raw());
-        assert_eq!(state.get(), State::AwaitDown);
-    }
-
-    #[test]
-    fn tag_pid_and_key_must_all_match() {
-        let pid = i64::from(std::process::id());
-        let f20 = i64::from(F20);
-        for (tag, source, code) in [(0, pid, f20), (PROBE_TAG, 0, f20), (PROBE_TAG, pid, 14)] {
-            assert!(!is_probe(|field| match field {
-                USER_DATA => tag,
-                SOURCE_PID => source,
-                KEYCODE => code,
-                _ => unreachable!(),
-            }));
-        }
-    }
-
-    #[test]
-    fn disabled_tap_is_a_failure_even_without_an_event() {
-        for kind in [TIMEOUT, USER_DISABLED] {
-            let state = Cell::new(State::AwaitUp);
-            unsafe {
-                handle(
-                    ptr::null_mut(),
-                    kind,
-                    ptr::null_mut(),
-                    ptr::from_ref(&state).cast_mut().cast(),
-                );
-            }
-            assert_eq!(state.get(), State::Disabled);
-        }
-    }
-}
+mod tests;
