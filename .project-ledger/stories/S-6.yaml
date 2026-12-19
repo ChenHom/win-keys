@@ -1,0 +1,40 @@
+schema_version: 1
+kind: story
+id: S-6
+title: 確認 win-keys 公開範圍、授權條款與發布前檢查
+status: pending
+description: |
+  Andrew 決定暫不公開。維持原有私有庫，公開方式和授權條款留待日後決定。
+  這則工作只準備公開前的審查資料，沒有授權改變可見性、推送、建立公開庫、發布 Release 或更新正式 tap。
+
+  再次評估公開時，逐項完成並記錄結果。
+  1. 確認原庫公開或另建乾淨公開庫，以及儲存庫名稱、對外作者身分和授權條款。若採用開源授權，核對 LICENSE、套件與 Formula 的授權標示和第三方聲明。
+  2. 重新盤點預計公開的所有分支、標籤、提交歷史、作者信箱、Actions、議題、附件與日誌。檢查金鑰、主機名、本機路徑、實驗紀錄及 AEP 資料。刪除目前檔案不會移除舊歷史。保留不含敏感值的掃描結果。
+  3. 以核准的檔案清單建立乾淨副本，檢查連結並從該副本執行測試與兩次建置。核對 arm64、版本、ad hoc 簽章、封存檔清單及 SHA-256。
+     釐清單例測試偶發失敗，確認修正並保留平行重測結果。S-5 在 macOS 27.2.1 與 Rust 1.93.1 執行 cargo test --release --locked --offline --bin win-keys 對應的測試檔時，平行重跑 250 輪有 5 輪在 src/instance/tests.rs:48 重新取鎖得到 already running。改為 --test-threads=1 的 250 輪全過。需區分測試間干擾與實際服務重啟問題。
+  4. 依 S-5 候選版的 docs/local-homebrew.md 使用專案外的本機測試 tap 驗證安裝、服務、只授權 win-keys、快捷鍵、單例、升級後重新授權及移除。記錄實測結果和未測項。正式 Formula 只保留在 andrew0928/homebrew-tools。
+  5. 將候選提交、準備公開的檔案與歷史、發行附件、預定 Release 網址及 Formula 差異交給 Andrew 確認。未獲明確決定時維持私有。若日後獲准，交回 S-5 執行發布、匿名下載校驗及正式安裝驗收。
+
+  完成條件為公開範圍與授權選擇已有明確紀錄、必要檢查可追溯、已修正或排除不宜公開的內容，並記錄最終發布決定。檢查通過不代表已獲發布授權。
+refs:
+- S-5
+- ADR-1
+- LL-1
+paths:
+- LICENSE
+- PUBLICATION.md
+- src/instance/tests.rs
+depends_on:
+- S-4
+layer: L-1
+wave: null
+release: null
+change: C-4
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T14:41:16.077Z
+updated_at: 2026-12-19T14:53:11.777Z
+data: {}

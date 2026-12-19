@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2aedda984e6d0-143b9-0
+title: Records updated
+status: recorded
+description: Andrew 延後公開。只補本機驗證文件並提交，不合併或發布。
+refs:
+- attempt-18f2a1fd9c485c78-d26a-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T14:44:28.329Z
+updated_at: 2026-12-19T14:44:28.329Z
+data:
+  recorded_at: 2026-12-19T14:44:28.329Z
+  revisions:
+    attempt-18f2a1fd9c485c78-d26a-0: b69c063a75bc5ec2675ccac6dd7bf4a958647913b53032ff70e9b535c00bb52a
+  transitions:
+  - after_revision: b69c063a75bc5ec2675ccac6dd7bf4a958647913b53032ff70e9b535c00bb52a
+    before_revision: 612c677c30c32c59ad15b6fbfad5631f7e9e09783591d616d7712a9de6e8bfd0
+    from: review
+    id: attempt-18f2a1fd9c485c78-d26a-0
+    kind: attempt
+    to: running

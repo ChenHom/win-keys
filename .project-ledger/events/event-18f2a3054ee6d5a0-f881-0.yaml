@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a3054ee6d5a0-f881-0
+title: Records updated
+status: recorded
+description: S-5 本機候選及外部 Formula 草案已備妥。Andrew 要求先盤點公開範圍，正式發布和驗收待決定。
+refs:
+- attempt-18f2a1fd9c485c78-d26a-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T11:07:24.468Z
+updated_at: 2026-12-19T11:07:24.468Z
+data:
+  recorded_at: 2026-12-19T11:07:24.468Z
+  revisions:
+    attempt-18f2a1fd9c485c78-d26a-0: 612c677c30c32c59ad15b6fbfad5631f7e9e09783591d616d7712a9de6e8bfd0
+  transitions:
+  - after_revision: 612c677c30c32c59ad15b6fbfad5631f7e9e09783591d616d7712a9de6e8bfd0
+    before_revision: 84c13c9672d0e7cf46f07789799b6ae160976805c1119686b4da0d1473d965e5
+    from: running
+    id: attempt-18f2a1fd9c485c78-d26a-0
+    kind: attempt
+    to: review

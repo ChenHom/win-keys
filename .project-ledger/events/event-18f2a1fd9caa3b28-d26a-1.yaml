@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f2a1fd9caa3b28-d26a-1
+title: Records updated
+status: recorded
+description: Andrew 指示啟動 S-5。準備單檔發布、外部 Formula、操作文件與實機驗收，依指定的發布範圍交付。
+refs:
+- attempt-18f2a1fd9c485c78-d26a-0
+- S-5
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:48:31.901Z
+updated_at: 2026-12-19T10:48:31.901Z
+data:
+  recorded_at: 2026-12-19T10:48:31.901Z
+  revisions:
+    S-5: 0abb28163c3cb35557f583d58a4ae2d93237496c75babdc709aeebe78d40c167
+    attempt-18f2a1fd9c485c78-d26a-0: 29eafe94d020ce656462f94d86742c7280d7247c04f5700a1b8f136ec96ae4e5
+  transitions:
+  - after_revision: 29eafe94d020ce656462f94d86742c7280d7247c04f5700a1b8f136ec96ae4e5
+    before_revision: null
+    from: null
+    id: attempt-18f2a1fd9c485c78-d26a-0
+    kind: attempt
+    to: prepared
+  - after_revision: 0abb28163c3cb35557f583d58a4ae2d93237496c75babdc709aeebe78d40c167
+    before_revision: e08fec0ff44eb024c2f80ec535de92d774ee336c1e48f5f2ecfe3a2b98f4d971
+    from: pending
+    id: S-5
+    kind: story
+    to: in_progress

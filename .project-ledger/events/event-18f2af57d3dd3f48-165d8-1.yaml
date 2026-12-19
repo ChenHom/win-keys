@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2af57d3dd3f48-165d8-1
+title: Records updated
+status: recorded
+description: 檢查本機 Homebrew 文件和準備腳本的候選提交 8a76f90。此項目只執行 Rust 測試，發布仍暫停。
+refs:
+- check-18f2af57aa2f2850-165d8-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T14:53:13.025Z
+updated_at: 2026-12-19T14:53:13.025Z
+data:
+  recorded_at: 2026-12-19T14:53:13.025Z
+  revisions:
+    check-18f2af57aa2f2850-165d8-0: 4652c3d043250aa6c3493481d1d4383638c06611b76b9d77788f36c332f347d7
+  transitions:
+  - after_revision: 4652c3d043250aa6c3493481d1d4383638c06611b76b9d77788f36c332f347d7
+    before_revision: null
+    from: null
+    id: check-18f2af57aa2f2850-165d8-0
+    kind: evidence
+    to: pass

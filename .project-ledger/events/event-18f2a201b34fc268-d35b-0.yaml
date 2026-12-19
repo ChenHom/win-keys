@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a201b34fc268-d35b-0
+title: Records updated
+status: recorded
+description: 開始準備可重現的 Apple Silicon 安裝包與獨立 homebrew-tools 變更。原始碼儲存庫目前私有，發布位置待確認。
+refs:
+- attempt-18f2a1fd9c485c78-d26a-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:48:49.461Z
+updated_at: 2026-12-19T10:48:49.461Z
+data:
+  recorded_at: 2026-12-19T10:48:49.461Z
+  revisions:
+    attempt-18f2a1fd9c485c78-d26a-0: 84c13c9672d0e7cf46f07789799b6ae160976805c1119686b4da0d1473d965e5
+  transitions:
+  - after_revision: 84c13c9672d0e7cf46f07789799b6ae160976805c1119686b4da0d1473d965e5
+    before_revision: 29eafe94d020ce656462f94d86742c7280d7247c04f5700a1b8f136ec96ae4e5
+    from: prepared
+    id: attempt-18f2a1fd9c485c78-d26a-0
+    kind: attempt
+    to: running

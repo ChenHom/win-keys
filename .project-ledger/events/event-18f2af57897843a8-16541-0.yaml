@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2af57897843a8-16541-0
+title: Records updated
+status: recorded
+description: 補記平行單例測試的重現結果，列為同一則公開前待辦的檢查項目。
+refs:
+- S-6
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T14:53:11.777Z
+updated_at: 2026-12-19T14:53:11.777Z
+data:
+  recorded_at: 2026-12-19T14:53:11.777Z
+  revisions:
+    S-6: 55b5d390a6baad23b7b2ce6eec59f2f2bfbfe216dde9ade0a62f1e49758f36e1
+  transitions:
+  - after_revision: 55b5d390a6baad23b7b2ce6eec59f2f2bfbfe216dde9ade0a62f1e49758f36e1
+    before_revision: 304e9b0416d342a7e3b5298beb420c954782227ace0d524813cd2d5c78c11f95
+    from: pending
+    id: S-6
+    kind: story
+    to: pending

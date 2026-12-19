@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2af579ae83530-16585-0
+title: Records updated
+status: recorded
+description: S-5 8a76f90 與 homebrew-tools fd188ab，macOS 27.2.1 arm64，Rust 1.93.1、Homebrew 7.0.21。兩次乾淨建置相符。依 docs/local-homebrew.md 直接安裝 0.1.0，以及從 0.1.0-rc.1 升級，brew test、簽章與 cmp 通過。0.1.0 的 CDHash 為 644fb6f0ab5c06d5b29bed26e4d7e7e4bd9d7249。未授權時兩版均執行一次並以 1 結束。已停用並清除測試版本與臨時 tap。未測使用者授權、實體快捷鍵、升級後重新授權及正式下載。另見 S-6 的平行單例測試偶發失敗。維持私有，暫停發布。
+refs:
+- attempt-18f2a1fd9c485c78-d26a-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T14:53:12.070Z
+updated_at: 2026-12-19T14:53:12.070Z
+data:
+  recorded_at: 2026-12-19T14:53:12.070Z
+  revisions:
+    attempt-18f2a1fd9c485c78-d26a-0: 96d6cae355c5ef01c93644a8202b1380b42acb14d33127a03768bb982e4aad87
+  transitions:
+  - after_revision: 96d6cae355c5ef01c93644a8202b1380b42acb14d33127a03768bb982e4aad87
+    before_revision: b69c063a75bc5ec2675ccac6dd7bf4a958647913b53032ff70e9b535c00bb52a
+    from: running
+    id: attempt-18f2a1fd9c485c78-d26a-0
+    kind: attempt
+    to: review

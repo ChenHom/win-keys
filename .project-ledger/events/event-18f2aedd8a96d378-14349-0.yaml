@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2aedd8a96d378-14349-0
+title: Records updated
+status: recorded
+description: 將審查範圍與 S-5 發布實作分開，避免審查等待發布。
+refs:
+- S-6
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T14:44:27.810Z
+updated_at: 2026-12-19T14:44:27.810Z
+data:
+  recorded_at: 2026-12-19T14:44:27.810Z
+  revisions:
+    S-6: 304e9b0416d342a7e3b5298beb420c954782227ace0d524813cd2d5c78c11f95
+  transitions:
+  - after_revision: 304e9b0416d342a7e3b5298beb420c954782227ace0d524813cd2d5c78c11f95
+    before_revision: a84a0c05ee3b1b89aceb33799cab38e231236484af1153d17157c2d5334958c8
+    from: pending
+    id: S-6
+    kind: story
+    to: pending

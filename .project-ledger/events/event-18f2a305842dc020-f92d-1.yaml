@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a305842dc020-f92d-1
+title: Records updated
+status: recorded
+description: S-5 本機候選 a4ec9e56dbf9e642cc26cf60c6299f4ac56b66e8，homebrew-tools 本機分支 win-keys-v0.1.0 的 Formula 與使用說明 fd188abb66afd0bc5b7af2736ff984d9f84de6a4。Apple Silicon macOS 27.2.1 (26B131)，Rust 1.93.1，Apple Clang 21.0.0，SDK 27.2，Homebrew 7.0.21-166-g45fabad。版本 0.1.0，arm64，ad hoc io.github.andrew0928.win-keys，CDHash 644fb6f0ab5c06d5b29bed26e4d7e7e4bd9d7249，執行檔 SHA-256 02ea77a5b23d3a4eee39e299917fda516aa19cce25fccd52c69b69e3ccbd06ae，tar.gz SHA-256 9ba3fadfd4d1610a0867ebdc5c1014da33546979c5e84d6ee038507439b3cf89。單用 -reproducible 時不同長度目錄重建出現 48 bytes 差異，連結時改用 -reproducible,-S,-x 後 UUID、執行檔、簽章和封存檔皆可重現。17 個公開候選檔案在隔離目錄重建相同封存檔，36 項測試通過。打包拒絕預發行版本及衝突檔名。debug、release 各 36 項，fmt、clippy -D warnings、brew style、臨時 Formula brew audit 和 brew test 通過。專案外 local/win-keys-s5/win-keys 以本機檔案網址替代下載網址。臨時 0.1.0-rc.1 由 S-4 原始碼只改版本製作，正常安裝及實際 brew upgrade 至候選 0.1.0。前後執行檔與各自封存檔比對相同。RC 58065、新版 60297、60543 均以一般帳號 brew services run，實體路徑正確，未授權時服務顯示 accessibility=false post=false，僅啟動一次、結束碼 1，stop 後卸載，沒有登入啟動項目。升級保留的兩版均已移除，另測首次安裝與移除 0.1.0，確認沒有程序、捷徑或指令。臨時 tap、測試信任紀錄、快取、日誌及空鎖檔已移除。未修改權限。C-4 尚未完成，原庫私有，Andrew 要求先確認公開範圍。尚未推送、公開或發布。未實測從正式 GitHub Release 安裝、正式版本間升級、此版本背景授權後快捷鍵與授權延續。不得以本機候選測試代替發布驗收。
+refs:
+- check-18f2a3056858e348-f92d-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T11:07:25.362Z
+updated_at: 2026-12-19T11:07:25.362Z
+data:
+  recorded_at: 2026-12-19T11:07:25.362Z
+  revisions:
+    check-18f2a3056858e348-f92d-0: c372722f958e96bbee07a68f8fa0490a1f51ff3ea19d57a3f37cd360576dff91
+  transitions:
+  - after_revision: c372722f958e96bbee07a68f8fa0490a1f51ff3ea19d57a3f37cd360576dff91
+    before_revision: null
+    from: null
+    id: check-18f2a3056858e348-f92d-0
+    kind: evidence
+    to: pass
