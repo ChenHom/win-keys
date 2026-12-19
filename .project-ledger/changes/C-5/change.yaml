@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-5
 title: 按住 Option 時每次獨立按下 E 都要新增 Finder 視窗
-status: accepted
+status: closed
 description: 在 S-4 的 C-3 上增加視窗數驗收。按住 Option 按兩次 E 必須新增兩個獨立視窗，每次都保留舊視窗。觸發次數從 E 的按下和放開判定。只對 Finder 執行新增視窗命令，保留原生預設位置及 S-3 的重複按鍵與放行規則。
 refs:
 - ADR-2
@@ -20,11 +20,24 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-19T10:01:52.281Z
-updated_at: 2026-12-19T10:02:44.596Z
+updated_at: 2026-12-19T10:36:52.031Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Andrew
   design_artifact: docs/design/finder-windows.md
+  publication_evidence:
+  - delivery: delivery-18f2a151fbaa0218-c5f5-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 0acaf241e892d8836a8c4e151e36ba207c0999ec
+    integration_fingerprint: 25e7dee78b4b8af161316e4273020a1bb83f58e0673a43d7a6df3a189e9cd6fd
+    integration_head: 0acaf241e892d8836a8c4e151e36ba207c0999ec
+    producer:
+      binary_sha256: 8949ff7a12f842b2a7956d9012558c9948aa6ddc58a904f898b87af5ad175ac2
+      cli_version: 5.0.5
+    story: S-4
+    verification_evidence:
+    - check-18f2a14e7b465890-c361-0
+    verification_fingerprint: 25e7dee78b4b8af161316e4273020a1bb83f58e0673a43d7a6df3a189e9cd6fd
   specs:
   - baseline: null
     capability: finder-windows

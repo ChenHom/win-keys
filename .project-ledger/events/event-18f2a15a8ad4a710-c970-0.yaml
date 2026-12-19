@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a15a8ad4a710-c970-0
+title: Records updated
+status: recorded
+description: S-4 已合併至本機 develop 0acaf24，收錄 C-5 規格及對應驗收。
+refs:
+- C-5
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:36:51.522Z
+updated_at: 2026-12-19T10:36:51.522Z
+data:
+  recorded_at: 2026-12-19T10:36:51.522Z
+  revisions:
+    C-5: ace17b56f0600254214a2a49c1f6bb51d5cd7d4d1c090c06f94c2cfed17fdc5a
+  transitions:
+  - after_revision: ace17b56f0600254214a2a49c1f6bb51d5cd7d4d1c090c06f94c2cfed17fdc5a
+    before_revision: e2be73c1b690f61e17f5e4b859df142d96d09d0eee2830000a49a27118281a49
+    from: accepted
+    id: C-5
+    kind: change
+    to: published

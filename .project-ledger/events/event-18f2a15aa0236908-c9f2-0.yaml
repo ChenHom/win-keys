@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a15aa0236908-c9f2-0
+title: Records updated
+status: recorded
+description: S-4 實作與驗收結案。合併後在 develop 重跑 debug、release 各 36 項、cargo fmt、clippy、release build 與 CLI 說明及版本檢查通過。
+refs:
+- C-3
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:36:51.880Z
+updated_at: 2026-12-19T10:36:51.880Z
+data:
+  recorded_at: 2026-12-19T10:36:51.880Z
+  revisions:
+    C-3: b9cfab76942a3e134a95ffcacd170f7082ad7c0f87b55f372c2face803bb9e2c
+  transitions:
+  - after_revision: b9cfab76942a3e134a95ffcacd170f7082ad7c0f87b55f372c2face803bb9e2c
+    before_revision: 8de926fa2d1af36993b7dc5ed8d309623ba8dec83db5c9eb591513a93d3f44a3
+    from: published
+    id: C-3
+    kind: change
+    to: closed

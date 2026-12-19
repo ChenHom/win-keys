@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a14e8ac86c68-c361-1
+title: Records updated
+status: recorded
+description: 'S-4 0acaf241e892d8836a8c4e151e36ba207c0999ec，C-6。macOS 27.2.1 26B131 arm64，Rust 1.93.1，Homebrew 7.0.21-166-g45fabad。前版 6832081 的兩份前景 run（46579、46580）均有 tap=active。新版只允許一份，46753 持有時 46754 即使更換 HOME、TMPDIR、執行路徑也只輸出 win-keys: already running，狀態 1。--probe 同樣被拒。doctor、--help、無參數、--version、無效參數照常。SIGKILL、SIGINT 後 46761、46763 可依序重啟。三輪並行各啟動 12 份，來源為開發版、release、簽章副本與 Cellar，只有 49234、49248、49262 各取得一輪監聽，33 份重複者立即退出，鎖檔 0600、0 bytes。沙箱內無法取得使用者快取目錄，run 診斷後退出 1。臨時 Formula local/win-keys-s4/win-keys-s4，安裝檔 ad hoc 簽章核對相同，SHA-256 97e65c72af683f77f739751aee8dda48d5e960efaf7beadfa2f02aaa8865cb44。前景 48373 監聽期間 brew services run 僅執行一次，服務只輸出重複啟動並退出 1。停止並放鎖後服務 48694 可進入未授權檢查並退出 1，安裝檔前景啟動 48855 正常且拒絕兩種 run。反向測試在服務 49091 持鎖檢查權限期間啟動 CLI 49092，CLI 只輸出重複啟動並退出 1，服務正常回報未授權。所有測試程序與服務已停止，測試套件、臨時 tap、信任紀錄、日誌、快取與測試鎖已移除，沒有登入啟動項目。未變更權限。C-3、C-5 攔截與動作檔案與 6832081 完全相同，沿用 Andrew 兩輪實體按鍵驗收 event-18f2a01b0d9e5a60-a2b7-1。新版前景實測就緒，未重做背景授權或實體按鍵、未用第二帳號。debug、release 各 36 項、fmt、Clippy -D warnings 和 Clang 語法檢查通過。'
+refs:
+- check-18f2a14e7b465890-c361-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:35:59.982Z
+updated_at: 2026-12-19T10:35:59.982Z
+data:
+  recorded_at: 2026-12-19T10:35:59.982Z
+  revisions:
+    check-18f2a14e7b465890-c361-0: c2a9aa2ab1ed5ebe2a7b2952217759c0895cc9512f63314fc79df66eb572f2fa
+  transitions:
+  - after_revision: c2a9aa2ab1ed5ebe2a7b2952217759c0895cc9512f63314fc79df66eb572f2fa
+    before_revision: null
+    from: null
+    id: check-18f2a14e7b465890-c361-0
+    kind: evidence
+    to: pass

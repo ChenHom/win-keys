@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f2a0d9f9b05318-b3a0-1
+title: Records updated
+status: recorded
+description: 完成 S-4 的 C-3、C-5、C-6。從 6832081 延續，驗證後合併至本機 develop。
+refs:
+- attempt-18f2a0d9f9495000-b3a0-0
+- S-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:27:39.331Z
+updated_at: 2026-12-19T10:27:39.331Z
+data:
+  recorded_at: 2026-12-19T10:27:39.331Z
+  revisions:
+    S-4: 96a018b394c9546bd135e17b619181da482b22d50d8d5d86bc917810d689382e
+    attempt-18f2a0d9f9495000-b3a0-0: b724e27bc8fdde0f5321dd629e07cf9982d33b2f0dd38699f1bd9eb2fce8a899
+  transitions:
+  - after_revision: b724e27bc8fdde0f5321dd629e07cf9982d33b2f0dd38699f1bd9eb2fce8a899
+    before_revision: null
+    from: null
+    id: attempt-18f2a0d9f9495000-b3a0-0
+    kind: attempt
+    to: prepared
+  - after_revision: 96a018b394c9546bd135e17b619181da482b22d50d8d5d86bc917810d689382e
+    before_revision: 8de90d3e7694e42d2a859b27c0818d62aaea2b17008b7246c6b2f28ec8ee7e85
+    from: pending
+    id: S-4
+    kind: story
+    to: in_progress

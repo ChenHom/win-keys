@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f2a0d9f9495000-b3a0-0
+title: Implement S-4
+status: done
+description: ''
+refs:
+- S-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:27:39.324Z
+updated_at: 2026-12-19T10:36:14.866Z
+data:
+  base: 3835e9f980386b2d723e2b72145bf29a8a086342
+  branch: aep/S-4-attempt-18f2a0d9f9495000-b3a0-0
+  cli_version: 5.0.5
+  guidance_digest: e24dbf2a2ed0132eb4ca251d46ab10474102ddf30b76fe6684ae8d49b8ad840f
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/S-4-singleton

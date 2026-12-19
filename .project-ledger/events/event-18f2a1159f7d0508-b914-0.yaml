@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a1159f7d0508-b914-0
+title: Records updated
+status: recorded
+description: 保留 6832081 的攔截與動作。C-6 加入使用者獨占鎖，先做權限檢查前的互斥。前版兩個 PID 都進入監聽，新版僅一份成功。前景 SIGKILL、SIGINT 後可再啟動。
+refs:
+- attempt-18f2a0d9f9495000-b3a0-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:31:55.516Z
+updated_at: 2026-12-19T10:31:55.516Z
+data:
+  recorded_at: 2026-12-19T10:31:55.516Z
+  revisions:
+    attempt-18f2a0d9f9495000-b3a0-0: bfa49c17565ea863fcb81fa9e85b9479646618de3ba8109bb45424e57c61cc27
+  transitions:
+  - after_revision: bfa49c17565ea863fcb81fa9e85b9479646618de3ba8109bb45424e57c61cc27
+    before_revision: d6ddfc583f50f0f956089080e183919ce9e149aa8f6bdc5a9f4bb5e1d2aea909
+    from: running
+    id: attempt-18f2a0d9f9495000-b3a0-0
+    kind: attempt
+    to: review

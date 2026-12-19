@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-4
 title: 接上 Finder 與 macOS 鎖定動作
-status: pending
+status: integrated
 description: 連接服務與按鍵狀態機。測試按住 Option 不放，每次獨立按 E 都新增一個 Finder 視窗，確認長按只新增一個。測試鎖定後需解鎖、放行清單、權限異常及服務啟停。同一帳號的前景與背景 run（含 --probe）共用一把獨占鎖，確認重複啟動、異常結束與診斷行為。多螢幕切換留到第二階段。
 refs: []
 paths:
@@ -28,5 +28,6 @@ required_checks:
 required_gates: []
 risk: standard
 created_at: 2026-12-18T18:24:20.261Z
-updated_at: 2026-12-19T10:27:23.790Z
-data: {}
+updated_at: 2026-12-19T10:36:14.866Z
+data:
+  delivery: delivery-18f2a151fbaa0218-c5f5-0

@@ -1,0 +1,48 @@
+schema_version: 1
+kind: event
+id: event-18f2a15201fb60f8-c5f5-6
+title: Records updated
+status: recorded
+description: 依 Andrew 指示合併完成單一執行個體支援的 S-4 到本機 develop，未推送或上傳發行檔。
+refs:
+- delivery-18f2a151fbaa0218-c5f5-0
+- S-4
+- attempt-18f2a0d9f9495000-b3a0-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:36:14.866Z
+updated_at: 2026-12-19T10:36:14.866Z
+data:
+  recorded_at: 2026-12-19T10:36:14.866Z
+  revisions:
+    S-4: 470565d7765f88e1d34d1e29b1ac276f05a9e313178dd4f28dd2068d882017db
+    attempt-18f2a0d9f9495000-b3a0-0: 319b9857a11873ebf73a3f2b22a848334bb4d4ffaec568087392ef93ae65257c
+    delivery-18f2a151fbaa0218-c5f5-0: 1c86474e85d630921c86e56d2e560403a7605371c5e57e3940af075ca83cbaf9
+  transitions:
+  - after_revision: 1c86474e85d630921c86e56d2e560403a7605371c5e57e3940af075ca83cbaf9
+    before_revision: 4e693c1ae0510f4343dd5ec842a9637f97c87edce150349ebdc60a61901b8825
+    from: prepared
+    id: delivery-18f2a151fbaa0218-c5f5-0
+    kind: delivery
+    to: integrated
+  - after_revision: 470565d7765f88e1d34d1e29b1ac276f05a9e313178dd4f28dd2068d882017db
+    before_revision: 96a018b394c9546bd135e17b619181da482b22d50d8d5d86bc917810d689382e
+    from: in_progress
+    id: S-4
+    kind: story
+    to: integrated
+  - after_revision: 319b9857a11873ebf73a3f2b22a848334bb4d4ffaec568087392ef93ae65257c
+    before_revision: bfa49c17565ea863fcb81fa9e85b9479646618de3ba8109bb45424e57c61cc27
+    from: review
+    id: attempt-18f2a0d9f9495000-b3a0-0
+    kind: attempt
+    to: done

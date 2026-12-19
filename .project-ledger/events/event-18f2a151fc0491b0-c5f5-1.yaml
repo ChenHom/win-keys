@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a151fc0491b0-c5f5-1
+title: Records updated
+status: recorded
+description: 依 Andrew 指示合併完成單一執行個體支援的 S-4 到本機 develop，未推送或上傳發行檔。
+refs:
+- delivery-18f2a151fbaa0218-c5f5-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:36:14.766Z
+updated_at: 2026-12-19T10:36:14.766Z
+data:
+  recorded_at: 2026-12-19T10:36:14.766Z
+  revisions:
+    delivery-18f2a151fbaa0218-c5f5-0: 4e693c1ae0510f4343dd5ec842a9637f97c87edce150349ebdc60a61901b8825
+  transitions:
+  - after_revision: 4e693c1ae0510f4343dd5ec842a9637f97c87edce150349ebdc60a61901b8825
+    before_revision: null
+    from: null
+    id: delivery-18f2a151fbaa0218-c5f5-0
+    kind: delivery
+    to: prepared

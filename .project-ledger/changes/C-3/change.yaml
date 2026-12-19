@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-3
 title: 用快捷鍵開啟 Finder 與鎖定登入工作階段
-status: accepted
+status: closed
 description: 將已測試的辨識器接到主動事件攔截，執行固定動作，不阻塞回呼、不記錄輸入、不繞過安全輸入。
 refs:
 - ADR-1
@@ -19,10 +19,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-18T18:24:18.951Z
-updated_at: 2026-12-18T18:24:19.878Z
+updated_at: 2026-12-19T10:36:51.879Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Andrew
+  publication_evidence:
+  - delivery: delivery-18f2a151fbaa0218-c5f5-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 0acaf241e892d8836a8c4e151e36ba207c0999ec
+    integration_fingerprint: 25e7dee78b4b8af161316e4273020a1bb83f58e0673a43d7a6df3a189e9cd6fd
+    integration_head: 0acaf241e892d8836a8c4e151e36ba207c0999ec
+    producer:
+      binary_sha256: 8949ff7a12f842b2a7956d9012558c9948aa6ddc58a904f898b87af5ad175ac2
+      cli_version: 5.0.5
+    story: S-4
+    verification_evidence:
+    - check-18f2a14e7b465890-c361-0
+    verification_fingerprint: 25e7dee78b4b8af161316e4273020a1bb83f58e0673a43d7a6df3a189e9cd6fd
   specs:
   - baseline: null
     capability: hotkey-actions
