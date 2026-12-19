@@ -1,0 +1,76 @@
+# 發行 win-keys
+
+首版的產品是 Apple Silicon Mac 上的單一執行檔。正式 Formula 和服務設定由 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 的 `Formula/win-keys.rb` 管理。準備安裝包可以離線進行。GitHub 公開範圍、授權條款與發布時機由維護者決定。
+
+## 準備候選版
+
+1. 更新 `Cargo.toml` 的版本並用 `cargo generate-lockfile --offline` 同步 `Cargo.lock`，檢查差異。正式版使用三段數字，Git 標籤採 `vMAJOR.MINOR.PATCH`。
+2. 在 Apple Silicon Mac 上記錄提交、macOS、Rust、Clang 與 SDK 版本。需要 Xcode Command Line Tools、Python 3 及 Rust 工具鏈的標準庫版權聲明。首版參考環境是 macOS 27.2.1、Rust 1.93.1、Python 3.9.6、Apple Clang 21.0.0、SDK 27.2。
+3. 從要發行的原始碼根目錄執行下列檢查。使用相同工具鏈重建。更換編譯器、SDK 或標準庫聲明都可能改變雜湊。
+
+```sh
+git status --short
+git rev-parse HEAD
+sw_vers
+rustc -Vv
+xcrun clang --version
+xcrun --show-sdk-version
+cargo fmt --check
+cargo clippy --locked --offline --all-targets -- -D warnings
+cargo test --locked --offline
+cargo test --locked --offline --release
+python3 scripts/package-release.py
+```
+
+腳本在兩個空目錄分別建置 `aarch64-apple-darwin`，設定最低部署目標為 macOS 11。連結時移除除錯資訊和局部符號，保留 Mach-O UUID。用 `io.github.andrew0928.win-keys` 進行無時間戳的 ad hoc 簽章，檢查架構、簽章和版本，兩份執行檔逐位元組相同才打包。封存檔固定檔名、順序、時間和權限，附上 Rust 的 `COPYRIGHT-library.html`。遇到同名但內容不同的產物會停止，可用 `--out` 指定另一個目錄。
+
+## 核對實際安裝包
+
+以下以 0.1.0 為例。請保存實際通過檢查的兩個輸出檔，發布時沿用它們。
+
+```sh
+cd target/dist
+archive=win-keys-v0.1.0-macos-arm64.tar.gz
+shasum -a 256 -c "$archive.sha256"
+tar -tzf "$archive"
+check_dir="$(mktemp -d)"
+tar -xzf "$archive" -C "$check_dir"
+file "$check_dir/win-keys"
+codesign --verify --strict "$check_dir/win-keys"
+codesign -dv --verbose=4 "$check_dir/win-keys"
+"$check_dir/win-keys" --version
+shasum -a 256 "$check_dir/win-keys"
+```
+
+核對 arm64、版本、Identifier、`Signature=adhoc` 和 CDHash。Formula 的 `sha256` 使用整份 tar.gz 的值。安裝後用 `cmp` 比較執行檔。
+
+## 公開與 Homebrew
+
+- 依維護者核定的儲存庫及提交建立 GitHub Release。先核對公開分支、歷史、提交者名稱與信箱、文件、授權條款及附件。若另建公開庫，從乾淨的公開目錄重跑測試與打包，確保與候選版相同。不要把本機紀錄、工具暫存或測試套件當作附件。
+- 在對應標籤附上 `win-keys-v0.1.0-macos-arm64.tar.gz` 與同名 `.sha256`。發布後從不帶 GitHub 憑證的下載網址取回檔案，與已驗證檔案比對。私有庫的附件不適合作為一般使用者的公開安裝來源。
+- 在外部 tap 更新首頁、正式下載網址、版本和封存檔雜湊。使用一般帳號，由 `service` 啟動 `opt_bin/"win-keys", "run"`，停用 `keep_alive`，標準錯誤寫到 `var/log/win-keys.log`。提交前執行 `brew style`，以整合後的 Formula 執行 `brew audit` 和 `brew test`。
+- 首次發行可在專案外用臨時 tap 和本機候選檔先測升級。用 `brew outdated --verbose win-keys` 確認版本順序。Homebrew 7.0.21 將 `0.1.0-dev` 排在 `0.1.0` 之後，`0.1.0-rc.1` 才能正常升至 `0.1.0`。不為測試上傳假的舊版本。第一次有兩個正式版本時再補跨正式版本升級證據。
+
+## 實機驗收
+
+依[第一階段驗收表](poc.md)使用尚未授權 Terminal 的一般帳號。先確認沒有既有安裝、服務、授權或使用者資料會受影響。只清理此次測試建立的資源。
+
+```sh
+brew install andrew0928/tools/win-keys
+brew test andrew0928/tools/win-keys
+exe="$(realpath "$(brew --prefix win-keys)/bin/win-keys")"
+file "$exe"
+codesign --verify --strict "$exe"
+codesign -dv --verbose=4 "$exe"
+cmp "$check_dir/win-keys" "$exe"
+"$exe" --version
+brew services run win-keys
+brew services info win-keys
+tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
+```
+
+1. 每次啟動等候數秒，核對新增日誌、PID 和實體路徑。未授權時只應啟動一次、回報權限提示並以 1 結束。檢查安裝目錄下 plist 的 Label，用 `launchctl print` 核對啟動次數。先停止服務。
+2. 由使用者[只授權 win-keys](../README.md#透過-homebrew-安裝)，重新啟動後核對 `tap=active mode=shortcuts`。按住 Option 按放兩次 E，應新增兩個視窗。長按只新增一個。讓使用者在方便時測試 Option + L 和解鎖。
+3. 確認另一個前景 `win-keys run` 被拒絕。停止後確認原 PID 消失、原生按鍵恢復。用 `run` 再啟動，核對新 PID、快捷鍵與沒有新增登入自啟項目。
+4. 先停用再升級。核對新檔實體路徑、版本、簽章和服務日誌。若設定頁開關仍開著但新版無法取得權限，請使用者先移除舊項目再加入新版，等候數秒後停掉重跑。見[授權實測紀錄](../lesson-learned/observations/LL-1.md)。
+5. 停止服務，由使用者移除測試權限後解除安裝。用 `brew list --versions win-keys`、`command -v win-keys` 和 `pgrep -x win-keys` 核對。檢查登入啟動目錄與已卸載的服務標籤。保留測試環境與結果，區分本機、正式下載和需要人操作的觀察。
