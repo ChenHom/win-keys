@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29656baed4538-8973-1
+title: Records updated
+status: recorded
+description: 用 Rust 1.93.1 在 arm64 macOS 27.2.1 驗證 S-3 按鍵配對與放行，包含 S-2 既有回歸測試。未安裝服務或啟動實體快捷鍵。
+refs:
+- check-18f29656abb7cea8-8973-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T07:15:00.521Z
+updated_at: 2026-12-19T07:15:00.521Z
+data:
+  recorded_at: 2026-12-19T07:15:00.521Z
+  revisions:
+    check-18f29656abb7cea8-8973-0: 8bca6a8c804870027b6f2aa7b86ce11222e554d427ab2fa6239dbc4b553c42a3
+  transitions:
+  - after_revision: 8bca6a8c804870027b6f2aa7b86ce11222e554d427ab2fa6239dbc4b553c42a3
+    before_revision: null
+    from: null
+    id: check-18f29656abb7cea8-8973-0
+    kind: evidence
+    to: pass

@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f285eb3091e630-7ad6-0
+title: Implement S-3
+status: done
+description: ''
+refs:
+- S-3
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T02:14:06.452Z
+updated_at: 2026-12-19T08:42:53.574Z
+data:
+  base: a8c9388eb4426616f713330923af613127e38b29
+  branch: aep/S-3-attempt-18f285eb3091e630-7ad6-0
+  cli_version: 5.0.5
+  guidance_digest: e24dbf2a2ed0132eb4ca251d46ab10474102ddf30b76fe6684ae8d49b8ad840f
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/S-3

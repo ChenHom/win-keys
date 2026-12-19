@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f285eb30f19260-7ad6-1
+title: Records updated
+status: recorded
+description: 依 Andrew 指示開工 S-3，從本機 develop 的 S-2 結案版本開始。
+refs:
+- attempt-18f285eb3091e630-7ad6-0
+- S-3
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T02:14:06.459Z
+updated_at: 2026-12-19T02:14:06.459Z
+data:
+  recorded_at: 2026-12-19T02:14:06.459Z
+  revisions:
+    S-3: 8c835df51964b7300381499788739f9ac2ac7c91b178bd6873f3e12331256638
+    attempt-18f285eb3091e630-7ad6-0: 06235d1627a3b791284469541c13f6c5a59d73f1f91276d49c6f0e9e25237fdd
+  transitions:
+  - after_revision: 06235d1627a3b791284469541c13f6c5a59d73f1f91276d49c6f0e9e25237fdd
+    before_revision: null
+    from: null
+    id: attempt-18f285eb3091e630-7ad6-0
+    kind: attempt
+    to: prepared
+  - after_revision: 8c835df51964b7300381499788739f9ac2ac7c91b178bd6873f3e12331256638
+    before_revision: 0aef2c830c8cf0fffa2db43f2b7b04298a66ec4164cd56e649562005fb648cfc
+    from: pending
+    id: S-3
+    kind: story
+    to: in_progress

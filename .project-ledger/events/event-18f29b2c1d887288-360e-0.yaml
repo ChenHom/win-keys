@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29b2c1d887288-360e-0
+title: Records updated
+status: recorded
+description: Andrew 確認前景測試視窗的手動按鍵驗證通過。合併至本機 develop 後，Rust 1.93.1 的 Debug 與 Release 各 20 項測試、格式和 Clippy 檢查通過。CLI doctor 在目前程序未獲授權時依預期回傳 1。S-4 再接上事件攔截與系統動作。
+refs:
+- C-2
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T08:43:35.050Z
+updated_at: 2026-12-19T08:43:35.050Z
+data:
+  recorded_at: 2026-12-19T08:43:35.050Z
+  revisions:
+    C-2: 20fb0bf868059672b3990adb1041abcb6aa2bf567804a6dda71d32ed7ca09b50
+  transitions:
+  - after_revision: 20fb0bf868059672b3990adb1041abcb6aa2bf567804a6dda71d32ed7ca09b50
+    before_revision: 9deb27f41fcbdea37682a4da32baf06bb3c6eb237da3830aa7d2410fc3f706eb
+    from: published
+    id: C-2
+    kind: change
+    to: closed

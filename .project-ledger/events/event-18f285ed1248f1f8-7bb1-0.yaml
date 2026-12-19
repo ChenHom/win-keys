@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f285ed1248f1f8-7bb1-0
+title: Records updated
+status: recorded
+description: 依 C-2 實作及測試 Option + E／L 判斷，保留 S-2 服務的實體按鍵放行行為。
+refs:
+- attempt-18f285eb3091e630-7ad6-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T02:14:14.534Z
+updated_at: 2026-12-19T02:14:14.534Z
+data:
+  recorded_at: 2026-12-19T02:14:14.534Z
+  revisions:
+    attempt-18f285eb3091e630-7ad6-0: 68eb8a9d856fd50b2648fda52992212e2c850794b0cfed2dbc95d7266c69660b
+  transitions:
+  - after_revision: 68eb8a9d856fd50b2648fda52992212e2c850794b0cfed2dbc95d7266c69660b
+    before_revision: 06235d1627a3b791284469541c13f6c5a59d73f1f91276d49c6f0e9e25237fdd
+    from: prepared
+    id: attempt-18f285eb3091e630-7ad6-0
+    kind: attempt
+    to: running

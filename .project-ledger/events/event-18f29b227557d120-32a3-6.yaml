@@ -1,0 +1,48 @@
+schema_version: 1
+kind: event
+id: event-18f29b227557d120-32a3-6
+title: Records updated
+status: recorded
+description: Andrew 已確認使用 c4a8c7b 的前景測試視窗通過手動按鍵測試，並指定合併至本機 develop。本次驗證涵蓋按鍵判斷，實際 Finder 和鎖定動作留到 S-4。
+refs:
+- delivery-18f29b226f757050-32a3-0
+- S-3
+- attempt-18f285eb3091e630-7ad6-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T08:42:53.574Z
+updated_at: 2026-12-19T08:42:53.574Z
+data:
+  recorded_at: 2026-12-19T08:42:53.574Z
+  revisions:
+    S-3: 9a762b45507dc1e4f6cc500a2a42acc6f5656194ccf552afd0660c9a59f54860
+    attempt-18f285eb3091e630-7ad6-0: 61828ec549bc28bf3b7861baee45bcc8ccd50f9d7780435ed2f0c796fda0b3fa
+    delivery-18f29b226f757050-32a3-0: b915c4f593015ec1e049c77cd675da9d534a8dd1308b4af94d30376eea295d13
+  transitions:
+  - after_revision: b915c4f593015ec1e049c77cd675da9d534a8dd1308b4af94d30376eea295d13
+    before_revision: 5e3b2cd22d650443d43f093cfcd396edb9f30f4702fe97dc25c76f30c0586fdd
+    from: prepared
+    id: delivery-18f29b226f757050-32a3-0
+    kind: delivery
+    to: integrated
+  - after_revision: 9a762b45507dc1e4f6cc500a2a42acc6f5656194ccf552afd0660c9a59f54860
+    before_revision: 8c835df51964b7300381499788739f9ac2ac7c91b178bd6873f3e12331256638
+    from: in_progress
+    id: S-3
+    kind: story
+    to: integrated
+  - after_revision: 61828ec549bc28bf3b7861baee45bcc8ccd50f9d7780435ed2f0c796fda0b3fa
+    before_revision: 840d69e9447d80c29dc1e34b2b02eb645e649dbf0813715a97b999be7394bf9b
+    from: review
+    id: attempt-18f285eb3091e630-7ad6-0
+    kind: attempt
+    to: done

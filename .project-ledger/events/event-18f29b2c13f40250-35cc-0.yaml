@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29b2c13f40250-35cc-0
+title: Records updated
+status: recorded
+description: 將已合併至本機 develop 的 C-2 按鍵辨識和放行規則納入專案規格。
+refs:
+- C-2
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T08:43:34.889Z
+updated_at: 2026-12-19T08:43:34.889Z
+data:
+  recorded_at: 2026-12-19T08:43:34.889Z
+  revisions:
+    C-2: 9deb27f41fcbdea37682a4da32baf06bb3c6eb237da3830aa7d2410fc3f706eb
+  transitions:
+  - after_revision: 9deb27f41fcbdea37682a4da32baf06bb3c6eb237da3830aa7d2410fc3f706eb
+    before_revision: 7697169832e28051b2ecd8ff56e59ca485bd59562a3820cd86323365edca7e4d
+    from: accepted
+    id: C-2
+    kind: change
+    to: published

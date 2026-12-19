@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2965443313da8-889b-0
+title: Records updated
+status: recorded
+description: S-3 候選版本 c4a8c7ba14aba70e32f9ab039043ba3cfc3d8ca4 已完成。初版全部放行時 8 項測試失敗，實作後含重置追加測試共 10 項通過。70 筆未送出的 Quartz 事件欄位與判斷結果吻合，CLI 仍維持放行。
+refs:
+- attempt-18f285eb3091e630-7ad6-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T07:14:49.922Z
+updated_at: 2026-12-19T07:14:49.922Z
+data:
+  recorded_at: 2026-12-19T07:14:49.922Z
+  revisions:
+    attempt-18f285eb3091e630-7ad6-0: 840d69e9447d80c29dc1e34b2b02eb645e649dbf0813715a97b999be7394bf9b
+  transitions:
+  - after_revision: 840d69e9447d80c29dc1e34b2b02eb645e649dbf0813715a97b999be7394bf9b
+    before_revision: 68eb8a9d856fd50b2648fda52992212e2c850794b0cfed2dbc95d7266c69660b
+    from: running
+    id: attempt-18f285eb3091e630-7ad6-0
+    kind: attempt
+    to: review
