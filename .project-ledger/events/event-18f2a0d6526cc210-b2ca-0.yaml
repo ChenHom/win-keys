@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a0d6526cc210-b2ca-0
+title: Records updated
+status: recorded
+description: Andrew 在討論 File::try_lock、立即拒絕第二份與結束自動解鎖後指示「補上 S4 對 singleton 支援, 完成後合併」。
+refs:
+- C-6
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:27:23.640Z
+updated_at: 2026-12-19T10:27:23.640Z
+data:
+  recorded_at: 2026-12-19T10:27:23.640Z
+  revisions:
+    C-6: a7f58e2ef6f042a48bc7a7726643cf2a83923878e8724ec15b2dd57cb28dc575
+  transitions:
+  - after_revision: a7f58e2ef6f042a48bc7a7726643cf2a83923878e8724ec15b2dd57cb28dc575
+    before_revision: 55a05a830344874e72d1f8a2053609e0c05800d6b497757ab3b955bba0dfe2ad
+    from: pending
+    id: C-6
+    kind: change
+    to: accepted

@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a01b0d9e5a60-a2b7-1
+title: Records updated
+status: recorded
+description: S-4 6832081bed2746b172a3d9f4ab1ea0415b183334，C-3、C-5 實機驗收。Apple Silicon macOS 27.2.1 (26B131)，ABC，雙螢幕。臨時 Formula local/win-keys-s4/win-keys-s4 安裝檔 SHA-256 e1695d04386b86446a3d0bd277a9f6a62625e5d49fd86be255374ff956a7d9cc。Andrew 移除原授權後重新加入 win-keys，服務 PID 40246 與重新執行的 41200 均 accessibility=true post=true、tap=active mode=shortcuts，PPID 1，未註冊登入啟動，兩輪皆已停止。各輪開始可見 Finder 視窗均為 0。Andrew 確認按住 Option 只放 E，再按 E 各新增一個獨立視窗，長按只新增一個，Option + L 鎖定需解鎖。停止後回復原生按鍵，重啟後再測連按、鎖定與編輯器放行均正常。啟動 104/46 秒時 RSS 15760/15696 KiB、CPU 皆 0.0%。以相同程式碼另測 7680 筆記憶體內 Quartz 事件通過，獨立主執行緒測試啟用 Carbon Secure Input，確認取消待處理動作、保護期間放行、結束後不重播且新按鍵可觸發。安全輸入未在密碼欄操作，實際睡眠喚醒和攔截失效僅以模擬驗證，未逐一實測所有應用程式與原生鎖定鍵。
+refs:
+- check-18f2a01aee7d7738-a2b7-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:13:59.327Z
+updated_at: 2026-12-19T10:13:59.327Z
+data:
+  recorded_at: 2026-12-19T10:13:59.327Z
+  revisions:
+    check-18f2a01aee7d7738-a2b7-0: 65ef6c22fb58d7a8ffe74499491f58058f0c6d2ff5cb070bda1ea91ed8ea0113
+  transitions:
+  - after_revision: 65ef6c22fb58d7a8ffe74499491f58058f0c6d2ff5cb070bda1ea91ed8ea0113
+    before_revision: null
+    from: null
+    id: check-18f2a01aee7d7738-a2b7-0
+    kind: evidence
+    to: pass

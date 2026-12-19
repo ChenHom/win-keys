@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29fecd644b330-9dd3-0
+title: Records updated
+status: recorded
+description: 保留 S-4 的同路徑重裝與重新授權實測，供 S-5 設計升級驗收。
+refs:
+- LL-1
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:10:40.830Z
+updated_at: 2026-12-19T10:10:40.830Z
+data:
+  recorded_at: 2026-12-19T10:10:40.830Z
+  revisions:
+    LL-1: 7f4a6c2424e88eb14754476ec1d4959af2061cb91a24f7ef352f2c47f9d6b110
+  transitions:
+  - after_revision: 7f4a6c2424e88eb14754476ec1d4959af2061cb91a24f7ef352f2c47f9d6b110
+    before_revision: null
+    from: null
+    id: LL-1
+    kind: lesson
+    to: pending

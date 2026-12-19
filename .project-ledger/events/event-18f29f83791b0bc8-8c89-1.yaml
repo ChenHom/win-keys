@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f29f83791b0bc8-8c89-1
+title: Records updated
+status: recorded
+description: 在含 C-3 和 C-5 的新基準上，沿用 fa132b1 的事件攔截、鎖定與安全放行實作，改為每次按 E 都增開視窗。
+refs:
+- attempt-18f29f8378b2a150-8c89-0
+- S-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:03:08.295Z
+updated_at: 2026-12-19T10:03:08.295Z
+data:
+  recorded_at: 2026-12-19T10:03:08.295Z
+  revisions:
+    S-4: 0b54151b0aedbe05307ef60593d048249141f886c69ef87b91b912ae0181ee31
+    attempt-18f29f8378b2a150-8c89-0: 697d74d4530249bee9d4a80f1965b4402435da93b0ebd4415d13aa72d16d4330
+  transitions:
+  - after_revision: 697d74d4530249bee9d4a80f1965b4402435da93b0ebd4415d13aa72d16d4330
+    before_revision: null
+    from: null
+    id: attempt-18f29f8378b2a150-8c89-0
+    kind: attempt
+    to: prepared
+  - after_revision: 0b54151b0aedbe05307ef60593d048249141f886c69ef87b91b912ae0181ee31
+    before_revision: dca7a78cba2e023a7c0b3dd368009843784ee6e46961c9b07be95085178f2312
+    from: pending
+    id: S-4
+    kind: story
+    to: in_progress

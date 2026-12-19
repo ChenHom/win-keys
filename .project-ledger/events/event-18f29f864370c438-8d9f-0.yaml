@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29f864370c438-8d9f-0
+title: Records updated
+status: recorded
+description: 使用專屬 Finder 的 Command + N，每次 E 獨立按下都新增視窗。只針對系統 Finder 程序送鍵。
+refs:
+- attempt-18f29f8378b2a150-8c89-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:03:20.280Z
+updated_at: 2026-12-19T10:03:20.280Z
+data:
+  recorded_at: 2026-12-19T10:03:20.280Z
+  revisions:
+    attempt-18f29f8378b2a150-8c89-0: 5a94c49be0df6ee781ab3bb27ba9d9e9629b001366d7718a237842864d15c87f
+  transitions:
+  - after_revision: 5a94c49be0df6ee781ab3bb27ba9d9e9629b001366d7718a237842864d15c87f
+    before_revision: 697d74d4530249bee9d4a80f1965b4402435da93b0ebd4415d13aa72d16d4330
+    from: prepared
+    id: attempt-18f29f8378b2a150-8c89-0
+    kind: attempt
+    to: running

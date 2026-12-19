@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29fc59db2f148-9643-0
+title: Records updated
+status: recorded
+description: S-4 6832081bed2746b172a3d9f4ab1ea0415b183334，C-3 和 C-5。按住 Option、獨立按 E 兩次只對 Finder 送兩對 Command + N，找不到確實目標則不送鍵。Debug 和 Release 各 33 項、格式、Clippy、Clang 靜態分析通過。臨時 local/win-keys-s4/win-keys-s4，/opt/homebrew/Cellar/win-keys-s4/0.1.0-dev/bin/win-keys，ad hoc local.win-keys.s4，320160 bytes，SHA-256 e1695d04386b86446a3d0bd277a9f6a62625e5d49fd86be255374ff956a7d9cc。安裝前後 cmp 及 codesign 驗證通過。服務 PID 38197 未獲權限，啟動一次後退出 1，已卸載服務，等候新版授權。
+refs:
+- attempt-18f29f8378b2a150-8c89-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:07:52.377Z
+updated_at: 2026-12-19T10:07:52.377Z
+data:
+  recorded_at: 2026-12-19T10:07:52.377Z
+  revisions:
+    attempt-18f29f8378b2a150-8c89-0: 8453e5186515b79dfe5c11966bb751ac8acfd1dda5fa02b621ce7b55cdff7462
+  transitions:
+  - after_revision: 8453e5186515b79dfe5c11966bb751ac8acfd1dda5fa02b621ce7b55cdff7462
+    before_revision: 5a94c49be0df6ee781ab3bb27ba9d9e9629b001366d7718a237842864d15c87f
+    from: running
+    id: attempt-18f29f8378b2a150-8c89-0
+    kind: attempt
+    to: review

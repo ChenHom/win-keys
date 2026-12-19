@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f29f8378b2a150-8c89-0
+title: Implement S-4
+status: cancelled
+description: ''
+refs:
+- S-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:03:08.288Z
+updated_at: 2026-12-19T10:26:31.443Z
+data:
+  base: 167133bd3ff4c06ecb49fa10d48b10048e931c64
+  branch: aep/S-4-attempt-18f29f8378b2a150-8c89-0
+  cli_version: 5.0.5
+  guidance_digest: e24dbf2a2ed0132eb4ca251d46ab10474102ddf30b76fe6684ae8d49b8ad840f
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/S-4

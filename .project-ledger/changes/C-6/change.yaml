@@ -1,0 +1,31 @@
+schema_version: 1
+kind: change
+id: C-6
+title: 同一帳號只執行一份 win-keys run
+status: accepted
+description: Andrew 在確認前景與 Homebrew 可以重複啟動後，要求 S-4 加上單一執行個體並合併。兩種 run 模式在權限檢查與鍵盤操作前取得同一使用者的非阻塞獨占鎖，重複者立即失敗，不影響既有程序。正常或異常結束都能再啟動。診斷與說明指令獨立可用。
+refs:
+- ADR-1
+- C-1
+- C-3
+paths: []
+depends_on: []
+layer: L-1
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:26:31.596Z
+updated_at: 2026-12-19T10:27:23.640Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Andrew
+  design_artifact: docs/design/single-instance.md
+  specs:
+  - baseline: null
+    capability: single-instance
+    path: .project-ledger/changes/C-6/specs/single-instance/spec.md

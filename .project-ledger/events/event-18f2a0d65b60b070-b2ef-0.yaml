@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2a0d65b60b070-b2ef-0
+title: Records updated
+status: recorded
+description: 保留 S-4 既有驗收，加入 C-6。
+refs:
+- S-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:27:23.790Z
+updated_at: 2026-12-19T10:27:23.790Z
+data:
+  recorded_at: 2026-12-19T10:27:23.790Z
+  revisions:
+    S-4: 8de90d3e7694e42d2a859b27c0818d62aaea2b17008b7246c6b2f28ec8ee7e85
+  transitions:
+  - after_revision: 8de90d3e7694e42d2a859b27c0818d62aaea2b17008b7246c6b2f28ec8ee7e85
+    before_revision: a01d48f2f3e4de73638447928f00ab5059c9aa1f0fd30719245e9a5543b1b891
+    from: pending
+    id: S-4
+    kind: story
+    to: pending
