@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29f7dfd747b58-8b66-0
+title: Records updated
+status: recorded
+description: 保留 C-3，加入 C-5 的視窗數驗收，同步操作規格。
+refs:
+- S-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:02:44.746Z
+updated_at: 2026-12-19T10:02:44.746Z
+data:
+  recorded_at: 2026-12-19T10:02:44.746Z
+  revisions:
+    S-4: dca7a78cba2e023a7c0b3dd368009843784ee6e46961c9b07be95085178f2312
+  transitions:
+  - after_revision: dca7a78cba2e023a7c0b3dd368009843784ee6e46961c9b07be95085178f2312
+    before_revision: 6b2a62db219ba753b89d088ca79c3b546db5cb189178b96dfdbdaa7157a40315
+    from: pending
+    id: S-4
+    kind: story
+    to: pending

@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f29e38ba1287d8-64f6-1
+title: Records updated
+status: recorded
+description: 依 Andrew 指示從本機 develop 的 S-3 結案版本開始 S-4，依 C-3 接上 Finder、鎖定與安全放行。
+refs:
+- attempt-18f29e38b9b18bb8-64f6-0
+- S-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T09:39:27.751Z
+updated_at: 2026-12-19T09:39:27.751Z
+data:
+  recorded_at: 2026-12-19T09:39:27.751Z
+  revisions:
+    S-4: e6e4f7013dc8d1c96a2a2423ac0cd332fc23e2bbc2493dcc1b8e9e9b0e2a626e
+    attempt-18f29e38b9b18bb8-64f6-0: 2a57179b4f8c771101e47e28e3ff7714ff9c4e5642e8b9eafbfdda5c7789c715
+  transitions:
+  - after_revision: 2a57179b4f8c771101e47e28e3ff7714ff9c4e5642e8b9eafbfdda5c7789c715
+    before_revision: null
+    from: null
+    id: attempt-18f29e38b9b18bb8-64f6-0
+    kind: attempt
+    to: prepared
+  - after_revision: e6e4f7013dc8d1c96a2a2423ac0cd332fc23e2bbc2493dcc1b8e9e9b0e2a626e
+    before_revision: 23b038353ded6a668e2a565e333fd6d4a61247e61bd2657056303305236df3fe
+    from: pending
+    id: S-4
+    kind: story
+    to: in_progress

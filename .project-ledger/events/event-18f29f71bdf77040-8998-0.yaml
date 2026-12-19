@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29f71bdf77040-8998-0
+title: Records updated
+status: recorded
+description: Andrew 確認只放開 E，不放 Option，再按 E 開第二個 Finder 視窗。
+refs:
+- ADR-2
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:01:52.141Z
+updated_at: 2026-12-19T10:01:52.141Z
+data:
+  recorded_at: 2026-12-19T10:01:52.141Z
+  revisions:
+    ADR-2: 899a5a9f4ad01664ccb67939469344ae6058a90016ab626c8697c2762ef6bf9d
+  transitions:
+  - after_revision: 899a5a9f4ad01664ccb67939469344ae6058a90016ab626c8697c2762ef6bf9d
+    before_revision: 2980f1c6473fa343139c42ba94889a4a4fbbb807abe2197c4b7b5e3c1f671258
+    from: pending
+    id: ADR-2
+    kind: decision
+    to: accepted

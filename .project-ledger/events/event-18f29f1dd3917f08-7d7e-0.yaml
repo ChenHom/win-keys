@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29f1dd3917f08-7d7e-0
+title: Records updated
+status: recorded
+description: S-4 fa132b1dbc479182f7d9efcc6bdfa2440f5de12e 已建置。Debug、Release 各 28 項測試、fmt、Clippy、簽章與安裝前後 cmp 通過。先前只啟用 Finder 時可見視窗維持 0，明確開啟家目錄後 0→1。候選版本 Finder 元件切到前景兩次皆 3→3。臨時套件 local/win-keys-s4/win-keys-s4 0.1.0-dev，/opt/homebrew/Cellar/win-keys-s4/0.1.0-dev/bin/win-keys，ad hoc local.win-keys.s4，320512 bytes，SHA-256 562f15eb5eb7a8075887e08c8f50e58b653d592bfd3608c65b46e703f686046f。brew services run 在未授權時 PID 31705 回報 accessibility=false post=false、runs=1、exit=1，已停止。尚待使用者單獨授權與實機按鍵測試。
+refs:
+- attempt-18f29e38b9b18bb8-64f6-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T09:55:51.726Z
+updated_at: 2026-12-19T09:55:51.726Z
+data:
+  recorded_at: 2026-12-19T09:55:51.726Z
+  revisions:
+    attempt-18f29e38b9b18bb8-64f6-0: 3d9c4b88f43f9fe750d8c352f126213776e0d03c74b0b3c41a9d52b1ecbd7f93
+  transitions:
+  - after_revision: 3d9c4b88f43f9fe750d8c352f126213776e0d03c74b0b3c41a9d52b1ecbd7f93
+    before_revision: b23eba544aeb4cfbf9e71bd4af7ed74e414102a5f810068c1331df7908c0d0e7
+    from: running
+    id: attempt-18f29e38b9b18bb8-64f6-0
+    kind: attempt
+    to: review

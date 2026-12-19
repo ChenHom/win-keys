@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f29f71a5cecea0-8910-0
+title: Records updated
+status: recorded
+description: S-4 初版 fa132b1 保留為新版實作基礎。Andrew 表示實機行為正常，補充按住 Option、連按兩次 E 要開兩個獨立視窗，改用新驗收條件重新驗證。初版單檔服務 PID 32696 取得 accessibility=true post=true，tap=active mode=shortcuts，已停止和卸載服務。鍵盤 ABC，雙螢幕。啟動 116 秒時 RSS 16192 KiB、CPU 0.0%，服務該輪日誌只有兩行啟動狀態，未記錄輸入。額外檢查 7680 筆未送出的 Quartz 事件皆符合 S-3。
+refs:
+- attempt-18f29e38b9b18bb8-64f6-0
+- S-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:01:51.736Z
+updated_at: 2026-12-19T10:01:51.736Z
+data:
+  recorded_at: 2026-12-19T10:01:51.736Z
+  revisions:
+    S-4: 6b2a62db219ba753b89d088ca79c3b546db5cb189178b96dfdbdaa7157a40315
+    attempt-18f29e38b9b18bb8-64f6-0: d6350dfac43fb7c141208b4e3dc5d33f8fcb06cba64308ed5c81ab8a35198639
+  transitions:
+  - after_revision: d6350dfac43fb7c141208b4e3dc5d33f8fcb06cba64308ed5c81ab8a35198639
+    before_revision: 3d9c4b88f43f9fe750d8c352f126213776e0d03c74b0b3c41a9d52b1ecbd7f93
+    from: review
+    id: attempt-18f29e38b9b18bb8-64f6-0
+    kind: attempt
+    to: cancelled
+  - after_revision: 6b2a62db219ba753b89d088ca79c3b546db5cb189178b96dfdbdaa7157a40315
+    before_revision: e6e4f7013dc8d1c96a2a2423ac0cd332fc23e2bbc2493dcc1b8e9e9b0e2a626e
+    from: in_progress
+    id: S-4
+    kind: story
+    to: pending

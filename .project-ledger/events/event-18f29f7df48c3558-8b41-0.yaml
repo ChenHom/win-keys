@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29f7df48c3558-8b41-0
+title: Records updated
+status: recorded
+description: Andrew 確認按住 Option、E 按放兩次即新增兩個獨立視窗。
+refs:
+- C-5
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:02:44.596Z
+updated_at: 2026-12-19T10:02:44.596Z
+data:
+  recorded_at: 2026-12-19T10:02:44.596Z
+  revisions:
+    C-5: e2be73c1b690f61e17f5e4b859df142d96d09d0eee2830000a49a27118281a49
+  transitions:
+  - after_revision: e2be73c1b690f61e17f5e4b859df142d96d09d0eee2830000a49a27118281a49
+    before_revision: 0f2a359ea6ccca2e219a6eaa5c2417564e13946f898d93b5333885b95cfa5721
+    from: pending
+    id: C-5
+    kind: change
+    to: accepted

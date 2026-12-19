@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f29f71b545ce88-8973-0
+title: Records updated
+status: recorded
+description: 記錄 Andrew 明確確認的連按操作及保留舊視窗要求。
+refs:
+- ADR-2
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-19T10:01:51.995Z
+updated_at: 2026-12-19T10:01:51.995Z
+data:
+  recorded_at: 2026-12-19T10:01:51.995Z
+  revisions:
+    ADR-2: f67d105a676ed2fdd32d8498677fb5bf4b27be31163eb225395978b79e58a027
+  transitions:
+  - after_revision: f67d105a676ed2fdd32d8498677fb5bf4b27be31163eb225395978b79e58a027
+    before_revision: null
+    from: null
+    id: ADR-2
+    kind: decision
+    to: pending
