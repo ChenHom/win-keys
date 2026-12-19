@@ -79,6 +79,8 @@ target/release/win-keys doctor
 
 ## 專案維護紀錄
 
+尚未發布時，請依[本機 Homebrew 驗證](docs/local-homebrew.md)試裝、啟動服務、測試快捷鍵、升級與清理。
+
 [操作規格](docs/requirements.md)與[實機驗收計畫](docs/poc.md)涵蓋第一階段。多螢幕切換仍在[實驗階段](docs/design/space-poc/README.md)。另見[單檔服務測試](docs/design/service-probe/README.md)、[單一執行個體](docs/design/single-instance.md)與[發行流程](docs/release.md)。
 
 [ADR-1](.project-roadmap/decisions/ADR-1.md) 說明單檔發行與權限設計。[RM-1](.project-roadmap/plans/RM-1.md) 排定開發階段，[RM-2](.project-roadmap/plans/RM-2.md) 追蹤第一階段。正式 Formula 與服務設定由 `andrew0928/homebrew-tools` 統一維護。

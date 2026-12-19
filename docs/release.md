@@ -1,5 +1,7 @@
 # 發行 win-keys
 
+目前維持私有。要試安裝、服務、升級與移除，請先看[本機 Homebrew 驗證](local-homebrew.md)。公開前的必要檢查記在 S-6。取得明確授權後才執行下方的公開與正式安裝步驟。
+
 首版的產品是 Apple Silicon Mac 上的單一執行檔。正式 Formula 和服務設定由 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 的 `Formula/win-keys.rb` 管理。準備安裝包可以離線進行。GitHub 公開範圍、授權條款與發布時機由維護者決定。
 
 ## 準備候選版
