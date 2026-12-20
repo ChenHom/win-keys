@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f2fc6ce5be3688-84e6-1
+title: Records updated
+status: recorded
+description: 2026-12-20 補記 S-5 本機實測。候選提交 8a76f90，macOS 27.2.1 arm64、Rust 1.93.1、Homebrew 7.0.21。由 local/win-keys-s5 安裝 win-keys 0.1.0，ad hoc 簽章 CDHash 644fb6f0ab5c06d5b29bed26e4d7e7e4bd9d7249。未授權時啟動一次後以 1 退出。授權後以 brew services run 啟動，服務日誌顯示 accessibility=true post=true 與 tap=active mode=shortcuts。Andrew 回報手動測試通過，未逐項回報快捷鍵及單例結果。停止後 Running 和 Loaded 均為 false。Andrew 確認已手動移除權限。測試套件、臨時 tap、下載快取與日誌已清除，確認無程序、服務或登入啟動項目。升級後重新授權與正式下載仍待驗證。公開決定及單例平行測試問題見 S-6。
+refs:
+- check-18f2fc6cbfe923a0-84e6-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-20T14:25:45.915Z
+updated_at: 2026-12-20T14:25:45.915Z
+data:
+  recorded_at: 2026-12-20T14:25:45.915Z
+  revisions:
+    check-18f2fc6cbfe923a0-84e6-0: 73a2010f9c013718a497ebdd80b50a17d29707f8a5ec1a65fedc8b830c9654a3
+  transitions:
+  - after_revision: 73a2010f9c013718a497ebdd80b50a17d29707f8a5ec1a65fedc8b830c9654a3
+    before_revision: null
+    from: null
+    id: check-18f2fc6cbfe923a0-84e6-0
+    kind: evidence
+    to: pass
