@@ -40,4 +40,8 @@ target/release/win-keys doctor
 
 [RM-1](.project-roadmap/plans/RM-1.md) 排定三階段開發順序。[RM-2](.project-roadmap/plans/RM-2.md) 追蹤第一階段的服務、基本快捷鍵及發布。參閱[操作規格](docs/requirements.md)與[實機驗收計畫](docs/poc.md)。
 
+## 作者與授權
+
+Andrew Wu（[andrew0928](https://github.com/andrew0928)）。原創程式碼和隨附文件採用 [MIT License](LICENSE)，第三方元件沿用各自的授權。
+
 **維護提醒**　`.project-*` 目錄存放 AEP 的工作紀錄、規劃與專案規則。請勿自行搬移、刪除或直接修改內容。請依 [AGENTS.md](AGENTS.md) 查閱程序，使用 `aep doctor` 和 `aep check` 檢查專案設定。

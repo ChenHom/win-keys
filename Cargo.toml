@@ -2,6 +2,8 @@
 name = "win-keys"
 version = "0.1.0-dev"
 edition = "2024"
+authors = ["Andrew Wu"]
+license = "MIT"
 rust-version = "1.89"
 build = "src/macos/build.rs"
 publish = false

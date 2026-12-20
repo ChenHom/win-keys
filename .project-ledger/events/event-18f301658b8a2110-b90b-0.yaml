@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f301658b8a2110-b90b-0
+title: Records updated
+status: recorded
+description: Andrew Wu 選定 MIT、對外署名與開發歷史的公開範圍，並要求保留兩個原始實驗。
+refs:
+- ADR-3
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-20T15:56:51.895Z
+updated_at: 2026-12-20T15:56:51.895Z
+data:
+  recorded_at: 2026-12-20T15:56:51.895Z
+  revisions:
+    ADR-3: a23501f3f60748da0dda651b43a9b35bc8c0491872d70ff8d46d006da9b4f7dc
+  transitions:
+  - after_revision: a23501f3f60748da0dda651b43a9b35bc8c0491872d70ff8d46d006da9b4f7dc
+    before_revision: null
+    from: null
+    id: ADR-3
+    kind: decision
+    to: pending
