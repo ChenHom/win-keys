@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Replay the S-1 and S-3 experiments. No installation or changes to TCC."""
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+OUT = ROOT / "target/poc"
+# Avoid recording temporary directories in Mach-O symbols or the signature.
+LINK = "-Wl,-reproducible,-S,-x"
+APPS = {"keys": "WinKeysTest.app", "spaces": "WinKeysHotkeyTest.app"}
+# Immutable file IDs are identical in the original and the privacy-edited history.
+# Resolve the tested versions even if a future checkout has changed the matcher.
+S3 = {
+    "Cargo.toml": "9bcb6c0658e441ac0d2b223b33a13bdde9c4b984",
+    "Cargo.lock": "361ae8d6200d717cff50e5fe4da76a6a9bea89c5",
+    "src/lib.rs": "5b98cf6cc71ebbe701ff4a0089ecfe96cdaf6713",
+    "src/hotkeys.rs": "e3f74aecae17a2b5343a3aa6d7270a9f9857ca83",
+    "tests/hotkeys.rs": "d75678b6bbe3a7b45a4ccb68eceaf862a19cb81c",
+}
+S1 = {
+    "native.rs": "403326e97ac84f17810f497a2213b4e82714773f",
+    "gesture.rs": "ff6f8547189d0133d1ca29cc9900243ec4e28082",
+    "session.rs": "d8caaaf18b79385aa9c504dc7daf306f4d556bac",
+    "hotkeys.m": "e6a2e7969de2692f654855bc6265477794e63628",
+    "build-hotkeys.sh": "c752557d2a8ce271387b73fd4a2deda3e0717cb7",
+}
+
+
+def run(*args, **kw):
+    return subprocess.run(args, check=True, **kw)
+
+
+def sources(directory, files):
+    for name, blob in files.items():
+        dest = directory / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            data = subprocess.check_output(["git", "--no-replace-objects", "cat-file", "blob", blob],
+                                           cwd=ROOT, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+        except subprocess.CalledProcessError:
+            raise SystemExit(f"缺少 {name} 的歷史版本。請使用完整 Git clone 或歷史 bundle。")
+        dest.write_bytes(data)
+
+
+def build_keys(tmp):
+    sources(tmp, S3)
+    app = tmp / APPS["keys"]
+    exe = app / "Contents/MacOS/WinKeysTest"
+    exe.parent.mkdir(parents=True)
+    shutil.copyfile(HERE / "s3/matcher.rs", tmp / "matcher.rs")
+    shutil.copyfile(HERE / "s3/Info.plist", app / "Contents/Info.plist")
+    # Keep the original template in Git. Omit only the old private readiness file.
+    ui = (HERE / "s3/test.m.in").read_text()
+    lines = [s for s in ui.splitlines(keepends=True)
+             if "NSString *ready=" not in s and "[ready writeToFile:" not in s]
+    (tmp / "test.m").write_text("".join(lines))
+    env = {**os.environ, "CARGO_TARGET_DIR": str(tmp / "target")}
+    run("cargo", "test", "--locked", "--offline", "--test", "hotkeys", cwd=tmp, env=env)
+    run("cargo", "build", "--release", "--locked", "--offline", "--lib", cwd=tmp, env=env)
+    run("rustc", "-C", "panic=abort", "-O", "--edition=2024", "--crate-type", "staticlib",
+        "--extern", "win_keys=target/release/libwin_keys.rlib", "matcher.rs",
+        "-o", "matcher.a", cwd=tmp)
+    run("xcrun", "clang", HERE / "s3/check.c", "matcher.a", "-o", "check", cwd=tmp)
+    run(tmp / "check", cwd=tmp)
+    run("xcrun", "clang", LINK, "-Wall", "-fobjc-arc", "-framework", "Cocoa",
+        "test.m", "matcher.a", "-o", exe, cwd=tmp)
+    run("codesign", "--force", "--sign", "-", app)
+    return app
+
+
+def build_spaces(tmp):
+    sources(tmp, S1)
+    run("rustc", "--test", "native.rs", "-o", "tests", cwd=tmp)
+    run(tmp / "tests", cwd=tmp)
+    # The archived script builds in a one-off folder. Keep the result in target.
+    script = (tmp / "build-hotkeys.sh").read_text()
+    script = script.replace('$(mktemp -d /private/tmp/win-keys.XXXXXX)', '$PWD')
+    script = script.replace("clang -O2", f"clang {LINK} -O2")
+    (tmp / "build-hotkeys.sh").write_text(script)
+    run("sh", "build-hotkeys.sh", cwd=tmp, stdout=subprocess.DEVNULL)
+    return tmp / APPS["spaces"]
+
+
+def prepare(which):
+    app = OUT / APPS[which]
+    if app.is_symlink():
+        raise SystemExit(f"請確認測試 App 路徑，發現符號連結 {app}")
+    if not app.exists():
+        tools = Path.home() / ".rustup/toolchains/1.93.1-aarch64-apple-darwin/bin"
+        if (tools / "rustc").is_file():
+            os.environ["PATH"] = f"{tools}:{os.environ['PATH']}"
+        OUT.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=OUT) as folder:
+            build = build_keys if which == "keys" else build_spaces
+            candidate = build(Path(folder))
+            run("codesign", "--verify", "--strict", candidate)
+            candidate.rename(app)
+    run("codesign", "--verify", "--strict", app)
+    print(app, flush=True)
+    return app
+
+
+def idle():
+    for process in ("win-keys", "WinKeysHotkeyTest"):
+        result = subprocess.run(["pgrep", "-x", "-u", str(os.getuid()), process],
+                                stdout=subprocess.DEVNULL)
+        if result.returncode != 1:
+            raise SystemExit(f"請先確認 {process} 已停止，以免其他程式真的執行快捷鍵。")
+
+
+def spaces(app, once):
+    # Launch Services owns the permission check. Keep the detailed layout private.
+    with tempfile.TemporaryDirectory() as folder:
+        log = Path(folder) / "session.log"
+        command = ["open", "-g", "-n", "-W", "--stderr", log, app]
+        if once:
+            print("一輪 45 秒。按住左 ⌥ 和一個螢幕編號，再按 ← 或 →。放開後等待還原。", flush=True)
+            command += ["--args", "--once"]
+        run(*command)
+        lines = log.read_text().splitlines()
+    if "post=0" in lines:
+        print("尚未授權。請在「輔助使用」只加入上方的 WinKeysHotkeyTest.app。")
+        return 2 if once else 0
+    if "post=1" not in lines:
+        raise SystemExit("無法確認 App 權限。請檢查 Launch Services 啟動結果。")
+    if not once:
+        print("可送出事件。加上 --once 才會開始接收組合鍵。")
+        return 0
+    for line in lines:
+        if re.fullmatch(r"ready 45s|release|step=(left|right) posted=[01]|cancelled=[01] cursorRestored=[01]", line):
+            print(line)
+        elif re.fullmatch(r"app=\d+ sameWindow=[01]", line):
+            print(line.split()[-1])
+    if "ready 45s" not in lines:
+        raise SystemExit("無法監聽按鍵，請檢查測試 App 的權限。")
+    if "cancelled=0 cursorRestored=1" not in lines:
+        raise SystemExit("本輪逾時、取消或游標未還原。")
+    if not any(re.fullmatch(r"step=(left|right) posted=1", line) for line in lines):
+        raise SystemExit("沒有送出切換事件。")
+    if not any(re.fullmatch(r"app=\d+ sameWindow=1", line) for line in lines):
+        raise SystemExit("無法確認已回到原視窗。")
+    return 0
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("mode", choices=["build", "keys", "spaces"])
+    cli.add_argument("--once", action="store_true", help="實際執行一輪 Space 切換")
+    args = cli.parse_args()
+    if args.once and args.mode != "spaces":
+        cli.error("--once 只適用於 spaces")
+    if args.mode == "build":
+        for which in APPS:
+            prepare(which)
+        return 0
+    app = prepare(args.mode)
+    idle()
+    if args.mode == "keys":
+        run("open", app)
+        return 0
+    return spaces(app, args.once)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -34,6 +34,10 @@ target/release/win-keys doctor
 
 要切換啟動方式，請先在前景按 Control + C，或用 `brew services stop win-keys` 停止已安裝的服務。程序結束後即可重新啟動，異常退出也會自動解鎖。請保留使用者快取目錄中的[空白鎖檔](docs/design/single-instance.md)。
 
+## 重跑開發實驗
+
+[兩個原始 POC 的操作與畫面](docs/design/replay/README.md)保留了指定螢幕切換 Space 的實驗與前景按鍵計數視窗。先停止正在執行的 win-keys。從完整 Git 副本執行 `./docs/design/replay/poc keys` 開啟計數視窗，或執行 `./docs/design/replay/poc spaces` 檢查切換實驗的權限。
+
 ## 發布與規劃
 
 依 [ADR-1](.project-roadmap/decisions/ADR-1.md)，本專案負責建置並在 GitHub Release 提供已簽章的單檔。正式 Formula 與服務設定集中在 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 管理。目前尚未發布。
