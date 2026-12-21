@@ -30,10 +30,20 @@
 - 執行檔 SHA-256 為 `e23541aa222b51e1ea57e2f482203881232fd0179b35402385e35aa6de41b636`。
 - 封存檔 SHA-256 為 `bea29f99810f20b84cb2950ae36779dca16e4fb5abf0920f7694e22d49d8d73c`。
 - 預定附件為 `https://github.com/andrew0928/win-keys/releases/download/v0.1.0/win-keys-v0.1.0-macos-arm64.tar.gz` 與同名 `.sha256`。公開後以匿名下載重驗。
-- 外部 andrew0928/homebrew-tools 草稿新增 Formula/win-keys.rb。先前未推送的草稿在這台 Mac 無法取得，依 C-4 重建。從網址推導版本，標示 MIT，限定 Apple Silicon macOS，安裝單一 binary 及兩份聲明，服務執行 win-keys run，停用 keep_alive。測試版本及說明。
+- 外部 andrew0928/homebrew-tools 草稿新增 Formula/win-keys.rb。先前未推送的草稿在這台 Mac 無法取得，依 C-4 重建。穩定版明訂版本，標示 MIT，限定 Apple Silicon macOS，安裝單一 binary 及兩份聲明，服務執行 win-keys run，停用 keep_alive。測試版本及說明。
 
 ## Homebrew 驗收
 
-本機 tap 的 RC 0.1.0-rc.1 已完成 brew test、簽章及內容比對。移除多餘版本欄位後 brew style 與 audit 通過。未授權時服務只執行一次，退出碼 1，停止後 Running 與 Loaded 均為 false。
+2026-12-21，macOS 27.3 arm64、Homebrew 7.0.21、Rust 1.93.1。外部 Formula 本機草稿 bee685f。臨時 tap 測試包只換為 file URL，RC 另改版本和雜湊。
+
+| 項目 | 觀察 |
+| --- | --- |
+| RC 0.1.0-rc.1 | 未授權時啟動一次，退出碼 1。Andrew 確認 Terminal 未授權，手動只授權 win-keys 後 PID 80260 的 accessibility、post 均為 true，tap 為 active。連按兩次 E 新增兩個視窗，長按只開一次，鎖定與解鎖後開啟 Finder 均通過。 |
+| 版本判斷 | RC 的網址可推導版本。穩定版省略 version 時，brew outdated 將 arm64 判成 64，在安裝前中止。Formula 明訂 0.1.0 後成功由 RC 升級，準備腳本已拒絕缺少穩定版版本的草稿。 |
+| 安裝包 | 兩版的 brew test、audit、簽章、執行檔與封存檔比對、MIT 和 Rust 聲明比對均通過。穩定版 Formula 通過 brew style。 |
+| 升級後首次啟動 | CDHash 從 b6087c50cc3fd2c7a038b17f62256b5641f25246 變為 fa2b0b7d8faaf262b206765da7e6161af5190024。PID 82537 的 accessibility、post 均為 false，啟動一次後以 1 退出。這次升級沒有沿用原授權。 |
+| 0.1.0 重新授權 | Andrew 手動授權新版後，PID 84953 正常。停止再啟動後 PID 85255 仍取得兩項權限並啟用攔截。兩版運行時，第二份前景 run 均以 already running 和退出碼 1 拒絕，服務 PID 不變。 |
+| 0.1.0 實機 | Andrew 確認重啟後連按及長按 E、編輯器 Option 左右鍵、鎖定及解鎖後再次開啟 Finder 均通過。停止後 Running、Loaded 皆為 false，無程序及登入啟動項目。 |
+| 清理 | Andrew 確認移除授權且 Option + E 恢復原行為。兩個測試版本及臨時 tap 均已移除，無殘留命令、程序或登入項目，Homebrew 開發模式已還原。 |
 
 正式下載、正式 tap 安裝及跨正式版本升級須分別記錄。本機 RC 測試只驗證本機安裝和升級流程。
