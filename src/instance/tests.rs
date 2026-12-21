@@ -5,9 +5,14 @@ use std::{
     os::unix::fs::{MetadataExt, symlink},
     path::{Path, PathBuf},
     process::{self, Command, Stdio},
-    sync::Barrier,
+    sync::{Barrier, Mutex},
     thread,
 };
+
+// A concurrent spawn can temporarily hold another test's open file
+// description until exec closes it. Keep spawn outside the lock/relock
+// interval, without serializing the eight competing owners themselves.
+static SPAWN_GUARD: Mutex<()> = Mutex::new(());
 
 // Tests never contend with a real service or need keyboard permissions.
 fn scratch(name: &str, test: impl FnOnce(&Path)) {
@@ -20,6 +25,7 @@ fn scratch(name: &str, test: impl FnOnce(&Path)) {
 #[test]
 fn concurrent_first_start_has_one_owner_and_can_restart() {
     scratch("race", |dir| {
+        let _guard = SPAWN_GUARD.lock().unwrap();
         let start = Barrier::new(8);
         let owners = thread::scope(|scope| {
             let threads: Vec<_> = (0..8)
@@ -62,6 +68,7 @@ fn killed_owner_releases_lock() {
         return;
     }
     scratch("kill", |dir| {
+        let guard = SPAWN_GUARD.lock().unwrap();
         let mut child = Command::new(env::current_exe().unwrap())
             .args([
                 "--exact",
@@ -73,6 +80,7 @@ fn killed_owner_releases_lock() {
             .stdout(Stdio::piped())
             .spawn()
             .unwrap();
+        drop(guard);
         let output = io::BufReader::new(child.stdout.take().unwrap());
         assert!(output.lines().any(|line| line.unwrap().ends_with("locked")));
         assert_eq!(lock_in(dir).unwrap_err(), "already running");
