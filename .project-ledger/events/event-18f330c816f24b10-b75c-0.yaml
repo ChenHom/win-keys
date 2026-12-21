@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f330c816f24b10-b75c-0
+title: Records updated
+status: recorded
+description: S-4 原收據 SHA 已因歷史整理變更。核對對照表、祖先與程式碼後，將已完成的 S-4 轉為歷史參照。
+refs:
+- S-6
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T06:25:12.187Z
+updated_at: 2026-12-21T06:25:12.187Z
+data:
+  recorded_at: 2026-12-21T06:25:12.187Z
+  revisions:
+    S-6: 5f746b86964eeb655750d4ee2eaaaab774e35b504ad26c5be0b28d55b948f290
+  transitions:
+  - after_revision: 5f746b86964eeb655750d4ee2eaaaab774e35b504ad26c5be0b28d55b948f290
+    before_revision: 8a872ecd524da484305c70d08bf72f97dce52a0ad8d7cbe65155c7ad39b93391
+    from: pending
+    id: S-6
+    kind: story
+    to: pending
