@@ -1,21 +1,70 @@
 # win-keys
 
-小型 macOS 常駐工具，目標是讓 Windows 使用者用熟悉的按鍵開啟 Finder、鎖定畫面，並直接指定要切換 Space 的螢幕。
+在 Apple Silicon Mac 上用熟悉的 Windows 按鍵開啟 Finder 或鎖定畫面。用 Option（⌥）代替 Windows 鍵。
 
-開發版的 `win-keys run` 提供兩組快捷鍵。多螢幕切換仍在[實驗階段](docs/design/space-poc/README.md)。
-
-| 按鍵 | 動作 |
+| 快捷鍵 | 行為 |
 | --- | --- |
-| Option + E | 每按一次 E 就開一個新 Finder 視窗。按住 Option，按放 E 兩次就新增兩個視窗。 |
-| Option + L | 送出 Control + Command + Q 要求 macOS 鎖定目前工作階段。請先確認你的鍵盤配置和原生鎖定鍵可用。 |
+| ⌥E | 每按一次 E 新增一個獨立的 Finder 視窗。一直按住 ⌥，按放 E 兩次會開兩個視窗。 |
+| ⌥L | 要求 macOS 透過 ⌃⌘Q 鎖定目前工作階段。請先確認鍵盤配置與原生鎖定快捷鍵可用。 |
 
-新視窗的位置和在 Finder 按 ⌘N 相同。可在「Finder → 設定（⌘,）→ 一般 → [開啟新 Finder 視窗時顯示](https://support.apple.com/zh-tw/guide/mac-help/mchlp2803/27/mac/27)」選擇。
+左右 Option 都可以。長按字母只觸發一次。加入其他修飾鍵、Option 加數字或方向鍵及原生鎖定鍵維持系統行為。新視窗的位置與 Finder 的 ⌘N 相同，可在「Finder → 設定（⌘,）→ 一般 → [開啟新 Finder 視窗時顯示](https://support.apple.com/zh-tw/guide/mac-help/mchlp2803/27/mac/27)」選擇。
 
-左右 Option 都可以。按住字母只觸發一次，放開字母即可再按。加按其他修飾鍵、Option 加數字或方向鍵、Control + 1 以及原生鎖定鍵都交給系統。使用 macOS 虛擬鍵位，詳見[實機驗收計畫](docs/poc.md#s-4-基本快捷鍵)。
+## 透過 Homebrew 安裝
 
-## 在 Apple Silicon Mac 上開發
+首版發布後，可透過 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 安裝。發行包內含 ad hoc 簽章的單一 arm64 執行檔與版權聲明。安裝時無需 Rust 或額外的常駐程式。
 
-需要 Rust 1.89 以上和 Xcode Command Line Tools。Cargo 會用系統 Clang 將[呼叫 Finder 的 AppKit 程式碼](src/macos/finder.m)連進同一個執行檔。從專案根目錄執行
+```sh
+brew install andrew0928/tools/win-keys
+win-keys --version
+realpath "$(brew --prefix win-keys)/bin/win-keys"
+```
+
+1. 複製最後一行顯示的實體路徑。開啟「系統設定 → 隱私權與安全性 → 輔助使用」。部分 macOS 版本會顯示 **Device Control and Data Access**。
+2. 按「＋」，再按 ⌘⇧G，貼上路徑，按 Return 後選取「打開」。只開啟 `win-keys` 的權限。使用 Homebrew 服務無須授權 Terminal。
+3. 用一般帳號執行下面的指令。服務在背景執行，關掉 Terminal 後仍有效。`run` 不會註冊下次登入自動啟動。
+
+```sh
+brew services run win-keys
+brew services info win-keys
+tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
+```
+
+等候幾秒，確認這次啟動的新 PID 有 `tap=active mode=shortcuts`，再按 ⌥E 試開 Finder。⌥L 會真的鎖定畫面，請在方便解鎖時再測。服務只處理快捷鍵所需的按鍵狀態，不記錄輸入內容。啟用安全輸入時會暫停快捷鍵。
+
+## 停止、升級與移除
+
+停止後，兩組按鍵立即恢復 macOS 原有行為。要重新啟動，先停止再執行 `brew services run win-keys`。如只想在目前登入期間執行，請避免使用會設定登入自動啟動的 `brew services start` 或 `restart`。
+
+```sh
+brew services stop win-keys
+```
+
+升級前先停止服務。升級後核對新版路徑，再啟動並確認新 PID 的日誌。
+
+```sh
+brew update
+brew upgrade andrew0928/tools/win-keys
+win-keys --version
+realpath "$(brew --prefix win-keys)/bin/win-keys"
+brew services run win-keys
+```
+
+移除時先執行 `brew services stop win-keys`，在輔助使用清單選取 `win-keys` 並按「−」，再執行 `brew uninstall win-keys`。若 Homebrew 提示仍有舊版，可用 `brew list --versions win-keys` 檢查。確定要移除所有版本時，使用 `brew uninstall --force win-keys`。
+
+## 疑難排解
+
+| 現象 | 處理方式 |
+| --- | --- |
+| 日誌顯示 `access unavailable` | 先停止服務。即使舊的開關仍亮著，簽章變更也可能需要重新授權。移除舊項目，依上方實體路徑加入新版，等候幾秒再以 `run` 啟動。 |
+| 畫面顯示 `Loaded: true`，快捷鍵沒有反應 | 核對 `Running`、最新 PID 和日誌。服務啟動失敗不會自動重試。修正問題後先 `stop` 再 `run`。 |
+| 出現 `win-keys: already running` | 每個 macOS 帳號只允許一份 `run`，包含前景、服務和 `run --probe`。前景用 Control + C 結束，服務用 `brew services stop win-keys`。 |
+| `win-keys doctor` 與服務結果不同 | `doctor` 只檢查當次前景程序。背景服務的權限以它自己的日誌和實際快捷鍵為準。 |
+
+重複啟動會以結束碼 1 退出，既有程序繼續運作。程序結束後作業系統會自動解除鎖定，無需刪除快取中的鎖檔。
+
+## 從原始碼建置
+
+使用 Apple Silicon Mac、Rust 1.89 以上與 Xcode Command Line Tools。Cargo 會用系統 Clang 將[呼叫 Finder 的 AppKit 程式碼](src/macos/finder.m)連進同一個執行檔。
 
 ```sh
 cargo test --locked --offline
@@ -24,28 +73,24 @@ target/release/win-keys --help
 target/release/win-keys doctor
 ```
 
-`doctor` 只檢查目前程序。缺少權限時會回傳 1，背景服務須另行驗證。`run` 在前景執行，按 Control + C 結束。若要測試服務，請只授權安裝好的 win-keys，保持 Terminal 未授權。設定頁位於「系統設定 → 隱私權與安全性 → 輔助使用」，部分版本顯示 **Device Control and Data Access**。
+`win-keys run` 可在前景執行，按 Control + C 結束。`doctor` 缺少權限時會回傳 1。測試專用的 `run --probe` 會送出一組 F20 並停留在放行模式，請先確認 F20 不會觸發其他操作。一般使用不需要這個選項。
 
-`run --probe` 是獨立的[單檔服務授權測試](docs/design/service-probe/README.md)，啟動時會送出 F20，之後放行所有按鍵。它不啟用上述快捷鍵。
-
-## 已有一份在執行時
-
-同一個 macOS 帳號只能執行一份 `run`，包含 Homebrew 服務和 `run --probe`。第二份會顯示 `win-keys: already running` 並以結束碼 1 退出，原程序繼續運作。仍可執行 `doctor`、`--help` 和 `--version`。
-
-要切換啟動方式，請先在前景按 Control + C，或用 `brew services stop win-keys` 停止已安裝的服務。程序結束後即可重新啟動，異常退出也會自動解鎖。請保留使用者快取目錄中的[空白鎖檔](docs/design/single-instance.md)。
+製作發行包需要 Python 3 與 Rust 工具鏈的 `rust-docs`。從專案根目錄執行 `python3 scripts/package-release.py`，腳本會在兩個乾淨目錄重建、簽章並比對執行檔，通過後把封存檔及 SHA-256 寫入 `target/dist/`。腳本只做本機打包。
 
 ## 重跑開發實驗
 
 [兩個原始 POC 的操作與畫面](docs/design/replay/README.md)保留了指定螢幕切換 Space 的實驗與前景按鍵計數視窗。先停止正在執行的 win-keys。從完整 Git 副本執行 `./docs/design/replay/poc keys` 開啟計數視窗，或執行 `./docs/design/replay/poc spaces` 檢查切換實驗的權限。
 
-## 發布與規劃
-
-依 [ADR-1](.project-roadmap/decisions/ADR-1.md)，本專案負責建置並在 GitHub Release 提供已簽章的單檔。正式 Formula 與服務設定集中在 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 管理。目前尚未發布。
-
-[RM-1](.project-roadmap/plans/RM-1.md) 排定三階段開發順序。[RM-2](.project-roadmap/plans/RM-2.md) 追蹤第一階段的服務、基本快捷鍵及發布。參閱[操作規格](docs/requirements.md)與[實機驗收計畫](docs/poc.md)。
-
 ## 作者與授權
 
 Andrew Wu（[andrew0928](https://github.com/andrew0928)）。原創程式碼和隨附文件採用 [MIT License](LICENSE)，第三方元件沿用各自的授權。
 
-**維護提醒**　`.project-*` 目錄存放 AEP 的工作紀錄、規劃與專案規則。請勿自行搬移、刪除或直接修改內容。請依 [AGENTS.md](AGENTS.md) 查閱程序，使用 `aep doctor` 和 `aep check` 檢查專案設定。
+## 專案維護紀錄
+
+尚未發布時，請依[本機 Homebrew 驗證](docs/local-homebrew.md)試裝、啟動服務、測試快捷鍵、升級與清理。
+
+[操作規格](docs/requirements.md)與[實機驗收計畫](docs/poc.md)涵蓋第一階段。多螢幕切換仍在[實驗階段](docs/design/space-poc/README.md)。另見[單檔服務測試](docs/design/service-probe/README.md)、[單一執行個體](docs/design/single-instance.md)與[發行流程](docs/release.md)。
+
+[ADR-1](.project-roadmap/decisions/ADR-1.md) 說明單檔發行與權限設計。[RM-1](.project-roadmap/plans/RM-1.md) 排定開發階段，[RM-2](.project-roadmap/plans/RM-2.md) 追蹤第一階段。正式 Formula 與服務設定由 `andrew0928/homebrew-tools` 統一維護。
+
+`.project-*` 目錄存放 AEP 的工作紀錄、規劃與專案規則。請勿自行搬移、刪除或直接修改內容。依 [AGENTS.md](AGENTS.md) 查閱程序，使用 `aep doctor` 和 `aep check` 檢查專案設定。
