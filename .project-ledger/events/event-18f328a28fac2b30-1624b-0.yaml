@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f328a28fac2b30-1624b-0
+title: Records updated
+status: recorded
+description: 保留原候選 8a76f90 及實測，改以含 ADR-3 與 LICENSE 的 develop 為基底接續 S-5，保留原分支和 worktree。
+refs:
+- attempt-18f2a1fd9c485c78-d26a-0
+- S-5
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T03:55:54.911Z
+updated_at: 2026-12-21T03:55:54.911Z
+data:
+  recorded_at: 2026-12-21T03:55:54.911Z
+  revisions:
+    S-5: ebab092a4e4414a0aa1f20438b23f14bed93c47f2f46a4cbc5de99a3739039be
+    attempt-18f2a1fd9c485c78-d26a-0: 4aaee4e0099f3610c32bcc0319ab56595c4c1eae7b4dc40e284972d781343c5f
+  transitions:
+  - after_revision: 4aaee4e0099f3610c32bcc0319ab56595c4c1eae7b4dc40e284972d781343c5f
+    before_revision: 96d6cae355c5ef01c93644a8202b1380b42acb14d33127a03768bb982e4aad87
+    from: review
+    id: attempt-18f2a1fd9c485c78-d26a-0
+    kind: attempt
+    to: cancelled
+  - after_revision: ebab092a4e4414a0aa1f20438b23f14bed93c47f2f46a4cbc5de99a3739039be
+    before_revision: 0abb28163c3cb35557f583d58a4ae2d93237496c75babdc709aeebe78d40c167
+    from: in_progress
+    id: S-5
+    kind: story
+    to: pending

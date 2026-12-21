@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-6
 title: 確認 win-keys 公開範圍、授權條款與發布前檢查
-status: pending
+status: in_progress
 description: |
   Andrew 決定暫不公開。維持原有私有庫，公開方式和授權條款留待日後決定。
   這則工作只準備公開前的審查資料，沒有授權改變可見性、推送、建立公開庫、發布 Release 或更新正式 tap。
@@ -36,5 +36,5 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-19T14:41:16.077Z
-updated_at: 2026-12-19T14:53:11.777Z
+updated_at: 2026-12-21T02:30:45.785Z
 data: {}

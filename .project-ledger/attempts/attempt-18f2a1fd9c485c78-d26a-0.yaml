@@ -2,7 +2,7 @@ schema_version: 1
 kind: attempt
 id: attempt-18f2a1fd9c485c78-d26a-0
 title: Implement S-5
-status: review
+status: cancelled
 description: ''
 refs:
 - S-5
@@ -18,7 +18,7 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-19T10:48:31.895Z
-updated_at: 2026-12-19T14:53:12.070Z
+updated_at: 2026-12-21T03:55:54.910Z
 data:
   base: bc497e2d6eb3516a9d3cbfc177fed6d93161b924
   branch: aep/S-5-attempt-18f2a1fd9c485c78-d26a-0
