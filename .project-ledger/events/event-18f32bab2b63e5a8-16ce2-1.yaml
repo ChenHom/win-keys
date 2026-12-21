@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f32bab2b63e5a8-16ce2-1
+title: Records updated
+status: recorded
+description: Andrew 確認 RC 和 0.1.0 的 Finder、鎖定、解鎖後使用及停止後放行。只授權 win-keys，升級須重新授權。兩版單例、重新啟動及移除結果見 PUBLICATION.md。
+refs:
+- check-18f32baaf550f898-16ce2-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T04:51:30.418Z
+updated_at: 2026-12-21T04:51:30.418Z
+data:
+  recorded_at: 2026-12-21T04:51:30.418Z
+  revisions:
+    check-18f32baaf550f898-16ce2-0: a875a334e8bbcd2ecc1f33d3980eb9e13c495c753d800d2bea4c6a9585e6d877
+  transitions:
+  - after_revision: a875a334e8bbcd2ecc1f33d3980eb9e13c495c753d800d2bea4c6a9585e6d877
+    before_revision: null
+    from: null
+    id: check-18f32baaf550f898-16ce2-0
+    kind: evidence
+    to: pass

@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f32b816241fc38-14678-1
+title: Records updated
+status: recorded
+description: Homebrew 7.0.21 把穩定版檔名推斷為 64。Formula 明訂 0.1.0 後從 RC 成功升級。簽章、cmp、brew test 和 audit 通過。升級後服務未沿用 RC 授權，單次啟動退出 1。
+refs:
+- check-18f32b81347d43c0-14678-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T04:48:30.950Z
+updated_at: 2026-12-21T04:48:30.950Z
+data:
+  recorded_at: 2026-12-21T04:48:30.950Z
+  revisions:
+    check-18f32b81347d43c0-14678-0: e146acb8b960598b983481c239926a8ab481ffbca118684f2019d4e2aa10de0c
+  transitions:
+  - after_revision: e146acb8b960598b983481c239926a8ab481ffbca118684f2019d4e2aa10de0c
+    before_revision: null
+    from: null
+    id: check-18f32b81347d43c0-14678-0
+    kind: evidence
+    to: pass
