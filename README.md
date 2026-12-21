@@ -11,7 +11,9 @@
 
 ## 透過 Homebrew 安裝
 
-[v0.1.0](https://github.com/andrew0928/win-keys/releases/tag/v0.1.0) 可透過 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 安裝。發行包內含 ad hoc 簽章的單一 arm64 執行檔與版權聲明。安裝時無需 Rust 或額外的常駐程式。
+適用於已安裝 [Homebrew](https://brew.sh/) 的 Apple Silicon Mac。正式版由 [andrew0928/tools](https://github.com/andrew0928/homebrew-tools) 提供，內含一個 ad hoc 簽章的 arm64 執行檔與版權聲明。無需安裝 Rust。以下指令都用一般帳號執行，不加 `sudo`。
+
+### 1. 安裝正式版
 
 ```sh
 brew install andrew0928/tools/win-keys
@@ -19,17 +21,42 @@ win-keys --version
 realpath "$(brew --prefix win-keys)/bin/win-keys"
 ```
 
-1. 複製最後一行顯示的實體路徑。開啟「系統設定 → 隱私權與安全性 → 輔助使用」。部分 macOS 版本會顯示 **Device Control and Data Access**。
-2. 按「＋」，再按 ⌘⇧G，貼上路徑，按 Return 後選取「打開」。只開啟 `win-keys` 的權限。使用 Homebrew 服務無須授權 Terminal。
-3. 用一般帳號執行下面的指令。服務在背景執行，關掉 Terminal 後仍有效。`run` 不會註冊下次登入自動啟動。
+複製最後一行輸出的完整路徑，下一步會用到。以 [v0.1.0](https://github.com/andrew0928/win-keys/releases/tag/v0.1.0) 為例，路徑是 `/opt/homebrew/Cellar/win-keys/0.1.0/bin/win-keys`。請以自己電腦上 `realpath` 的結果為準。
+
+### 2. 設定 win-keys 的輔助使用權限
+
+win-keys 需要這項權限才能攔截全域快捷鍵並送出鎖定指令。**只授權上一步找到的 `win-keys` 執行檔，Terminal 不需要授權。**
+
+在 Terminal 執行下列指令可直接開啟權限設定頁。授權仍須手動完成。
+
+```sh
+open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'
+```
+
+也可以從「系統設定 → 隱私權與安全性 → 輔助使用」進入。英文介面為 **System Settings → Privacy & Security → Accessibility**，部分 macOS 版本的最後一項叫 **Device Control and Data Access**。
+
+1. 在權限清單下方按 **＋**，若系統要求，請先驗證身分。
+2. 在選擇檔案的視窗按 **⌘⇧G**（Command + Shift + G），貼上剛才複製的完整路徑，按 Return。
+3. 選取 `win-keys`，按「打開」（Open），確認清單中 `win-keys` 旁的開關已開啟。
+
+### 3. 啟動服務並試按快捷鍵
+
+完成授權後啟動背景服務。關掉 Terminal 後仍可使用。`run` 只在本次登入期間生效，下次登入需再執行一次。
 
 ```sh
 brew services run win-keys
+```
+
+等幾秒後按 **⌥E**，應該會開啟一個新的 Finder 視窗。**⌥L 會真的鎖定畫面**，請在方便解鎖時再測。
+
+若按鍵沒有反應，執行以下指令檢查服務及最近的日誌。
+
+```sh
 brew services info win-keys
 tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
 ```
 
-等候幾秒，確認這次啟動的新 PID 有 `tap=active mode=shortcuts`，再按 ⌥E 試開 Finder。⌥L 會真的鎖定畫面，請在方便解鎖時再測。服務只處理快捷鍵所需的按鍵狀態，不記錄輸入內容。啟用安全輸入時會暫停快捷鍵。
+確認服務顯示 `Running: true`，且日誌中相同 PID 的那行有 `tap=active mode=shortcuts`。若看到 `access unavailable`，先執行 `brew services stop win-keys`，完成第 2 步後再啟動。服務只處理快捷鍵所需的按鍵狀態，不記錄輸入內容。啟用安全輸入時會暫停快捷鍵。
 
 ## 停止、升級與移除
 
@@ -39,15 +66,17 @@ tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
 brew services stop win-keys
 ```
 
-升級前先停止服務。升級後核對新版路徑，再啟動並確認新 PID 的日誌。
+升級前先停止服務，再查出新版執行檔的路徑。
 
 ```sh
+brew services stop win-keys
 brew update
 brew upgrade andrew0928/tools/win-keys
 win-keys --version
 realpath "$(brew --prefix win-keys)/bin/win-keys"
-brew services run win-keys
 ```
+
+**升級後可能需要重新授權。** 執行 `brew services run win-keys` 後若出現 `access unavailable`，先停止服務。即使舊開關仍亮著，也請在權限清單選取舊的 `win-keys`，按 **−** 移除，再用新版路徑重做第 2、3 步。
 
 移除時先執行 `brew services stop win-keys`，在輔助使用清單選取 `win-keys` 並按「−」，再執行 `brew uninstall win-keys`。若 Homebrew 提示仍有舊版，可用 `brew list --versions win-keys` 檢查。確定要移除所有版本時，使用 `brew uninstall --force win-keys`。
 
