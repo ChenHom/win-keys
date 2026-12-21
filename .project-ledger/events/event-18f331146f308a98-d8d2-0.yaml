@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f331146f308a98-d8d2-0
+title: Records updated
+status: recorded
+description: 接續已完成的 S-6，以已核准的清理後歷史進行正式驗收。
+refs:
+- S-5
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T06:30:40.085Z
+updated_at: 2026-12-21T06:30:40.085Z
+data:
+  recorded_at: 2026-12-21T06:30:40.085Z
+  revisions:
+    S-5: 404d5dc09ac3a554ed1c87b0728abd7700eed76385f59929bb08b4998fb352dd
+  transitions:
+  - after_revision: 404d5dc09ac3a554ed1c87b0728abd7700eed76385f59929bb08b4998fb352dd
+    before_revision: f9a22e44fb03284fe2afa881a664f3bdf21273c04e50304993c8b946573acf08
+    from: pending
+    id: S-5
+    kind: story
+    to: pending
