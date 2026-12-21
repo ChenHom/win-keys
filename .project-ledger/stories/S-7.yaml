@@ -1,0 +1,29 @@
+schema_version: 1
+kind: story
+id: S-7
+title: 用 win-keys monitors 查詢螢幕與快捷鍵編號
+status: pending
+description: 提供 CLI 與服務共用的顯示器排列規則。查詢不啟動服務、不要求先授權快捷鍵、不改變桌面。
+refs: []
+paths:
+- src
+- tests
+- Cargo.toml
+- Cargo.lock
+- README.md
+- docs/poc.md
+- docs/requirements.md
+depends_on: []
+layer: L-2
+wave: null
+release: null
+change: C-7
+changes: []
+owner: null
+required_checks:
+- rust-tests
+required_gates: []
+risk: standard
+created_at: 2026-12-21T07:41:42.655Z
+updated_at: 2026-12-21T07:41:42.655Z
+data: {}

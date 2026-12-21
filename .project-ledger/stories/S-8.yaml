@@ -1,0 +1,30 @@
+schema_version: 1
+kind: story
+id: S-8
+title: 按住左 Option 和數字預覽目標螢幕
+status: pending
+description: 沿用 S-7 的編號，加入按鍵狀態與中央提示。保留原生快捷鍵，方向鍵的實際切換由 S-9 接續。
+refs: []
+paths:
+- src
+- tests
+- Cargo.toml
+- Cargo.lock
+- README.md
+- docs/poc.md
+- docs/requirements.md
+depends_on:
+- S-7
+layer: L-2
+wave: null
+release: null
+change: C-8
+changes: []
+owner: null
+required_checks:
+- rust-tests
+required_gates: []
+risk: standard
+created_at: 2026-12-21T07:41:42.655Z
+updated_at: 2026-12-21T07:41:42.655Z
+data: {}

@@ -1,0 +1,35 @@
+schema_version: 1
+kind: change
+id: C-8
+title: 按住左 Option 和數字預覽目標螢幕
+status: accepted
+description: 沿用 S-7 的編號，加入按鍵狀態與中央提示。保留原生快捷鍵，方向鍵的實際切換由 S-9 接續。
+refs:
+- RM-3
+- ADR-1
+paths: []
+depends_on: []
+layer: L-2
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T07:41:42.655Z
+updated_at: 2026-12-21T07:42:05.901Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: monitor-selection
+    path: .project-ledger/changes/C-8/specs/monitor-selection/spec.md
+  - baseline: d31a969d102d72ec3ea7967969e71955032465571d435ee5fccd2122fbb7c9cc
+    capability: hotkey-matching
+    path: .project-ledger/changes/C-8/specs/hotkey-matching/spec.md
+  - baseline: 56ec4424282e745ac7b65efabaec22113006a3e2bd2f4b6e76345e11a31dbb5f
+    capability: hotkey-actions
+    path: .project-ledger/changes/C-8/specs/hotkey-actions/spec.md

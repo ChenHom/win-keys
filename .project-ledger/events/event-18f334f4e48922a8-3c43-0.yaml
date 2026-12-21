@@ -1,0 +1,104 @@
+schema_version: 1
+kind: event
+id: event-18f334f4e48922a8-3c43-0
+title: Records updated
+status: recorded
+description: 依 Andrew 確認的第二階段四項工作建立螢幕選擇與切換計畫
+refs:
+- L-2
+- RM-3
+- C-7
+- S-7
+- C-8
+- S-8
+- C-9
+- S-9
+- C-10
+- S-10
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T07:41:42.661Z
+updated_at: 2026-12-21T07:41:42.661Z
+data:
+  recorded_at: 2026-12-21T07:41:42.661Z
+  revisions:
+    C-10: 2ba094cf8ad883f244f2b3eb76aa4ddbe2f414572d2b983c06fbc62a06e39c0c
+    C-7: 0363d08b2a79c4ddbb7322f245d0c08eaf1e801b99a31f04ec85be7000e5cb33
+    C-8: 6bf8f3344ae99f4ac534cfabaea95b6b4c96d377689bc7090f6a5511e5ebb395
+    C-9: 2c206608f1a52e0f4edcdcd2f4141c87d84617260cf1a346ce7eddd39ec322df
+    L-2: 432bec3a3e8e65dddd6b95bdddae1b0a475ef8e282321fc7cfbb961333a68e30
+    RM-3: 6dd437271fd50c8934e05783d216b39cdd3e8e720d257c27d6ff82dc5c1c58a2
+    S-10: bb44ca647abd7494f0f2bd3eb94f4c8decc8eb26deb7ba213f4d14aeb6457a66
+    S-7: 7c103727cb38ce7aea0f65ddcc62534c0e3afc4f422ab85ed5840219a73a6ec8
+    S-8: 09064911b0d66683e94b2844b5b54dce8eb78c58b0b761ff07bed21e48ad373b
+    S-9: af4f0fc3bc760c88ef6566e196710d839746620889d8429c5243c4e7332329aa
+  transitions:
+  - after_revision: 432bec3a3e8e65dddd6b95bdddae1b0a475ef8e282321fc7cfbb961333a68e30
+    before_revision: null
+    from: null
+    id: L-2
+    kind: layer
+    to: pending
+  - after_revision: 6dd437271fd50c8934e05783d216b39cdd3e8e720d257c27d6ff82dc5c1c58a2
+    before_revision: null
+    from: null
+    id: RM-3
+    kind: roadmap
+    to: pending
+  - after_revision: 0363d08b2a79c4ddbb7322f245d0c08eaf1e801b99a31f04ec85be7000e5cb33
+    before_revision: null
+    from: null
+    id: C-7
+    kind: change
+    to: pending
+  - after_revision: 7c103727cb38ce7aea0f65ddcc62534c0e3afc4f422ab85ed5840219a73a6ec8
+    before_revision: null
+    from: null
+    id: S-7
+    kind: story
+    to: pending
+  - after_revision: 6bf8f3344ae99f4ac534cfabaea95b6b4c96d377689bc7090f6a5511e5ebb395
+    before_revision: null
+    from: null
+    id: C-8
+    kind: change
+    to: pending
+  - after_revision: 09064911b0d66683e94b2844b5b54dce8eb78c58b0b761ff07bed21e48ad373b
+    before_revision: null
+    from: null
+    id: S-8
+    kind: story
+    to: pending
+  - after_revision: 2c206608f1a52e0f4edcdcd2f4141c87d84617260cf1a346ce7eddd39ec322df
+    before_revision: null
+    from: null
+    id: C-9
+    kind: change
+    to: pending
+  - after_revision: af4f0fc3bc760c88ef6566e196710d839746620889d8429c5243c4e7332329aa
+    before_revision: null
+    from: null
+    id: S-9
+    kind: story
+    to: pending
+  - after_revision: 2ba094cf8ad883f244f2b3eb76aa4ddbe2f414572d2b983c06fbc62a06e39c0c
+    before_revision: null
+    from: null
+    id: C-10
+    kind: change
+    to: pending
+  - after_revision: bb44ca647abd7494f0f2bd3eb94f4c8decc8eb26deb7ba213f4d14aeb6457a66
+    before_revision: null
+    from: null
+    id: S-10
+    kind: story
+    to: pending

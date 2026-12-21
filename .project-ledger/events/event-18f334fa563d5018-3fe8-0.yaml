@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f334fa563d5018-3fe8-0
+title: Records updated
+status: recorded
+description: 依已確認的 RM-3、操作規格及實機驗收計畫整理開發合約，實作與驗證待辦
+refs:
+- C-9
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T07:42:06.044Z
+updated_at: 2026-12-21T07:42:06.044Z
+data:
+  recorded_at: 2026-12-21T07:42:06.044Z
+  revisions:
+    C-9: f91930f60745b21d382ec4508324e9318e349c0e0fb0a4b9feaff70e546987e1
+  transitions:
+  - after_revision: f91930f60745b21d382ec4508324e9318e349c0e0fb0a4b9feaff70e546987e1
+    before_revision: 2c206608f1a52e0f4edcdcd2f4141c87d84617260cf1a346ce7eddd39ec322df
+    from: pending
+    id: C-9
+    kind: change
+    to: accepted

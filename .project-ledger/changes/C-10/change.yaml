@@ -1,0 +1,29 @@
+schema_version: 1
+kind: change
+id: C-10
+title: 驗收多螢幕操作與 Homebrew 發布
+status: accepted
+description: 依 docs/poc.md 和 docs/release.md 完成整合、回歸、套件和發布驗證。區分本機候選、正式發布與安裝證據，未測項目明列。
+refs:
+- RM-3
+- ADR-1
+paths: []
+depends_on: []
+layer: L-2
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T07:41:42.655Z
+updated_at: 2026-12-21T07:42:06.187Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: spaces-release
+    path: .project-ledger/changes/C-10/specs/spaces-release/spec.md

@@ -156,8 +156,8 @@ Andrew Wu（[andrew0928](https://github.com/andrew0928)）。原創程式碼和�
 
 測試下一版時，請依[本機 Homebrew 驗證](docs/local-homebrew.md)試裝、啟動服務、測試快捷鍵、升級與清理。
 
-[操作規格](docs/requirements.md)與[實機驗收計畫](docs/poc.md)涵蓋第一階段。多螢幕切換仍在[實驗階段](docs/design/space-poc/README.md)。另見[單檔服務測試](docs/design/service-probe/README.md)、[單一執行個體](docs/design/single-instance.md)與[發行流程](docs/release.md)。
+[操作規格](docs/requirements.md)與[實機驗收計畫](docs/poc.md)涵蓋前兩階段。多螢幕切換仍在[實驗階段](docs/design/space-poc/README.md)。另見[單檔服務測試](docs/design/service-probe/README.md)、[單一執行個體](docs/design/single-instance.md)與[發行流程](docs/release.md)。
 
-[ADR-1](.project-roadmap/decisions/ADR-1.md) 說明單檔發行與權限設計。[RM-1](.project-roadmap/plans/RM-1.md) 排定開發階段，[RM-2](.project-roadmap/plans/RM-2.md) 追蹤第一階段。正式 Formula 與服務設定由 `andrew0928/homebrew-tools` 統一維護。
+[ADR-1](.project-roadmap/decisions/ADR-1.md) 說明單檔發行與權限設計。[RM-1](.project-roadmap/plans/RM-1.md) 排定開發階段，[RM-2](.project-roadmap/plans/RM-2.md) 追蹤第一階段，[RM-3](.project-roadmap/plans/RM-3.md) 追蹤第二階段的螢幕編號提示與 Space 切換。正式 Formula 與服務設定由 `andrew0928/homebrew-tools` 統一維護。
 
 `.project-*` 目錄存放 AEP 的工作紀錄、規劃與專案規則。請勿自行搬移、刪除或直接修改內容。依 [AGENTS.md](AGENTS.md) 查閱程序，使用 `aep doctor` 和 `aep check` 檢查專案設定。
