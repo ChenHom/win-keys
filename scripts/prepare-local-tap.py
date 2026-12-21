@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import os
 from pathlib import Path
+import re
 import runpy
 import shutil
 import subprocess
@@ -75,8 +76,10 @@ def main():
         parser.error("Run python3 scripts/package-release.py first")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     url = f"https://github.com/andrew0928/win-keys/releases/download/v{VERSION}/{ARCHIVE}"
+    # Brew can infer the version from the release URL.
+    versions = re.findall(r'^\s*version\s+(.+)$', formula, re.MULTILINE)
     if ('license "MIT"' not in formula or checksum.read_text().split() != [digest, ARCHIVE] or
-            f'sha256 "{digest}"' not in formula or f'version "{VERSION}"' not in formula or
+            f'sha256 "{digest}"' not in formula or versions not in ([], [f'"{VERSION}"']) or
             formula.count(f'url "{url}"') != 1):
         parser.error("Package, checksum, MIT license and selected Formula must match. No tap created.")
     stable = formula.replace(url, archive.as_uri())

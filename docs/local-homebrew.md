@@ -151,4 +151,4 @@ test ! -e "$HOME/Library/LaunchAgents/sh.brew.win-keys.plist"
 
 移除後的查詢應無輸出，最後一行應成功。不要移除 `andrew0928/tools` 或手動刪除[單例鎖檔](design/single-instance.md)。Homebrew 可能保留下載快取和 `$(brew --prefix)/var/log/win-keys.log`。關閉測試分頁即可還原這次的環境變數。
 
-這套流程可驗證本機套件和服務。公開範圍、授權條款和發布決定留給 S-6。待核准並發布後，再依[發行流程](release.md)驗證匿名下載和正式 tap 安裝。
+這套流程可驗證本機套件和服務。專案已採 MIT，原庫公開與發布仍須依 S-6 核對。待核准並發布後，再依[發行流程](release.md)驗證匿名下載和正式 tap 安裝。
