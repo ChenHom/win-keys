@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-4
 title: Apple Silicon 單檔發行與 Homebrew 管理
-status: accepted
+status: closed
 description: 用 GitHub Release 提供 ad hoc 簽章單一執行檔，以 andrew0928/tools/win-keys Formula 安裝、升級及移除。依 docs/poc.md 在實機驗證已發行的產物。
 refs:
 - ADR-1
@@ -19,10 +19,35 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-18T18:24:18.951Z
-updated_at: 2026-12-18T18:24:20.124Z
+updated_at: 2026-12-21T06:32:09.399Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Andrew
+  publication_evidence:
+  - delivery: delivery-18f33129168bc618-e394-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: d55857bbdec693011b57d67752fc607dc36f50ab
+    integration_fingerprint: c74b029e8d4f806962f97a218bd49face760cd3c7ccd4bdd83e8b5c2f89da9e9
+    integration_head: d55857bbdec693011b57d67752fc607dc36f50ab
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-5
+    verification_evidence:
+    - check-18f3312565cefd98-e101-0
+    verification_fingerprint: c74b029e8d4f806962f97a218bd49face760cd3c7ccd4bdd83e8b5c2f89da9e9
+  - delivery: delivery-18f330d4e1757860-c08d-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 72449dbddb1c050a4b4c4cf739e12ba761501303
+    integration_fingerprint: babd17198c20d51a08a1fe5b8408fc1306b316ec8ef5ef24459fef53f9f41b79
+    integration_head: 72449dbddb1c050a4b4c4cf739e12ba761501303
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-6
+    verification_evidence:
+    - check-18f330d4b1762d80-bf69-0
+    verification_fingerprint: babd17198c20d51a08a1fe5b8408fc1306b316ec8ef5ef24459fef53f9f41b79
   specs:
   - baseline: null
     capability: distribution

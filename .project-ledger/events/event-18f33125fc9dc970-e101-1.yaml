@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f33125fc9dc970-e101-1
+title: Records updated
+status: recorded
+description: v0.1.0 發布、匿名附件及正式 Formula d6a4596 安裝核對通過。原始及最終 Formula 均可準備正確的本機 RC 與穩定版。
+refs:
+- check-18f3312565cefd98-e101-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T06:31:55.472Z
+updated_at: 2026-12-21T06:31:55.472Z
+data:
+  recorded_at: 2026-12-21T06:31:55.472Z
+  revisions:
+    check-18f3312565cefd98-e101-0: fa20bb3ca6f4bd743acab0341df1129938fc892b38c9983d2bc46de0c85398e1
+  transitions:
+  - after_revision: fa20bb3ca6f4bd743acab0341df1129938fc892b38c9983d2bc46de0c85398e1
+    before_revision: null
+    from: null
+    id: check-18f3312565cefd98-e101-0
+    kind: evidence
+    to: pass

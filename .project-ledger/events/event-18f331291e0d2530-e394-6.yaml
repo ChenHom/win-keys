@@ -1,0 +1,48 @@
+schema_version: 1
+kind: event
+id: event-18f331291e0d2530-e394-6
+title: Records updated
+status: recorded
+description: 正式 v0.1.0 與 Homebrew tap 已發布，匿名下載、安裝及重裝驗收通過。
+refs:
+- delivery-18f33129168bc618-e394-0
+- S-5
+- attempt-18f33114857ff798-d917-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T06:32:08.918Z
+updated_at: 2026-12-21T06:32:08.918Z
+data:
+  recorded_at: 2026-12-21T06:32:08.918Z
+  revisions:
+    S-5: d8a3d53f9f9afdcd4706ddcfdb2f6748e29ac96286bf85978c89780cefb2a9f1
+    attempt-18f33114857ff798-d917-0: d7cc80c0d81f9200872e88370975c0c9c77bb6913e6a31c00a4f051adf6750ac
+    delivery-18f33129168bc618-e394-0: bf3ec49c3e7bc464fe44568e8e94a87b0934447856a2c2072ef6cb4437633eb1
+  transitions:
+  - after_revision: bf3ec49c3e7bc464fe44568e8e94a87b0934447856a2c2072ef6cb4437633eb1
+    before_revision: f5d100e395d53963a7aae188c41dde7dccc4fa9f223383de0bead188bc19bb7b
+    from: prepared
+    id: delivery-18f33129168bc618-e394-0
+    kind: delivery
+    to: integrated
+  - after_revision: d8a3d53f9f9afdcd4706ddcfdb2f6748e29ac96286bf85978c89780cefb2a9f1
+    before_revision: c5d39eccbd01a0389abb424729abb88f1d61a31d8e3158331ac824c6c649102d
+    from: in_progress
+    id: S-5
+    kind: story
+    to: integrated
+  - after_revision: d7cc80c0d81f9200872e88370975c0c9c77bb6913e6a31c00a4f051adf6750ac
+    before_revision: cb1fec1ee32173ced8562647ad791796126664e79715b9d03c65b818ce8df6bb
+    from: review
+    id: attempt-18f33114857ff798-d917-0
+    kind: attempt
+    to: done

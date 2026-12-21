@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3312916e747e0-e394-1
+title: Records updated
+status: recorded
+description: 正式 v0.1.0 與 Homebrew tap 已發布，匿名下載、安裝及重裝驗收通過。
+refs:
+- delivery-18f33129168bc618-e394-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T06:32:08.798Z
+updated_at: 2026-12-21T06:32:08.798Z
+data:
+  recorded_at: 2026-12-21T06:32:08.798Z
+  revisions:
+    delivery-18f33129168bc618-e394-0: f5d100e395d53963a7aae188c41dde7dccc4fa9f223383de0bead188bc19bb7b
+  transitions:
+  - after_revision: f5d100e395d53963a7aae188c41dde7dccc4fa9f223383de0bead188bc19bb7b
+    before_revision: null
+    from: null
+    id: delivery-18f33129168bc618-e394-0
+    kind: delivery
+    to: prepared
