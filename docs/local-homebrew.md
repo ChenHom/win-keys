@@ -46,7 +46,7 @@ brew test local/win-keys-s5/win-keys
 win-keys --version
 ```
 
-[準備腳本](../scripts/prepare-local-tap.py)會比對安裝包、校驗檔和 Formula 的 SHA-256。0.1.0 的 Formula 只將下載網址換成本機 `file://`。RC 在暫存副本建置為 `0.1.0-rc.1`，另外替換版本和雜湊。過程中請保留安裝包及臨時 tap。
+[準備腳本](../scripts/prepare-local-tap.py)會比對安裝包、校驗檔和 Formula 的 SHA-256。0.1.0 的 Formula 只將下載網址換成本機 `file://`。RC 在暫存副本建置為 `0.1.0-rc.1`，替換雜湊並由 RC 網址推導版本。穩定版必須明訂 `version "0.1.0"`，Homebrew 7.0.21 曾將穩定版檔名末尾的 arm64 誤判成版本 64。過程中請保留安裝包及臨時 tap。
 
 `brew test` 檢查版本和說明。確認顯示所選版本，再核對已安裝的單檔。
 

@@ -76,20 +76,22 @@ def main():
         parser.error("Run python3 scripts/package-release.py first")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     url = f"https://github.com/andrew0928/win-keys/releases/download/v{VERSION}/{ARCHIVE}"
-    # Brew can infer the version from the release URL.
+    # Homebrew 7.0.21 inferred 64 from the stable arm64 filename.
     versions = re.findall(r'^\s*version\s+(.+)$', formula, re.MULTILINE)
     if ('license "MIT"' not in formula or checksum.read_text().split() != [digest, ARCHIVE] or
-            f'sha256 "{digest}"' not in formula or versions not in ([], [f'"{VERSION}"']) or
+            f'sha256 "{digest}"' not in formula or versions != [f'"{VERSION}"'] or
             formula.count(f'url "{url}"') != 1):
-        parser.error("Package, checksum, MIT license and selected Formula must match. No tap created.")
+        parser.error("Package, explicit stable version, checksum, MIT license and selected Formula must match. No tap created.")
     stable = formula.replace(url, archive.as_uri())
     first = stable
     if args.with_rc:
         data = build_rc()
         rc = tap / "assets" / ARCHIVE.replace(VERSION, RC)
-        first = stable.replace(archive.as_uri(), rc.as_uri()).replace(
-            f'version "{VERSION}"', f'version "{RC}"'
-        ).replace(digest, hashlib.sha256(data).hexdigest())
+        # The RC URL already carries an unambiguous prerelease version.
+        first = re.sub(r'^[ \t]*version[ \t]+".*"\n', '', stable, flags=re.MULTILINE)
+        first = first.replace(archive.as_uri(), rc.as_uri()).replace(
+            digest, hashlib.sha256(data).hexdigest()
+        )
 
     subprocess.run(["brew", "tap-new", "--no-git", TAP], check=True)
     if args.with_rc:
