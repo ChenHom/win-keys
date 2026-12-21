@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f330c8291f08a0-b786-0
+title: Implement S-6
+status: done
+description: ''
+refs:
+- S-6
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-21T06:25:12.492Z
+updated_at: 2026-12-21T06:26:07.233Z
+data:
+  base: 6d4ae99b360f0dfb0b498e482882eecf62b541a9
+  branch: aep/S-6-attempt-18f330c8291f08a0-b786-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f330c8291f08a0-b786-0

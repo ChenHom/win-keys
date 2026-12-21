@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-6
 title: 確認 win-keys 公開範圍、授權條款與發布前檢查
-status: pending
+status: integrated
 description: |
   Andrew 已確認在原庫整理歷史，採 MIT，公開前檢查完成。這次結案維持私有，正式公開與發行另由 S-5 確認。
   S-4 已整合。歷史整理後的對應提交 2c1f1506a9500fcb29d98ed04a2e04fac76f924e 已確認為 develop 祖先，src 和 tests 與原收據版本相同。已完成的依賴保留為 S-4 參照，剩餘工作僅記錄結案結果。
@@ -41,5 +41,6 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-19T14:41:16.077Z
-updated_at: 2026-12-21T06:25:12.187Z
-data: {}
+updated_at: 2026-12-21T06:26:07.233Z
+data:
+  delivery: delivery-18f330d4e1757860-c08d-0
