@@ -76,13 +76,17 @@ def main():
         parser.error("Run python3 scripts/package-release.py first")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     url = f"https://github.com/andrew0928/win-keys/releases/download/v{VERSION}/{ARCHIVE}"
-    # Homebrew 7.0.21 inferred 64 from the stable arm64 filename.
+    # The GitHub tag identifies the version. A local file URL loses that tag.
     versions = re.findall(r'^\s*version\s+(.+)$', formula, re.MULTILINE)
     if ('license "MIT"' not in formula or checksum.read_text().split() != [digest, ARCHIVE] or
-            f'sha256 "{digest}"' not in formula or versions != [f'"{VERSION}"'] or
+            f'sha256 "{digest}"' not in formula or versions not in ([], [f'"{VERSION}"']) or
             formula.count(f'url "{url}"') != 1):
-        parser.error("Package, explicit stable version, checksum, MIT license and selected Formula must match. No tap created.")
-    stable = formula.replace(url, archive.as_uri())
+        parser.error("Package, version, checksum, MIT license and selected Formula must match. No tap created.")
+    # Homebrew 7.0.21 infers 64 from the stable arm64 filename alone.
+    local_url = f'url "{archive.as_uri()}"'
+    if not versions:
+        local_url += f'\n  version "{VERSION}"'
+    stable = formula.replace(f'url "{url}"', local_url)
     first = stable
     if args.with_rc:
         data = build_rc()

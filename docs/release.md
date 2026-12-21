@@ -1,8 +1,8 @@
 # 發行 win-keys
 
-目前維持私有。要試安裝、服務、升級與移除，請先看[本機 Homebrew 驗證](local-homebrew.md)。公開前的必要檢查記在 S-6。取得明確授權後才執行下方的公開與正式安裝步驟。
+要試安裝、服務、升級與移除，請先看[本機 Homebrew 驗證](local-homebrew.md)。公開前的必要檢查記在 S-6。取得明確授權後才執行下方的公開與正式安裝步驟。
 
-首版的產品是 Apple Silicon Mac 上的單一執行檔。正式 Formula 和服務設定由 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 的 `Formula/win-keys.rb` 管理。準備安裝包可以離線進行。依 ADR-3 採用 MIT。核對 Formula 也標示 MIT，並安裝 LICENSE 及 Rust 版權聲明。原庫公開與正式發布仍待維護者確認。
+首版的產品是 Apple Silicon Mac 上的單一執行檔。正式 Formula 和服務設定由 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 的 `Formula/win-keys.rb` 管理。準備安裝包可以離線進行。依 ADR-3 採用 MIT。核對 Formula 也標示 MIT，並安裝 LICENSE 及 Rust 版權聲明。後續正式發布須由維護者確認。
 
 ## 準備候選版
 
@@ -76,3 +76,11 @@ tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
 3. 確認另一個前景 `win-keys run` 被拒絕。停止後確認原 PID 消失、原生按鍵恢復。用 `run` 再啟動，核對新 PID、快捷鍵與沒有新增登入自啟項目。
 4. 先停用再升級。核對新檔實體路徑、版本、簽章和服務日誌。若設定頁開關仍開著但新版無法取得權限，請使用者先移除舊項目再加入新版，等候數秒後停掉重跑。見[授權實測紀錄](../lesson-learned/observations/LL-1.md)。
 5. 停止服務，由使用者移除測試權限後解除安裝。用 `brew list --versions win-keys`、`command -v win-keys` 和 `pgrep -x win-keys` 核對。檢查登入啟動目錄與已卸載的服務標籤。保留測試環境與結果，區分本機、正式下載和需要人操作的觀察。
+
+## v0.1.0 正式發布驗收
+
+2026-12-21，Andrew 核准公開原庫及發布。[GitHub Release](https://github.com/andrew0928/win-keys/releases/tag/v0.1.0) 指向 `fc8859c`。[正式 Formula](https://github.com/andrew0928/homebrew-tools/blob/d6a459609c9266ae4773b9af51e242a12df81326/Formula/win-keys.rb) 由網址的版本標籤推導 0.1.0。
+
+- 以 macOS 27.3 arm64、Rust 1.93.1 重建，36 項 release 測試通過。匿名取回兩份附件，逐位元組比對通過。壓縮檔 SHA-256 為 `bea29f99810f20b84cb2950ae36779dca16e4fb5abf0920f7694e22d49d8d73c`。
+- Homebrew 7.0.21 正式安裝、重裝、style、audit 和 test 通過。實體路徑為 `/opt/homebrew/Cellar/win-keys/0.1.0/bin/win-keys`。執行檔與下載內容相同，arm64、ad hoc 簽章、版本及兩份授權聲明均已核對。
+- [本機升級實測](../PUBLICATION.md)使用相同 0.1.0 執行檔和服務設定，由 RC 升級後需重新授權。已測 Finder、鎖定、單例、重啟和移除。首版尚無兩個正式版本可測跨正式版本升級。

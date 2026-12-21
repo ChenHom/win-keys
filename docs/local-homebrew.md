@@ -1,6 +1,6 @@
 # 在本機用 Homebrew 驗證 win-keys
 
-目前暫不公開。這裡用本機安裝包和專案外的臨時 tap，無須建立 GitHub Release。**只想試快捷鍵，準備和安裝後直接到第 4 節授權，測完依第 6 節清理。** 要驗證升級，請在第 2 節選 RC，並在清理前做第 5 節。
+這裡用本機安裝包和專案外的臨時 tap，無須建立 GitHub Release。**只想試快捷鍵，準備和安裝後直接到第 4 節授權，測完依第 6 節清理。** 要驗證升級，請在第 2 節選 RC，並在清理前做第 5 節。
 
 ## 1. 準備
 
@@ -46,7 +46,7 @@ brew test local/win-keys-s5/win-keys
 win-keys --version
 ```
 
-[準備腳本](../scripts/prepare-local-tap.py)會比對安裝包、校驗檔和 Formula 的 SHA-256。0.1.0 的 Formula 只將下載網址換成本機 `file://`。RC 在暫存副本建置為 `0.1.0-rc.1`，替換雜湊並由 RC 網址推導版本。穩定版必須明訂 `version "0.1.0"`，Homebrew 7.0.21 曾將穩定版檔名末尾的 arm64 誤判成版本 64。過程中請保留安裝包及臨時 tap。
+[準備腳本](../scripts/prepare-local-tap.py)會比對安裝包、校驗檔和 Formula 的 SHA-256。正式 Formula 可依 GitHub 標籤推導版本。腳本換成本機 `file://` 時會補上版本。RC 在暫存副本建置為 `0.1.0-rc.1`，替換雜湊並由 RC 網址推導版本。本機穩定版必須明訂 `version "0.1.0"`，Homebrew 7.0.21 曾將穩定版檔名末尾的 arm64 誤判成版本 64。過程中請保留安裝包及臨時 tap。
 
 `brew test` 檢查版本和說明。確認顯示所選版本，再核對已安裝的單檔。
 
@@ -151,4 +151,4 @@ test ! -e "$HOME/Library/LaunchAgents/sh.brew.win-keys.plist"
 
 移除後的查詢應無輸出，最後一行應成功。不要移除 `andrew0928/tools` 或手動刪除[單例鎖檔](design/single-instance.md)。Homebrew 可能保留下載快取和 `$(brew --prefix)/var/log/win-keys.log`。關閉測試分頁即可還原這次的環境變數。
 
-這套流程可驗證本機套件和服務。專案已採 MIT，原庫公開與發布仍須依 S-6 核對。待核准並發布後，再依[發行流程](release.md)驗證匿名下載和正式 tap 安裝。
+這套流程可驗證本機套件和服務。新版本發布後，再依[發行流程](release.md)驗證匿名下載和正式 tap 安裝。
