@@ -144,6 +144,8 @@ target/release/win-keys doctor
 
 ## 重跑開發實驗
 
+[螢幕編號預覽](docs/design/monitor-poc/README.md)可獨立測試左 Option + 數字的中央提示。這項第二階段實驗尚未包含在正式版。
+
 [兩個原始 POC 的操作與畫面](docs/design/replay/README.md)保留了指定螢幕切換 Space 的實驗與前景按鍵計數視窗。先停止正在執行的 win-keys。從完整 Git 副本執行 `./docs/design/replay/poc keys` 開啟計數視窗，或執行 `./docs/design/replay/poc spaces` 檢查切換實驗的權限。
 
 ## 作者與授權

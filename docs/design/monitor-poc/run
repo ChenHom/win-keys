@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../../../target/monitor-poc"
+app="$PWD/WinKeysMonitor.app"
+codesign --verify --strict "$app"
+case "${1:-}" in
+    preview|check) ;;
+    once)
+        if pgrep -x 'win-keys|WinKeysHotkeyTest|WinKeysMonitor' >/dev/null; then
+            echo 'Stop other win-keys processes before testing.' >&2
+            exit 1
+        else
+            test "$?" -eq 1 || exit 1
+        fi ;;
+    *) echo 'Usage: run preview|check|once' >&2; exit 2 ;;
+esac
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+echo "Log: $log"
+open -g -n -W --stderr "$log" "$app" --args "--$1"
+cat "$log"
+case "$1" in
+    preview) grep -q '^preview passed' "$log" ;;
+    check) grep -q '^post=1' "$log" ;;
+    once) grep -q '^cancelled=0 cursorRestored=1' "$log" ;;
+esac
