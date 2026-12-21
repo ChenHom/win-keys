@@ -49,24 +49,9 @@ brew services run win-keys
 
 等幾秒後按 **⌥E**，應該會開啟一個新的 Finder 視窗。**⌥L 會真的鎖定畫面**，請在方便解鎖時再測。
 
-若按鍵沒有反應，執行以下指令檢查服務及最近的日誌。
+## 升級
 
-```sh
-brew services info win-keys
-tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
-```
-
-確認服務顯示 `Running: true`，且日誌中相同 PID 的那行有 `tap=active mode=shortcuts`。若看到 `access unavailable`，先執行 `brew services stop win-keys`，完成第 2 步後再啟動。服務只處理快捷鍵所需的按鍵狀態，不記錄輸入內容。啟用安全輸入時會暫停快捷鍵。
-
-## 停止、升級與移除
-
-停止後，兩組按鍵立即恢復 macOS 原有行為。要重新啟動，先停止再執行 `brew services run win-keys`。如只想在目前登入期間執行，請避免使用會設定登入自動啟動的 `brew services start` 或 `restart`。
-
-```sh
-brew services stop win-keys
-```
-
-升級前先停止服務，再查出新版執行檔的路徑。
+### 1. 停止服務並升級
 
 ```sh
 brew services stop win-keys
@@ -76,15 +61,66 @@ win-keys --version
 realpath "$(brew --prefix win-keys)/bin/win-keys"
 ```
 
-**升級後可能需要重新授權。** 執行 `brew services run win-keys` 後若出現 `access unavailable`，先停止服務。即使舊開關仍亮著，也請在權限清單選取舊的 `win-keys`，按 **−** 移除，再用新版路徑重做第 2、3 步。
+複製最後一行輸出的新版執行檔路徑。若 Homebrew 顯示已是最新版，且原授權仍有效，可直接執行第 3 步。
 
-移除時先執行 `brew services stop win-keys`，在輔助使用清單選取 `win-keys` 並按「−」，再執行 `brew uninstall win-keys`。若 Homebrew 提示仍有舊版，可用 `brew list --versions win-keys` 檢查。確定要移除所有版本時，使用 `brew uninstall --force win-keys`。
+### 2. 移除舊授權，加入新版
+
+升級後，舊的權限開關即使仍亮著，新版也可能無法使用。請開啟輔助使用權限清單。
+
+```sh
+open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'
+```
+
+選取舊的 `win-keys`，按 **−** 移除。若清單沒有舊項目，可略過移除。接著按 **＋**，在選檔視窗按 **⌘⇧G**，貼上**新版路徑**，按 Return，選「打開」，確認新版開關已開啟。
+
+### 3. 重新啟動服務
+
+```sh
+brew services run win-keys
+```
+
+等幾秒後按 **⌥E**，確認 Finder 開啟新視窗。這裡用 `stop` 和 `run` 分兩步重啟，因為 `brew services restart` 也會註冊登入自動啟動。
+
+## 移除
+
+### 1. 停止服務
+
+```sh
+brew services stop win-keys
+```
+
+停止後，⌥E 和 ⌥L 會恢復原有行為。若你是在前景執行 `win-keys run`，請在該終端機按 **Control + C** 結束。
+
+### 2. 移除輔助使用授權
+
+```sh
+open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'
+```
+
+在權限清單選取 `win-keys`，按 **−** 移除。若清單中已沒有 `win-keys`，直接進行下一步。
+
+### 3. 解除安裝
+
+```sh
+brew uninstall win-keys
+```
+
+若 Homebrew 提示仍有舊版，執行 `brew list --versions win-keys` 查看。確認要移除所有剩餘版本後，再執行 `brew uninstall --force win-keys`。
 
 ## 疑難排解
 
+若按鍵沒有反應，執行以下指令檢查服務及最近的日誌。
+
+```sh
+brew services info win-keys
+tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
+```
+
+確認服務顯示 `Running: true`，且日誌中相同 PID 的那行有 `tap=active mode=shortcuts`。服務只處理快捷鍵所需的按鍵狀態，不記錄輸入內容。啟用安全輸入時會暫停快捷鍵。
+
 | 現象 | 處理方式 |
 | --- | --- |
-| 日誌顯示 `access unavailable` | 先停止服務。即使舊的開關仍亮著，簽章變更也可能需要重新授權。移除舊項目，依上方實體路徑加入新版，等候幾秒再以 `run` 啟動。 |
+| 日誌顯示 `access unavailable` | 執行 `brew services stop win-keys`，依[升級](#升級)第 2、3 步重新授權並啟動。 |
 | 畫面顯示 `Loaded: true`，快捷鍵沒有反應 | 核對 `Running`、最新 PID 和日誌。服務啟動失敗不會自動重試。修正問題後先 `stop` 再 `run`。 |
 | 出現 `win-keys: already running` | 每個 macOS 帳號只允許一份 `run`，包含前景、服務和 `run --probe`。前景用 Control + C 結束，服務用 `brew services stop win-keys`。 |
 | `win-keys doctor` 與服務結果不同 | `doctor` 只檢查當次前景程序。背景服務的權限以它自己的日誌和實際快捷鍵為準。 |
