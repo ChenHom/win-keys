@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f37684fa327010-4947-0
+title: Records updated
+status: recorded
+description: 依 Andrew 的 S-16 實作指示與既有規格
+refs:
+- C-16
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:43:09.756Z
+updated_at: 2026-12-22T03:43:09.756Z
+data:
+  recorded_at: 2026-12-22T03:43:09.756Z
+  revisions:
+    C-16: 38f19d2441ef5dc9ac2e4da8e5c65cbee14a1f52e79b3bfaa6ef66a1d7b078c3
+  transitions:
+  - after_revision: 38f19d2441ef5dc9ac2e4da8e5c65cbee14a1f52e79b3bfaa6ef66a1d7b078c3
+    before_revision: 32a4983ff995263e5cd3518b40e2528c9d0c98193c203d8e939a1ac488b6d58a
+    from: draft
+    id: C-16
+    kind: change
+    to: accepted

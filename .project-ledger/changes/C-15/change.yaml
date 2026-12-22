@@ -1,0 +1,28 @@
+schema_version: 1
+kind: change
+id: C-15
+title: 讓 Option + E 在目前 Space 開啟新的 Finder 視窗
+status: accepted
+description: 服務 MUST 避免先啟用其他桌面的 Finder，僅向系統 Finder 發出新增視窗命令。
+refs:
+- ADR-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:43:08.653Z
+updated_at: 2026-12-22T03:43:08.833Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: finder-space
+    path: .project-ledger/changes/C-15/specs/finder-space/spec.md

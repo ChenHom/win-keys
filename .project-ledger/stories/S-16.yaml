@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-16
 title: 在目標螢幕顯示精簡版 Mission Control 空間列
-status: draft
+status: pending
 description: |-
   按住左 Option + N 時，只在螢幕 N 顯示 Control + ↑ 的 Mission Control 空間列縮影。該螢幕有幾個 Space 就顯示幾格，數量和左右順序以該螢幕的空間列為準。代表目前 Space 的格子固定在螢幕中央，內含螢幕編號 N，計入總數。其餘 Space 各畫一個空框，每格代表可往該方向切換一步。
   三個 Space 從左到右依序顯示「[1] □ □」、「□ [1] □」、「□ □ [1]」。隨實際切換更新，放開任一鍵隱藏整列，保持游標與焦點行為。詳見 docs/design/space-indicator.md。
@@ -12,8 +12,15 @@ refs:
 - S-9
 - S-11
 paths:
+- Cargo.lock
+- Cargo.toml
+- README.md
+- docs
 - docs/design
 - docs/requirements.md
+- guides
+- scripts
+- src
 - src/macos
 - tests
 depends_on:
@@ -21,12 +28,13 @@ depends_on:
 layer: null
 wave: null
 release: null
-change: null
+change: C-16
 changes: []
 owner: null
-required_checks: []
+required_checks:
+- rust-tests
 required_gates: []
 risk: standard
 created_at: 2026-12-22T02:45:00.648Z
-updated_at: 2026-12-22T02:46:01.301Z
+updated_at: 2026-12-22T03:43:10.268Z
 data: {}

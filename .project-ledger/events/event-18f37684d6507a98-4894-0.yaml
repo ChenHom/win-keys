@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f37684d6507a98-4894-0
+title: Records updated
+status: recorded
+description: AEP 5.0.4 保留 draft 編號轉 pending，立即 reopen
+refs:
+- S-12
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:43:09.154Z
+updated_at: 2026-12-22T03:43:09.154Z
+data:
+  recorded_at: 2026-12-22T03:43:09.154Z
+  revisions:
+    S-12: df7a34c7eef7775baf8aa8a0fa5e8d05c12f6537a4498cbde5776e1094001739
+  transitions:
+  - after_revision: df7a34c7eef7775baf8aa8a0fa5e8d05c12f6537a4498cbde5776e1094001739
+    before_revision: 670ac2ca379d5079742e8605d1b8f4694608d7d0ec9e20d11a1b3ba405637beb
+    from: draft
+    id: S-12
+    kind: story
+    to: cancelled

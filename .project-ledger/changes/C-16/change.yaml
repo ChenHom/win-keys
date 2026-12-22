@@ -1,0 +1,28 @@
+schema_version: 1
+kind: change
+id: C-16
+title: 在目標螢幕顯示精簡版 Mission Control 空間列
+status: accepted
+description: 提示 MUST 以指定螢幕實際空間順序顯示左右剩餘格數。
+refs:
+- ADR-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:43:09.585Z
+updated_at: 2026-12-22T03:43:09.756Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: space-indicator
+    path: .project-ledger/changes/C-16/specs/space-indicator/spec.md

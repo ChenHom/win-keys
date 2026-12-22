@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-12
 title: 讓 Option + E 在目前 Space 開啟新的 Finder 視窗
-status: draft
+status: pending
 description: |
   2026-12-22，Andrew 實測本機開發版 d11c846，按 Option + E 新增 Finder 視窗時會跳到另一個桌面。期望留在按鍵當下的 Space，保留其他桌面的既有視窗。此項獨立追蹤，不改變本輪驗收條件。
   目前 src/macos/finder.m 先啟用 Finder，src/macos.rs 才向 Finder 送出 Command + N。後續確認切換發生在哪一步，評估不改全域設定或增加授權的作法。尚未確認原因或可行性。
@@ -11,6 +11,13 @@ refs:
 - ADR-2
 - S-10
 paths:
+- Cargo.lock
+- Cargo.toml
+- README.md
+- docs
+- guides
+- scripts
+- src
 - src/macos
 - src/macos.rs
 - tests
@@ -18,12 +25,13 @@ depends_on: []
 layer: null
 wave: null
 release: null
-change: null
+change: C-15
 changes: []
 owner: null
-required_checks: []
+required_checks:
+- rust-tests
 required_gates: []
 risk: standard
 created_at: 2026-12-22T02:29:05.227Z
-updated_at: 2026-12-22T02:29:05.227Z
+updated_at: 2026-12-22T03:43:09.310Z
 data: {}
