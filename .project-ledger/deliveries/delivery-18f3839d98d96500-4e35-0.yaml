@@ -1,0 +1,36 @@
+schema_version: 1
+kind: delivery
+id: delivery-18f3839d98d96500-4e35-0
+title: Deliver S-23
+status: integrated
+description: ''
+refs:
+- S-23
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T07:43:09.148Z
+updated_at: 2026-12-22T07:43:09.309Z
+data:
+  attempt: attempt-18f38381b6dea018-3e9f-0
+  evidence:
+  - check-18f3839d3f18dcd0-4cb5-0
+  fingerprint: d03b1821642ae4f3d6dc0ce893aba6889d35ccb713aad0a176919a11d713068a
+  head: cb23fb4fd7e125fa7e6a6b8f9beb4bd1fb2f42cd
+  integration_head: cb23fb4fd7e125fa7e6a6b8f9beb4bd1fb2f42cd
+  integration_producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  operation: local_merge
+  producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  tree_verified: true
