@@ -3,8 +3,17 @@ use std::process::Command;
 
 #[test]
 fn release_never_raises_a_sibling_on_the_switched_display() {
+    check("space-release");
+}
+
+#[test]
+fn original_display_space_identity_gates_restoration() {
+    check("session-space");
+}
+
+fn check(name: &str) {
     let binary =
-        std::path::Path::new(env!("CARGO_BIN_EXE_win-keys")).with_file_name("space-release-test");
+        std::path::Path::new(env!("CARGO_BIN_EXE_win-keys")).with_file_name(format!("{name}-test"));
     let compiled = Command::new("/usr/bin/clang")
         .args([
             "-Wall",
@@ -14,7 +23,7 @@ fn release_never_raises_a_sibling_on_the_switched_display() {
             "AppKit",
             "-framework",
             "ApplicationServices",
-            "tests/space-release.m",
+            &format!("tests/{name}.m"),
             "-o",
         ])
         .arg(&binary)

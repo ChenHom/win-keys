@@ -1,3 +1,4 @@
+#import "session_space.h"
 #import <AppKit/AppKit.h>
 #import <ApplicationServices/ApplicationServices.h>
 
@@ -8,6 +9,10 @@ static AXUIElementRef focusedWindow;
 static CGPoint origin, target;
 static CGDirectDisplayID destination;
 static CGRect destinationBounds;
+static NSString *sourceDisplay;
+static uint64_t sourceSpace;
+static bool localSelection, didWarp;
+static CGRect sourceBounds;
 
 static CGPoint pointer(void) {
     CGEventRef event = CGEventCreate(NULL);
@@ -53,7 +58,9 @@ static bool originalVisible(void) {
         [info[@"kCGWindowOwnerPID"] intValue] != original.processIdentifier ||
         ![bounds isKindOfClass:NSDictionary.class] ||
         !CGRectMakeWithDictionaryRepresentation((__bridge CFDictionaryRef)bounds, &frame) ||
-        CGRectIsEmpty(frame) || CGRectIntersectsRect(frame, destinationBounds)) return false;
+        CGRectIsEmpty(frame) ||
+        (sourceSpace && !CGRectIntersectsRect(frame, sourceBounds)) ||
+        (!localSelection && CGRectIntersectsRect(frame, destinationBounds))) return false;
 
     // The first Quartz window for a PID need not be its focused AX window.
     // Never use a sibling on another display to justify raising a hidden window.
@@ -69,6 +76,10 @@ static void forget(void) {
     original = nil;
     windowID = nil;
     destination = 0;
+    sourceDisplay = nil;
+    sourceSpace = 0;
+    localSelection = false;
+    didWarp = false;
 }
 
 static bool validDestination(void) {
@@ -76,12 +87,24 @@ static bool validDestination(void) {
         CGRectEqualToRect(destinationBounds, CGDisplayBounds(destination));
 }
 
-bool win_keys_begin_step(uint32_t display, CGRect bounds) {
+static bool begin(uint32_t display, CGRect bounds) {
     @autoreleasepool {
         if (destination || NSEvent.pressedMouseButtons ||
             (!NSScreen.screensHaveSeparateSpaces && NSScreen.screens.count > 1)) return false;
         origin = pointer();
         if (!isfinite(origin.x) || !isfinite(origin.y)) return false;
+        sourceSpace = inspectSpace(&sourceDisplay);
+        NSString *selected = displayUUID(display);
+        sourceBounds = CGRectNull;
+        for (NSScreen *screen in NSScreen.screens) {
+            CGDirectDisplayID candidate = [screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue];
+            if ([displayUUID(candidate) isEqual:sourceDisplay]) sourceBounds = CGDisplayBounds(candidate);
+        }
+        if (!sourceSpace || !selected || CGRectIsNull(sourceBounds)) {
+            forget();
+            return false;
+        }
+        localSelection = [selected isEqual:sourceDisplay];
         original = NSWorkspace.sharedWorkspace.frontmostApplication;
         windowID = frontWindow(original);
         if (windowID) {
@@ -100,9 +123,13 @@ bool win_keys_begin_step(uint32_t display, CGRect bounds) {
         }
         destination = display;
         destinationBounds = bounds;
-        target = CGPointMake(CGRectGetMidX(bounds), CGRectGetMidY(bounds));
+        // The menu-bar display can keep keyboard focus after the pointer leaves it.
+        // Only skip positioning when both are already on the selected display.
+        bool pointerOnTarget = CGRectContainsPoint(bounds, origin);
+        didWarp = !localSelection || !pointerOnTarget;
+        target = didWarp ? CGPointMake(CGRectGetMidX(bounds), CGRectGetMidY(bounds)) : origin;
         if (!validDestination() || NSEvent.pressedMouseButtons || !nearPoint(pointer(), origin) ||
-            CGWarpMouseCursorPosition(target) != kCGErrorSuccess) {
+            (didWarp && CGWarpMouseCursorPosition(target) != kCGErrorSuccess)) {
             forget();
             return false;
         }
@@ -110,17 +137,29 @@ bool win_keys_begin_step(uint32_t display, CGRect bounds) {
     }
 }
 
+// 0 = unsafe or unknown, 1 = already positioned, 2 = warped, verify before posting.
+int win_keys_select_display(uint32_t display, CGRect bounds) {
+    if (!begin(display, bounds)) return 0;
+    return didWarp ? 2 : 1;
+}
+
 bool win_keys_step_safe(void) {
     @autoreleasepool {
-        return validDestination() && !NSEvent.pressedMouseButtons && nearPoint(pointer(), target);
+        CGPoint point = pointer();
+        return validDestination() && !NSEvent.pressedMouseButtons &&
+            CGRectContainsPoint(destinationBounds, point) && nearPoint(point, target);
     }
 }
 
 void win_keys_end_step(bool restoreCursor, bool restoreFocus) {
     @autoreleasepool {
-        // Restore the pointer independently. Focus is safe only off the target.
-        bool returned = restoreCursor && win_keys_step_safe() &&
-            CGWarpMouseCursorPosition(origin) == kCGErrorSuccess;
+        if (!restoreCursor || !win_keys_step_safe() ||
+                            !sameSpace(sourceSpace, inspectSpace(&sourceDisplay))) {
+            forget();
+            return;
+        }
+        // Return only a pointer we moved, independently of keyboard focus.
+        bool returned = !didWarp || CGWarpMouseCursorPosition(origin) == kCGErrorSuccess;
         if (returned && restoreFocus && focusedWindow &&
             (!original.active || ![windowID isEqual:frontWindow(original)]) &&
             originalVisible() && (original.active || [original activateWithOptions:0])) {

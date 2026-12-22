@@ -308,7 +308,13 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
     loop {
         // Return after handling one source. A trigger is consumed on this
         // turn, after Quartz receives the callback's filtering decision.
-        let timeout = if switcher.active() {
+        let requested = || {
+            let state = session.shortcuts.borrow();
+            state.selection.selected.is_some() || !state.selection.steps.is_empty()
+        };
+        let timeout = if !switcher.active() && requested() {
+            0.0
+        } else if switcher.active() {
             0.01
         } else {
             POLL.as_secs_f64()
@@ -328,7 +334,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
         }
         screens.update(session);
         let pending = session.shortcuts.borrow().pending_action();
-        let starting = !switcher.active() && !session.shortcuts.borrow().selection.steps.is_empty();
+        let starting = !switcher.active() && requested();
         if starting || pending.is_some() || last_check.elapsed() >= Duration::from_secs(2) {
             if !unsafe { CGEventTapIsEnabled(tap.raw()) } || access() != (true, true) {
                 return Err(

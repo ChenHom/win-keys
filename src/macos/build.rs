@@ -3,6 +3,7 @@ use std::{env, path::PathBuf, process::Command};
 
 fn main() {
     println!("cargo::rerun-if-changed=src/macos/space_row.h");
+    println!("cargo::rerun-if-changed=src/macos/session_space.h");
     for name in [
         "finder",
         "apple_menu",
