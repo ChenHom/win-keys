@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-8
 title: 按住左 Option 和數字預覽目標螢幕
-status: pending
+status: integrated
 description: 沿用 S-7 的編號，加入按鍵狀態與中央提示。保留原生快捷鍵，方向鍵的實際切換由 S-9 接續。
 refs: []
 paths:
@@ -26,5 +26,6 @@ required_checks:
 required_gates: []
 risk: standard
 created_at: 2026-12-21T07:41:42.655Z
-updated_at: 2026-12-21T07:41:42.655Z
-data: {}
+updated_at: 2026-12-22T02:11:15.920Z
+data:
+  delivery: delivery-18f371812828b460-1faf-0
