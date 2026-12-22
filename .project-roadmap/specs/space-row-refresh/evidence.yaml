@@ -1,0 +1,15 @@
+change: C-24
+evidence:
+- delivery: delivery-18f3847b7f31f098-e2e6-0
+  environment: local/CI only; release evidence is separate
+  implementation_head: b495c6b87ec7b10e5c30b41096ecb1b5a9b1a11b
+  integration_fingerprint: 1d19c9966b051c5a59e590259caf2d5bcad1e9fbe99f193c0c5c05d4fef53efe
+  integration_head: b495c6b87ec7b10e5c30b41096ecb1b5a9b1a11b
+  producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  story: S-25
+  verification_evidence:
+  - check-18f3847b2ca71880-e165-0
+  verification_fingerprint: 1d19c9966b051c5a59e590259caf2d5bcad1e9fbe99f193c0c5c05d4fef53efe
+spec_digest: f816f4ee93983360bd3e176d07716769cb5fe51ee1ea27fc5ebfc6cdd8ccc110
