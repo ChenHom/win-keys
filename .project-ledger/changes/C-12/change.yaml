@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-12
 title: Option + S 讓 Mac 進入睡眠
-status: accepted
+status: closed
 description: 只要求整台 Mac 睡眠一次。喚醒後不重播，鎖定或只有顯示器休眠不算成功
 refs:
 - ADR-4
@@ -18,10 +18,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T03:06:03.218Z
-updated_at: 2026-12-22T03:06:03.702Z
+updated_at: 2026-12-22T03:07:30.884Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f37492dac917b8-a59f-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: ba1399f5cafaf599d80b7494aa1788a9cb34feac
+    integration_fingerprint: 3044aaae4277d17676a82e59e8624021486da40c0ef4be139101d5175d2e625a
+    integration_head: ba1399f5cafaf599d80b7494aa1788a9cb34feac
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-13
+    verification_evidence:
+    - check-18f37492941642f0-a413-0
+    verification_fingerprint: 3044aaae4277d17676a82e59e8624021486da40c0ef4be139101d5175d2e625a
   specs:
   - baseline: null
     capability: system-sleep

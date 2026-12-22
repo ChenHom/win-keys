@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f374927a878d58-a377-0
+title: Records updated
+status: recorded
+description: Rust 1.93.1、macOS arm64。按鍵及 Quartz 測試驗證單次觸發、中斷、睡眠後不重播，實際睡眠與喚醒待人工驗收。
+refs:
+- attempt-18f3747f3ed2e0e0-9932-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:07:28.720Z
+updated_at: 2026-12-22T03:07:28.720Z
+data:
+  recorded_at: 2026-12-22T03:07:28.720Z
+  revisions:
+    attempt-18f3747f3ed2e0e0-9932-0: 6567f8e3b91e8cc36f8ffbf7f94d65dba6a34e34328327506846cf113d0402df
+  transitions:
+  - after_revision: 6567f8e3b91e8cc36f8ffbf7f94d65dba6a34e34328327506846cf113d0402df
+    before_revision: 22cf036a1477c252953d9d54ddfa9dc1ff8b1ba331c4621bd491c417a9add700
+    from: running
+    id: attempt-18f3747f3ed2e0e0-9932-0
+    kind: attempt
+    to: review
