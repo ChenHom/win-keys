@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f37f84c1f33500-1194f-0
+title: Implement S-22
+status: done
+description: ''
+refs:
+- S-22
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T06:28:04.417Z
+updated_at: 2026-12-22T06:29:45.153Z
+data:
+  base: 8a744739b3267c23c6995d2abe949930935de2b2
+  branch: aep/S-22-attempt-18f37f84c1f33500-1194f-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f37f84c1f33500-1194f-0
