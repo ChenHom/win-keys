@@ -1,0 +1,48 @@
+schema_version: 1
+kind: event
+id: event-18f373d494ec1628-17efd-0
+title: Records updated
+status: recorded
+description: Andrew 指定先發布，拆出 S-17 完整跨機驗收
+refs:
+- ADR-4
+- C-11
+- S-17
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:53:53.119Z
+updated_at: 2026-12-22T02:53:53.119Z
+data:
+  recorded_at: 2026-12-22T02:53:53.119Z
+  revisions:
+    ADR-4: f8de93e46320b0969a2d43b8833bc39d6cc91d48174a7e170cc378f561f817ca
+    C-11: a1470e65098a3f4d40907f69e79ad656eb089d47fbe2c98dd711d4cbdf0b6e5d
+    S-17: 816b5a5877163445dd02fc4782067cfe31d0a75d0642b03b4d3b1f347ddd826b
+  transitions:
+  - after_revision: f8de93e46320b0969a2d43b8833bc39d6cc91d48174a7e170cc378f561f817ca
+    before_revision: null
+    from: null
+    id: ADR-4
+    kind: decision
+    to: pending
+  - after_revision: a1470e65098a3f4d40907f69e79ad656eb089d47fbe2c98dd711d4cbdf0b6e5d
+    before_revision: null
+    from: null
+    id: C-11
+    kind: change
+    to: pending
+  - after_revision: 816b5a5877163445dd02fc4782067cfe31d0a75d0642b03b4d3b1f347ddd826b
+    before_revision: null
+    from: null
+    id: S-17
+    kind: story
+    to: draft

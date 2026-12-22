@@ -1,9 +1,9 @@
 schema_version: 1
 kind: story
 id: S-10
-title: 驗收多螢幕操作與 Homebrew 發布
+title: 發布 v0.2.0 並驗證 Homebrew 安裝與升級
 status: pending
-description: 依 docs/poc.md 和 docs/release.md 完成整合、回歸、套件和發布驗證。區分本機候選、正式發布與安裝證據，未測項目明列。
+description: 更新版本、README、發布說明，打包並驗證 Homebrew。整合 main、建立 GitHub Release、更新正式 Formula。依 ADR-4，完整實機驗收由 S-17 跟進。
 refs: []
 paths:
 - src
@@ -22,7 +22,7 @@ depends_on:
 layer: L-2
 wave: null
 release: null
-change: C-10
+change: C-11
 changes: []
 owner: null
 required_checks:
@@ -30,5 +30,5 @@ required_checks:
 required_gates: []
 risk: standard
 created_at: 2026-12-21T07:41:42.655Z
-updated_at: 2026-12-21T07:41:42.655Z
+updated_at: 2026-12-22T02:53:53.451Z
 data: {}

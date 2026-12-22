@@ -1,0 +1,30 @@
+schema_version: 1
+kind: story
+id: S-17
+title: 發布後跨機驗收多螢幕操作與原生快捷鍵
+status: draft
+description: |
+  保留原 C-10 的完整人工驗收。Andrew 已在開發版確認雙螢幕基本操作正常，偶發延遲及 Finder 跨桌面分別見 S-11、S-12。後續依 docs/poc.md 在其他機器測正式套件，記錄版本、環境、實測與未測項目。
+  核對單台、雙台、三台、全螢幕 App、熱插拔、邊界、快速連按、兩種放鍵順序、CLI 編號、切換目標、拖曳保護、游標還原及原欄位續打。回歸 Finder、鎖定與原生按鍵放行。核對 Terminal 未授權時的服務啟停、權限、升級後重授權、單例與移除。問題另列修正並依需要重發。
+refs:
+- ADR-4
+- S-9
+- S-11
+- S-12
+paths:
+- docs/poc.md
+- docs/release.md
+depends_on:
+- S-10
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:53:53.112Z
+updated_at: 2026-12-22T02:53:53.112Z
+data: {}

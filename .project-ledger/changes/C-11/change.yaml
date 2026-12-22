@@ -1,0 +1,29 @@
+schema_version: 1
+kind: change
+id: C-11
+title: 發布 win-keys v0.2.0 並驗證 Homebrew 套件
+status: accepted
+description: 先交付可安裝的多螢幕版本，完整實機驗收移至 S-17。
+refs:
+- ADR-4
+- RM-3
+paths: []
+depends_on: []
+layer: L-2
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:53:53.112Z
+updated_at: 2026-12-22T02:53:53.885Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: spaces-release
+    path: .project-ledger/changes/C-11/specs/spaces-release/spec.md

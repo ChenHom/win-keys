@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f373d49f3ccd98-17f22-0
+title: Records updated
+status: recorded
+description: ''
+refs:
+- ADR-4
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:53:53.292Z
+updated_at: 2026-12-22T02:53:53.292Z
+data:
+  recorded_at: 2026-12-22T02:53:53.292Z
+  revisions:
+    ADR-4: 57fda5128248fa86d8e115d238317c4ec234e938561761b811b10da85e188cc5
+  transitions:
+  - after_revision: 57fda5128248fa86d8e115d238317c4ec234e938561761b811b10da85e188cc5
+    before_revision: 3f1d78f8ad6c36f0d87219edf8220f6f11f7305a252b8439acad9b9c1d45baf2
+    from: pending
+    id: ADR-4
+    kind: decision
+    to: accepted

@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-10
 title: 驗收多螢幕操作與 Homebrew 發布
-status: accepted
+status: cancelled
 description: 依 docs/poc.md 和 docs/release.md 完成整合、回歸、套件和發布驗證。區分本機候選、正式發布與安裝證據，未測項目明列。
 refs:
 - RM-3
@@ -19,10 +19,12 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-21T07:41:42.655Z
-updated_at: 2026-12-21T07:42:06.187Z
+updated_at: 2026-12-22T02:53:53.609Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  cancelled_by: Andrew
+  replaced_by: C-11
   specs:
   - baseline: null
     capability: spaces-release
