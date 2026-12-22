@@ -37,3 +37,7 @@ target/row --live
 clang -Wall -Werror -fobjc-arc -framework AppKit -framework QuartzCore -framework CoreGraphics tests/badge.m -o target/badge-test
 target/badge-test
 ```
+
+## S-21 等大方框
+
+編號框與每個 Space 空框共用 56 × 56 點的尺寸，框距 14 點。當螢幕寬度不足，框、間距與數字一起縮放。中央保留較深的底色和螢幕編號。上方的 badge-test 會檢查單格、左右邊界、對稱排列、窄螢幕多格和實際螢幕的尺寸與置中。

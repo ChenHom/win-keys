@@ -19,6 +19,7 @@ bool win_keys_layout_changed(void) {
 - (BOOL)canBecomeMainWindow { return NO; }
 @end
 
+static const CGFloat tileSize = 56, tileGap = 14;
 static WinKeysBadge *panel;
 static NSView *box;
 static NSTimer *timer;
@@ -28,7 +29,7 @@ static NSTextField *label;
 static void prepareWinKeysBadge(void) {
     [NSApplication.sharedApplication setActivationPolicy:NSApplicationActivationPolicyAccessory];
     [NSApp finishLaunching];
-    panel=[[WinKeysBadge alloc] initWithContentRect:NSMakeRect(0,0,156,156)
+    panel=[[WinKeysBadge alloc] initWithContentRect:NSMakeRect(0,0,tileSize,tileSize)
         styleMask:NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel
         backing:NSBackingStoreBuffered defer:NO];
     panel.opaque=NO;
@@ -40,19 +41,15 @@ static void prepareWinKeysBadge(void) {
     panel.collectionBehavior=NSWindowCollectionBehaviorCanJoinAllSpaces |
         NSWindowCollectionBehaviorFullScreenAuxiliary | NSWindowCollectionBehaviorStationary |
         NSWindowCollectionBehaviorIgnoresCycle;
-    box=[[NSView alloc] initWithFrame:NSMakeRect(0,0,156,156)];
+    box=[[NSView alloc] initWithFrame:NSMakeRect(0,0,tileSize,tileSize)];
     [panel.contentView addSubview:box];
     box.wantsLayer=YES;
     box.layer.backgroundColor=[NSColor colorWithWhite:0.08 alpha:0.82].CGColor;
-    box.layer.cornerRadius=32;
     box.layer.borderColor=[NSColor colorWithWhite:1 alpha:0.35].CGColor;
     box.layer.borderWidth=1;
     label=[NSTextField labelWithString:@"1"];
-    label.font=[NSFont monospacedDigitSystemFontOfSize:98 weight:NSFontWeightSemibold];
     label.textColor=NSColor.whiteColor;
     label.alignment=NSTextAlignmentCenter;
-    CGFloat height=label.intrinsicContentSize.height;
-    label.frame=NSMakeRect(0,(156-height)/2,156,height);
     [box addSubview:label];
 }
 
@@ -72,15 +69,23 @@ static void drawRow(NSRect frame, SpaceRow row) {
     for (NSView *view in panel.contentView.subviews.copy)
         if (view != box) [view removeFromSuperview];
     NSUInteger count = MAX(row.left, row.right);
-    CGFloat pitch = count ? MIN(70, MAX(0, frame.size.width/2 - 94)/count) : 0;
-    CGFloat half = 78 + pitch * count;
-    [panel setFrame:NSMakeRect(NSMidX(frame)-half, NSMidY(frame)-78, half*2, 156) display:NO];
-    [box setFrameOrigin:NSMakePoint(half-78, 0)];
-    CGFloat size = pitch * 0.78;
+    CGFloat fullWidth = tileSize + 2 * count * (tileSize + tileGap);
+    CGFloat scale = MIN(1, MAX(1, NSWidth(frame) - 32) / fullWidth);
+    CGFloat size = tileSize * scale;
+    CGFloat pitch = (tileSize + tileGap) * scale;
+    CGFloat boxX = count * pitch;
+    CGFloat width = 2 * boxX + size;
+    [panel setFrame:NSMakeRect(NSMidX(frame) - width/2, NSMidY(frame) - size/2,
+                               width, size) display:NO];
+    box.frame = NSMakeRect(boxX, 0, size, size);
+    box.layer.cornerRadius = size/5;
+    label.font = [NSFont monospacedDigitSystemFontOfSize:size * 0.625 weight:NSFontWeightSemibold];
+    CGFloat height = label.intrinsicContentSize.height;
+    label.frame = NSMakeRect(0, (size-height)/2, size, height);
     for (NSInteger i = -(NSInteger)row.left; i <= (NSInteger)row.right; ++i) {
         if (!i) continue;
-        CGFloat x = half + i*pitch + (i > 0 ? 78 : -78) - pitch/2 * (i > 0 ? 1 : -1);
-        NSView *tile = [[NSView alloc] initWithFrame:NSMakeRect(x-size/2, 78-size/2, size, size)];
+        NSRect rect = NSOffsetRect(box.frame, i * pitch, 0);
+        NSView *tile = [[NSView alloc] initWithFrame:rect];
         tile.wantsLayer = YES;
         tile.layer.cornerRadius = size/5;
         tile.layer.borderWidth = MIN(2, size/5);
