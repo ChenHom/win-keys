@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f37f8494f6e150-118a2-0
+title: Records updated
+status: recorded
+description: Andrew 指定先補強已發布的 Skill，功能分組延後
+refs:
+- C-21
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T06:28:03.662Z
+updated_at: 2026-12-22T06:28:03.662Z
+data:
+  recorded_at: 2026-12-22T06:28:03.662Z
+  revisions:
+    C-21: b42b43984d205891632e36b62f0e4fb5780e9eb259cef3f10cacec8b240b31a0
+  transitions:
+  - after_revision: b42b43984d205891632e36b62f0e4fb5780e9eb259cef3f10cacec8b240b31a0
+    before_revision: ba00698807fd144ac7f3d6106fa2116e22539fdb7e8e2c4ec35e1d166e72ee34
+    from: draft
+    id: C-21
+    kind: change
+    to: accepted

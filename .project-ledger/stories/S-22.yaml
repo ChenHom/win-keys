@@ -1,0 +1,29 @@
+schema_version: 1
+kind: story
+id: S-22
+title: 補強 Agent 授權引導與故障排除並發布 0.3.5
+status: pending
+description: 延伸 S-19 的 accessibility 主題，涵蓋 macOS 27.3 警告與 Homebrew Formula 信任。保留 S-18 待討論，跨機測試交由 Andrew 後續執行。
+refs:
+- S-19
+- ADR-5
+paths:
+- guides
+- README.md
+- tests
+- Cargo.toml
+- Cargo.lock
+depends_on: []
+layer: null
+wave: null
+release: null
+change: C-21
+changes: []
+owner: null
+required_checks:
+- rust-tests
+required_gates: []
+risk: standard
+created_at: 2026-12-22T06:28:03.832Z
+updated_at: 2026-12-22T06:28:03.832Z
+data: {}
