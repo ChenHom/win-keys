@@ -45,3 +45,7 @@
 - [每個帳號只能執行一份](design/single-instance.md) `run`，含 `run --probe`、手動與 Homebrew 啟動。重複啟動在檢查權限之前回報 `win-keys: already running` 並以 1 退出，不干擾原程序。無法鎖定時明示原因並退出。原程序停止或崩潰後即可重試，診斷和說明不受影響。
 - 使用一般帳號執行 `brew services run win-keys` 啟動背景服務，透過 `brew services info win-keys` 查詢、`brew services stop win-keys` 停止。不要求登入自動啟動或異常重啟。
 - 服務使用者只需在「系統設定 → 隱私權與安全性 → 輔助使用」手動授權 win-keys。升級後可要求重新授權。若必須授權 Terminal 才能使用背景服務，視為驗收失敗。
+
+### Finder 與目前桌面
+
+在一般桌面按 ⌥E，直接向系統 Finder 的 PID 送出一次 ⌘N，不預先啟用 Finder，以免 macOS 先切到既有視窗所在的 Space。不得調整全域偏好、搬動舊視窗或廣播 ⌘N。實機比對沒有視窗、僅其他桌面有視窗、兩邊都有視窗，以及跨螢幕和全螢幕情境。以按鍵前後的桌面與新視窗數驗證，無法從送鍵成功推定結果。

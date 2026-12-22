@@ -374,7 +374,7 @@ fn missing_finder_never_falls_back_to_global_command_n() {
 }
 
 #[test]
-fn protection_during_finder_activation_cancels_the_pair() {
+fn protection_during_finder_lookup_cancels_the_pair() {
     let session = Session::new(State::Shortcuts);
     let now = Sample::clock(false);
     let protected = Cell::new(false);
@@ -419,7 +419,7 @@ fn lock_routes_to_the_system_without_activating_finder() {
 }
 
 #[test]
-fn interrupted_request_does_not_activate_finder_or_post_later() {
+fn interrupted_request_does_not_resolve_finder_or_post_later() {
     let session = Session::new(State::Shortcuts);
     let now = Sample::clock(false);
     assert!(filtered(&session, &fixture(E, true, OPTION, now), now));
@@ -434,7 +434,7 @@ fn interrupted_request_does_not_activate_finder_or_post_later() {
             &session,
             |_| panic!("unexpected native action"),
             || at,
-            || panic!("unexpected activation"),
+            || panic!("unexpected lookup"),
             |_, _| panic!("unexpected post"),
         )
         .unwrap();

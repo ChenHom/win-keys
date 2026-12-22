@@ -43,7 +43,7 @@ const CONTROL_COMMAND: u64 = (1 << 18) | COMMAND;
 #[link(name = "AppKit", kind = "framework")]
 #[link(name = "objc")]
 unsafe extern "C" {
-    fn win_keys_activate_finder() -> i32;
+    fn win_keys_resolve_finder() -> i32;
 }
 
 #[link(name = "ApplicationServices", kind = "framework")]
@@ -257,7 +257,7 @@ fn dispatch(
     session: &Session,
     native: impl FnOnce(Action),
     now: impl Fn() -> Sample,
-    activate_finder: impl FnOnce() -> i32,
+    resolve_finder: impl FnOnce() -> i32,
     mut post: impl FnMut(Target, &Owned),
 ) -> Result<(), &'static str> {
     let Some(action) = session.shortcuts.borrow().pending_action() else {
@@ -281,12 +281,12 @@ fn dispatch(
     }
     // No borrow across AppKit. Never send Command-N to an arbitrary front app.
     let target = if action == Action::OpenFinder {
-        let pid = activate_finder();
+        let pid = resolve_finder();
         (pid > 0).then_some(Target::Finder(pid))
     } else {
         Some(Target::System)
     };
-    // Activation can take time. Consume even a failed request, never replay it.
+    // Finder lookup can take time. Consume even a failed request, never replay it.
     let confirmed = session.shortcuts.borrow_mut().take(now());
     if let Some(target) = target.filter(|_| confirmed == Some(action)) {
         for event in &pair {
@@ -342,7 +342,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
             session,
             system::perform,
             Sample::now,
-            || unsafe { win_keys_activate_finder() },
+            || unsafe { win_keys_resolve_finder() },
             |target, event| unsafe {
                 match target {
                     Target::Finder(pid) => CGEventPostToPid(pid, event.raw()),
