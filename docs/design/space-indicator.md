@@ -1,10 +1,10 @@
-# S-16 螢幕編號兩側的 Space 提示（草稿）
+# S-16 精簡版 Mission Control 空間列（草稿）
 
-按住左 Option + 1 時，使用者希望從方框看出還能往哪裡切換。例如第一台螢幕有三個 Space，左右各有一個時，顯示 `□ [1] □`，按 → 可往右切一格。[1] 固定在第一台螢幕中央，數字沿用 `win-keys monitors` 的快捷鍵編號。空框只描述該螢幕上的其他 Space。
+按住左 Option + N，顯示該螢幕的 Control + ↑（Mission Control）空間列縮影。依原順序每個 Space 一格，包含目前所在格。用編號與空框表達位置，不開啟 Mission Control 或擷取視窗內容。例如第一台螢幕有三個 Space，左右各有一個時，顯示 `□ [1] □`，按 → 可往右切一格。[1] 固定在第一台螢幕中央，數字沿用 `win-keys monitors` 的快捷鍵編號。空框只描述該螢幕上的其他 Space。
 
 ## 顯示示意
 
-Andrew 確認每個空框代表沿該方向還能切換一步。同一側最多只畫一格會看不出剩餘步數。若共有 M 個可切換的 Space，目前位於從左起第 i 個，左邊畫 i − 1 格，右邊畫 M − i 格。
+Andrew 確認每個空框代表沿該方向還能切換一步。同一側最多只畫一格會看不出剩餘步數。若目標螢幕的空間列共有 M 個 Space，目前位於從左起第 i 個，左邊畫 i − 1 格，右邊畫 M − i 格。
 
 ```text
 最左側       [1] □ □
@@ -18,5 +18,5 @@ Andrew 確認每個空框代表沿該方向還能切換一步。同一側最多�
 ## 可行性與驗收
 
 - [既有實驗](space-poc/README.md)透過 SkyLight 讀過清單和目前的 Space。正式版仍需評估相容性。[獨立 Spaces 設定](https://developer.apple.com/documentation/appkit/nsscreen/screenshaveseparatespaces)及[切換通知](https://developer.apple.com/documentation/appkit/nsworkspace/activespacedidchangenotification)本身不足以算出左右格數。優先做唯讀驗證，不改變原生切換方式。
-- 比對左右邊界、僅一個 Space、全螢幕 App、不同螢幕各有不同數量、快速連按，以及從觸控板切換或在 Mission Control 重排後的結果。以實際可用方向鍵到達的順序為準。
+- 以 Control + ↑ 目視核對該螢幕的總格數、順序和目前位置，新增或刪除 Space 後再核對一次。比對左右邊界、僅一個 Space、全螢幕 App、不同螢幕各有不同數量、快速連按，以及從觸控板切換或在 Mission Control 重排後的結果。以實際可用方向鍵到達的順序為準。
 - 編號先顯示，查詢不得阻塞快捷鍵。資料無法確認時保留原編號，清掉舊框。切換目標、放鍵或拔插螢幕後，遲到的結果不得重新顯示。
