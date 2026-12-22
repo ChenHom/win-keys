@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-11
 title: 發布 win-keys v0.2.0 並驗證 Homebrew 套件
-status: accepted
+status: closed
 description: 先交付可安裝的多螢幕版本，完整實機驗收移至 S-17。
 refs:
 - ADR-4
@@ -19,10 +19,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T02:53:53.112Z
-updated_at: 2026-12-22T02:53:53.885Z
+updated_at: 2026-12-22T02:58:07.004Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f373f42d1a9860-3399-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 2bcefb4d5ddce92de0f666b066d82a8c4710fcb1
+    integration_fingerprint: 4d30a92f44608a6d732da7adb87031958220671e7f1acf084cb0dc09c2ebcc44
+    integration_head: 2bcefb4d5ddce92de0f666b066d82a8c4710fcb1
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-10
+    verification_evidence:
+    - check-18f373f32b6bcc60-3183-0
+    verification_fingerprint: 4d30a92f44608a6d732da7adb87031958220671e7f1acf084cb0dc09c2ebcc44
   specs:
   - baseline: null
     capability: spaces-release

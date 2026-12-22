@@ -88,3 +88,11 @@ tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
 - 以 macOS 27.3 arm64、Rust 1.93.1 重建，36 項 release 測試通過。匿名取回兩份附件，逐位元組比對通過。壓縮檔 SHA-256 為 `bea29f99810f20b84cb2950ae36779dca16e4fb5abf0920f7694e22d49d8d73c`。
 - Homebrew 7.0.21 正式安裝、重裝、style、audit 和 test 通過。實體路徑為 `/opt/homebrew/Cellar/win-keys/0.1.0/bin/win-keys`。執行檔與下載內容相同，arm64、ad hoc 簽章、版本及兩份授權聲明均已核對。
 - [本機升級實測](../PUBLICATION.md)使用相同 0.1.0 執行檔和服務設定，由 RC 升級後需重新授權。已測 Finder、鎖定、單例、重啟和移除。首版尚無兩個正式版本可測跨正式版本升級。
+
+## v0.2.0 正式發布紀錄
+
+2026-12-22，[GitHub Release v0.2.0](https://github.com/andrew0928/win-keys/releases/tag/v0.2.0) 對應 `2bcefb4`。[正式 Formula](https://github.com/andrew0928/homebrew-tools/blob/c0457f1fda8b22fcaeda0b8a166e334c2a09f8e1/Formula/win-keys.rb) 已更新。
+
+- macOS 27.3 arm64、Rust 1.93.1、Apple Clang 21.0.0、SDK 27.3。一般與 release 模式各 46 項測試通過。兩次乾淨建置的 ad hoc 簽章執行檔相同。匿名下載安裝包與校驗檔並逐位元組比對通過。安裝包 SHA-256 為 `d204ac53c17853ef5d74a697328f607e269287ba7a3bec9b42d9056b14b06860`。
+- Homebrew 7.0.21 臨時 tap 使用正式 0.1.0 套件升級至本機 0.2.0 候選版。兩版均通過 brew test。新版可列出兩台螢幕。開發版運作時第二份服務被拒絕，暫停開發版後，未授權的 Homebrew 服務只啟動一次、提示授權並以 1 退出。測完停止該服務，恢復開發版。
+- 正式 Formula 的 style、audit、安裝與 test 通過，執行檔與封存檔相符。已移除本次試裝套件及臨時 tap。依維護者選擇，正式版手動授權、授權後服務啟停與完整跨機操作留給 [S-17](../.project-ledger/stories/S-17.yaml)。

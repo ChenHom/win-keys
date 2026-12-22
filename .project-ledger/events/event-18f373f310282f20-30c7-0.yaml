@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f373f310282f20-30c7-0
+title: Records updated
+status: recorded
+description: macOS 27.3 arm64、Rust 1.93.1。release 46 項測試、雙建置和簽章通過。本機 tap 以正式 0.1.0 升至候選 0.2.0，brew test、二進位比對、單例與未授權服務退出及停止已驗證。完整操作由 S-17 跟進。
+refs:
+- attempt-18f373d4e24e7730-1801e-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:56:04.036Z
+updated_at: 2026-12-22T02:56:04.036Z
+data:
+  recorded_at: 2026-12-22T02:56:04.036Z
+  revisions:
+    attempt-18f373d4e24e7730-1801e-0: ae17404fc1e95f755ee4a6507b9753e3aa031d88d2d62dcc52bc662ce446f407
+  transitions:
+  - after_revision: ae17404fc1e95f755ee4a6507b9753e3aa031d88d2d62dcc52bc662ce446f407
+    before_revision: 7f8d656c01fd1ae190eac08f54ee28eea68be7733fe63d550f69794ffb33636b
+    from: running
+    id: attempt-18f373d4e24e7730-1801e-0
+    kind: attempt
+    to: review
