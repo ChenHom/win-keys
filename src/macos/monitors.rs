@@ -91,7 +91,7 @@ unsafe extern "C" {
 // Owned by the main loop. Never hold a RefCell borrow across AppKit calls.
 pub(super) struct Screens {
     pub(super) displays: Vec<Display>,
-    shown: Option<usize>,
+    shown: Option<(usize, u64)>,
 }
 
 impl Screens {
@@ -117,11 +117,18 @@ impl Screens {
             self.displays = snapshot();
             session.shortcuts.borrow_mut().selection.count = self.displays.len();
         }
-        let selected = session.shortcuts.borrow().selection.selected;
+        // A release and a new press can target the same display between updates.
+        let selected = {
+            let state = session.shortcuts.borrow();
+            state
+                .selection
+                .selected
+                .map(|index| (index, state.selection.press))
+        };
         if selected == self.shown {
             return;
         }
-        if let Some(index) = selected {
+        if let Some((index, _)) = selected {
             if !unsafe { win_keys_badge(self.displays[index].id, index as u32 + 1) } {
                 session.shortcuts.borrow_mut().selection.invalidate();
                 self.shown = None;

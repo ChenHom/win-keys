@@ -35,7 +35,7 @@ int main(void) {
     @autoreleasepool {
         assert(win_keys_prepare_badge());
         NSScreen *first = NSScreen.screens.firstObject;
-        prepareWinKeysBadge(first, [first.deviceDescription[@"NSScreenNumber"] unsignedIntValue]);
+        prepareWinKeysBadge(first);
         SpaceRow cases[] = {{0,0},{0,2},{1,1},{2,0},{0,16},{13,3}};
         NSRect frame = NSMakeRect(-1024, 100, 1024, 768);
         for (size_t i = 0; i < sizeof(cases)/sizeof(*cases); ++i) {
@@ -49,6 +49,7 @@ int main(void) {
             uint32_t display = [screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue];
             SpaceRow expected = NSScreen.screensHaveSeparateSpaces ? readRow(display) : (SpaceRow){0,0};
             assert(win_keys_badge(display, ++n));
+            WinKeysBadge *initial = panel;
             [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.35]];
             assert(panel.visible && !panel.keyWindow && panel.ignoresMouseEvents);
             checkRow(screen.frame, expected);
@@ -57,9 +58,14 @@ int main(void) {
             [panel setFrameOrigin:NSMakePoint(10,10)];
             [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.45]];
             checkPlacement(display);
+            assert(panel == initial);
+            assert(win_keys_badge(0,0));
+            assert(!panel && !box && !label && !timer && !initial.visible);
+            assert(win_keys_badge(display, n));
+            assert(panel && panel != initial);
             assert(win_keys_badge(0,0));
             [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.15]];
-            assert(!panel.visible && !timer);
+            assert(!panel && !box && !label && !timer);
         }
         if (n >= 2) {
             for (int i = 0; i < 3; ++i) {

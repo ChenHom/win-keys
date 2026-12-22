@@ -26,12 +26,18 @@ static NSTimer *timer;
 static bool reading;
 static SpaceRow shown;
 static NSTextField *label;
-static CGDirectDisplayID panelDisplay;
 
-static void prepareWinKeysBadge(NSScreen *screen, CGDirectDisplayID display) {
-    [panel orderOut:nil];
+
+static void endBadge(void) {
+    [timer invalidate];
+    timer = nil;
     [panel close];
-    panelDisplay = display;
+    panel = nil;
+    box = nil;
+    label = nil;
+}
+
+static void prepareWinKeysBadge(NSScreen *screen) {
     panel=[[WinKeysBadge alloc] initWithContentRect:NSMakeRect(0,0,tileSize,tileSize)
         styleMask:NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel
         backing:NSBackingStoreBuffered defer:NO screen:screen];
@@ -118,15 +124,13 @@ static void drawRow(NSRect frame, SpaceRow row) {
 
 bool win_keys_badge(uint32_t display, uint32_t number) {
     @autoreleasepool {
-        [timer invalidate];
-        timer = nil;
+        endBadge();
         if (number) {
             for (NSScreen *screen in NSScreen.screens) {
                 if ([screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue] != display) continue;
                 NSRect frame = badgeFrame(display);
                 if (NSIsEmptyRect(frame)) break;
-                // Do not carry a panel's previous screen association across displays.
-                if (panelDisplay != display) prepareWinKeysBadge(screen, display);
+                prepareWinKeysBadge(screen);
                 label.stringValue = @(number).stringValue;
                 drawRow(frame, (SpaceRow){0,0});
                 [panel orderFrontRegardless];
@@ -135,8 +139,7 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                 timer = [NSTimer scheduledTimerWithTimeInterval:0.12 repeats:YES block:^(NSTimer *tick) {
                     NSRect current = badgeFrame(display);
                     if (NSIsEmptyRect(current)) {
-                        [tick invalidate];
-                        [panel orderOut:nil];
+                        endBadge();
                         atomic_store(&changed, true);
                         return;
                     }
@@ -161,7 +164,6 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                 return true;
             }
         }
-        [panel orderOut:nil];
         return !number;
     }
 }
