@@ -1,0 +1,28 @@
+schema_version: 1
+kind: change
+id: C-14
+title: 以 Option + A 直接展開 Apple 選單
+status: accepted
+description: 直接展開前景 App 的 Apple 選單，保留方向鍵與 Esc，不移動游標，不送 Control + F2 或 Return。目標不明時跳過
+refs:
+- ADR-4
+paths: []
+depends_on: []
+layer: L-3
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:06:03.218Z
+updated_at: 2026-12-22T03:06:05.158Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: apple-menu
+    path: .project-ledger/changes/C-14/specs/apple-menu/spec.md

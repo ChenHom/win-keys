@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3747ef645aab0-9822-0
+title: Records updated
+status: recorded
+description: 連結本次版本與驗收規格
+refs:
+- S-15
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:06:04.897Z
+updated_at: 2026-12-22T03:06:04.897Z
+data:
+  recorded_at: 2026-12-22T03:06:04.897Z
+  revisions:
+    S-15: f189ef3b6744d11bc5cff143be25a0adb3054983eb270d051967ec19bedf774e
+  transitions:
+  - after_revision: f189ef3b6744d11bc5cff143be25a0adb3054983eb270d051967ec19bedf774e
+    before_revision: d2abe11d893d70f97c21b0490eeb2de335c42bcfc39670a794c428630f76bcb0
+    from: draft
+    id: S-15
+    kind: story
+    to: draft

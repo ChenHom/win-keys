@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3747f17e99af0-98b3-0
+title: Records updated
+status: recorded
+description: 依 Andrew 指定將原草稿轉入待開發
+refs:
+- S-15
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:06:05.461Z
+updated_at: 2026-12-22T03:06:05.461Z
+data:
+  recorded_at: 2026-12-22T03:06:05.461Z
+  revisions:
+    S-15: 4ab8668fc84deeb8b7e1c7e60812fa2e4e0534aa97b9ac69acb4155fd5135c43
+  transitions:
+  - after_revision: 4ab8668fc84deeb8b7e1c7e60812fa2e4e0534aa97b9ac69acb4155fd5135c43
+    before_revision: 88fddef95b1fa390d0b69e987e7fac816be317071aba8cbcb481b68637896a6a
+    from: cancelled
+    id: S-15
+    kind: story
+    to: pending

@@ -2,11 +2,8 @@ schema_version: 1
 kind: story
 id: S-15
 title: 以 Option + A 直接展開 Apple 選單
-status: draft
-description: |-
-  Andrew 回報 cmux 和 Edge 會攔截 Control + F2，單按 Option 影響範圍太大。保留單按 Option 的原生行為，Option + A 已於 2026-12-22 在 cmux 與 Edge 通過獨立 POC。Andrew 確認展開、方向鍵導覽與 Esc 關閉皆正常，單按 Option 不觸發。正式服務尚未整合。
-  在 cmux、Edge 直接展開左上角 Apple 選單，能用方向鍵操作及 Esc 關閉，游標不移動。每次按下只觸發一次，額外修飾鍵與其他 Option 組合放行。不依賴 Control + F2，也不向前景 App 補送 Return。無法確認選單目標時停止。
-  獨立 POC 見 docs/design/apple-menu-poc/README.md。另驗證全螢幕隱藏選單列、多螢幕、特殊字元衝突。正式開發排在 S-10 後，既有服務不受影響。
+status: pending
+description: 沿用 cmux、Edge 已驗證的獨立 POC，整合 Option + A，保留單按 Option 原行為。三項完成後依 ADR-4 發布 v0.3.0。
 refs: []
 paths:
 - docs/design/apple-menu-poc
@@ -14,17 +11,22 @@ paths:
 - tests
 - docs/requirements.md
 - README.md
+- Cargo.toml
+- Cargo.lock
+- docs/release.md
+- docs/local-homebrew.md
 depends_on:
 - S-10
-layer: null
+layer: L-3
 wave: null
 release: null
-change: null
+change: C-14
 changes: []
 owner: null
-required_checks: []
+required_checks:
+- rust-tests
 required_gates: []
 risk: standard
 created_at: 2026-12-22T02:31:04.061Z
-updated_at: 2026-12-22T02:41:11.745Z
+updated_at: 2026-12-22T03:06:05.461Z
 data: {}

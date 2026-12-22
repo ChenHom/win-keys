@@ -1,0 +1,28 @@
+schema_version: 1
+kind: change
+id: C-12
+title: Option + S 讓 Mac 進入睡眠
+status: accepted
+description: 只要求整台 Mac 睡眠一次。喚醒後不重播，鎖定或只有顯示器休眠不算成功
+refs:
+- ADR-4
+paths: []
+depends_on: []
+layer: L-3
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:06:03.218Z
+updated_at: 2026-12-22T03:06:03.702Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: system-sleep
+    path: .project-ledger/changes/C-12/specs/system-sleep/spec.md

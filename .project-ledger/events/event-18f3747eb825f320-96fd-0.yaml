@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3747eb825f320-96fd-0
+title: Records updated
+status: recorded
+description: AEP 5.0.4 無 draft 直接轉 pending 指令，保留原編號並立即 reopen 以排入開發
+refs:
+- S-13
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:06:03.855Z
+updated_at: 2026-12-22T03:06:03.855Z
+data:
+  recorded_at: 2026-12-22T03:06:03.855Z
+  revisions:
+    S-13: 7fccd5a1e0e2d30aeb570c06314af5d8c32c63a7912c223f323826d0777c7800
+  transitions:
+  - after_revision: 7fccd5a1e0e2d30aeb570c06314af5d8c32c63a7912c223f323826d0777c7800
+    before_revision: fbe9192feb85a10bddd7f7af2236842feb08a8fb5820a716461f04a873e1d80d
+    from: draft
+    id: S-13
+    kind: story
+    to: cancelled
