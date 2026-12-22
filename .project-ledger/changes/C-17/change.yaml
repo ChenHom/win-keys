@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-17
 title: Homebrew 安裝後，由 Agent 透過 --skill 引導完成設定與使用
-status: accepted
+status: closed
 description: CLI MUST 用 clap 解析，內嵌離線操作指南，保留原有指令與退出碼。
 refs:
 - ADR-4
@@ -18,10 +18,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T03:48:15.794Z
-updated_at: 2026-12-22T03:48:16.001Z
+updated_at: 2026-12-22T03:51:11.406Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f376f4fdc517d0-a1ed-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 82aa7e96e160e2004a4d7cdb42230bdf6ed1be97
+    integration_fingerprint: 0b9f06350d0bf083533f67f7f345382cee628853843ae77bbc178646f37ede72
+    integration_head: 82aa7e96e160e2004a4d7cdb42230bdf6ed1be97
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-19
+    verification_evidence:
+    - check-18f376f4cbad6c70-a05a-0
+    verification_fingerprint: 0b9f06350d0bf083533f67f7f345382cee628853843ae77bbc178646f37ede72
   specs:
   - baseline: null
     capability: agent-guidance
