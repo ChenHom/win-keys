@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f373589bad6fd8-145d3-0
+title: Records updated
+status: recorded
+description: 依 Andrew 的操作回饋追加 Space 方框提示，排在 S-10 後
+refs:
+- S-16
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:45:00.657Z
+updated_at: 2026-12-22T02:45:00.657Z
+data:
+  recorded_at: 2026-12-22T02:45:00.657Z
+  revisions:
+    S-16: e2e8267985a6974004929d8d29fb619cf69b20d6296e3c00adabcd34694c10c1
+  transitions:
+  - after_revision: e2e8267985a6974004929d8d29fb619cf69b20d6296e3c00adabcd34694c10c1
+    before_revision: null
+    from: null
+    id: S-16
+    kind: story
+    to: draft
