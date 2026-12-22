@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-23
 title: 每次選擇螢幕建立獨立提示面板
-status: accepted
+status: closed
 description: 依 Andrew 要求不跨按鍵操作保留 NSPanel，量測建立與關閉的成本。
 refs:
 - S-23
@@ -18,10 +18,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T07:48:22.871Z
-updated_at: 2026-12-22T07:48:23.185Z
+updated_at: 2026-12-22T07:49:34.196Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f383f71cf3e2d0-8f7b-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 941ca400df8ac90587035a3f8a90bafc3d66227e
+    integration_fingerprint: 5eeb0cbe4bcdfc61e3fe029590d502badb4e7e375705039d19a76b77e1d549dd
+    integration_head: 941ca400df8ac90587035a3f8a90bafc3d66227e
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-24
+    verification_evidence:
+    - check-18f383f6c84d5a90-8dde-0
+    verification_fingerprint: 5eeb0cbe4bcdfc61e3fe029590d502badb4e7e375705039d19a76b77e1d549dd
   specs:
   - baseline: null
     capability: badge-lifetime

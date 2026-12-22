@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f383e6e1ac0e10-8464-0
+title: Implement S-24
+status: done
+description: ''
+refs:
+- S-24
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T07:48:23.902Z
+updated_at: 2026-12-22T07:49:33.771Z
+data:
+  base: 206af30ac5ef50e7a98168a71e2f1dafc6ac3816
+  branch: aep/S-24-attempt-18f383e6e1ac0e10-8464-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f383e6e1ac0e10-8464-0

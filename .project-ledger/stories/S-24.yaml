@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-24
 title: 移除跨次選取的 NSPanel 快取
-status: pending
+status: integrated
 description: 同一次預覽共用面板，放鍵及取消即釋放，重新選取不沿用。比較建立與沿用的成本。
 refs:
 - S-23
@@ -22,5 +22,6 @@ required_checks:
 required_gates: []
 risk: standard
 created_at: 2026-12-22T07:48:23.351Z
-updated_at: 2026-12-22T07:48:23.351Z
-data: {}
+updated_at: 2026-12-22T07:49:33.771Z
+data:
+  delivery: delivery-18f383f71cf3e2d0-8f7b-0
