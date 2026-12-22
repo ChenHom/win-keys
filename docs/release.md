@@ -122,3 +122,5 @@ Homebrew 實測從 0.2.0 升級至 0.3.0，通過 `brew style`、`brew audit`、
 [v0.3.1](https://github.com/andrew0928/win-keys/releases/tag/v0.3.1) 和 [Formula](https://github.com/andrew0928/homebrew-tools/commit/9e6f253) 已發布。下載內容與封裝相同，Homebrew 新安裝、測試及簽章檢查通過。雙螢幕提示見[驗證紀錄](design/space-indicator.md)，排程延遲見[離線重播](design/space-latency/README.md)。
 
 v0.3.2 採用 clap。首次建置先執行 `cargo fetch --locked`，封裝保留離線雙重建置檢查。Formula 需一併安裝壓縮檔內的 THIRD-PARTY.txt。驗證 `--skill` 和 `--skill index` 相同，從專案外讀取每個主題，檢查錯誤參數結束碼 2。正式服務授權與按鍵操作另做跨機驗收。
+
+[v0.3.2](https://github.com/andrew0928/win-keys/releases/tag/v0.3.2) 與 [Formula](https://github.com/andrew0928/homebrew-tools/commit/9144ee8) 已發布。50 項 debug 與 release 測試通過。兩次建置一致，公開下載 SHA-256 為 `4fcfd11ff4555a77db97e540e195b4415657002f9899bf603ffe94a0431f335d`。六份指南輸出與封裝來源相符。Homebrew 從 0.3.1 升級至 0.3.2，通過 style、audit、test、簽章及執行檔比對。未啟動正式服務，手動授權及跨機實測待 S-17。

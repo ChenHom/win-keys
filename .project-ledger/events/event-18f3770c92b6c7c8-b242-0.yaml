@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3770c92b6c7c8-b242-0
+title: Records updated
+status: recorded
+description: 記錄前兩批發布後的研究與後續排程
+refs:
+- S-18
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:52:52.135Z
+updated_at: 2026-12-22T03:52:52.135Z
+data:
+  recorded_at: 2026-12-22T03:52:52.135Z
+  revisions:
+    S-18: 0718a4d4d1c3ef2ce3e6bdfc58125a4933e5710cd5c741e2e7fc917c6e6028c2
+  transitions:
+  - after_revision: 0718a4d4d1c3ef2ce3e6bdfc58125a4933e5710cd5c741e2e7fc917c6e6028c2
+    before_revision: 5a3cc55a148b3a1718c521b9ad2ee9c3ccbd84cab2ad9d85b12896bd86172508
+    from: draft
+    id: S-18
+    kind: story
+    to: draft
