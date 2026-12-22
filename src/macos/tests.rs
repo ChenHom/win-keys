@@ -106,7 +106,11 @@ fn filtered(session: &Session, event: &Owned, now: Sample) -> bool {
 
 #[test]
 fn quartz_press_filters_both_edges_and_yields_one_deferred_action() {
-    for (code, action) in [(E, Action::OpenFinder), (L, Action::LockScreen)] {
+    for (code, action) in [
+        (E, Action::OpenFinder),
+        (1, Action::Sleep),
+        (L, Action::LockScreen),
+    ] {
         let session = Session::new(State::Shortcuts);
         let now = Sample::clock(false);
         for side in [0x20, 0x40] {
@@ -148,7 +152,7 @@ fn native_chords_extra_modifiers_and_probe_mode_pass_unchanged() {
             assert_eq!(unsafe { CGEventGetFlags(event.raw()) }, flags);
         }
     }
-    for code in [E, L] {
+    for code in [E, 1, L] {
         let event = fixture(code, true, OPTION, now);
         assert_eq!(deliver(&probe, DOWN, &event), event.raw());
     }
@@ -186,7 +190,7 @@ fn software_events_do_not_trigger_or_end_a_physical_press() {
 fn lock_is_a_tagged_control_command_q_pair_without_option() {
     let session = Session::new(State::Shortcuts);
     let now = Sample::clock(false);
-    for (event, kind) in action_pair(Action::LockScreen)
+    for (event, kind) in action_pair(Q, CONTROL_COMMAND, LOCK_TAG)
         .unwrap()
         .into_iter()
         .zip([DOWN, UP])
@@ -326,6 +330,7 @@ fn holding_option_across_two_e_presses_sends_two_finder_only_new_window_commands
                 assert!(filtered(&session, &event, now));
                 dispatch(
                     &session,
+                    |_| panic!("unexpected native action"),
                     || now,
                     || 123,
                     |target, event| unsafe {
@@ -356,6 +361,7 @@ fn missing_finder_never_falls_back_to_global_command_n() {
         assert!(filtered(&session, &fixture(E, true, OPTION, now), now));
         dispatch(
             &session,
+            |_| panic!("unexpected native action"),
             || now,
             || missing,
             |_, _| panic!("unexpected post"),
@@ -373,6 +379,7 @@ fn protection_during_finder_activation_cancels_the_pair() {
     assert!(filtered(&session, &fixture(E, true, OPTION, now), now));
     dispatch(
         &session,
+        |_| panic!("unexpected native action"),
         || Sample {
             secure: protected.get(),
             ..now
@@ -396,6 +403,7 @@ fn lock_routes_to_the_system_without_activating_finder() {
     let mut edges = vec![];
     dispatch(
         &session,
+        |_| panic!("unexpected native action"),
         || now,
         || panic!("unexpected Finder request"),
         |target, event| {
@@ -422,6 +430,7 @@ fn interrupted_request_does_not_activate_finder_or_post_later() {
     ] {
         dispatch(
             &session,
+            |_| panic!("unexpected native action"),
             || at,
             || panic!("unexpected activation"),
             |_, _| panic!("unexpected post"),
@@ -453,4 +462,34 @@ fn monitor_gesture_through_quartz_filter_ignores_our_events_and_secure_input_can
     });
     assert!(shortcuts.selection.steps.is_empty());
     assert!(shortcuts.selection.selected.is_none());
+}
+
+#[test]
+fn native_actions_are_consumed_once_and_never_replayed_after_sleep() {
+    for (code, expected) in [(1, Action::Sleep)] {
+        for interrupted in [false, true] {
+            let session = Session::new(State::Shortcuts);
+            let now = Sample::clock(false);
+            assert!(filtered(&session, &fixture(code, true, OPTION, now), now));
+            let mut calls = Vec::new();
+            for _ in 0..2 {
+                let sample = Sample {
+                    slept: now.slept + if interrupted { 1_000_000_000 } else { 0 },
+                    ..now
+                };
+                dispatch(
+                    &session,
+                    |action| {
+                        assert!(session.shortcuts.borrow().pending_action().is_none());
+                        calls.push(action);
+                    },
+                    || sample,
+                    || panic!("unexpected Finder"),
+                    |_, _| panic!("unexpected posted key"),
+                )
+                .unwrap();
+            }
+            assert_eq!(calls, if interrupted { vec![] } else { vec![expected] });
+        }
+    }
 }

@@ -18,6 +18,7 @@ fn usage_describes_the_opt_in_probe() {
             "Option+E",
             "new Finder window",
             "Option+L",
+            "Option+S",
             "lock",
             "--probe",
             "F20",

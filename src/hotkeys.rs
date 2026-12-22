@@ -2,6 +2,7 @@
 
 // HIToolbox/Events.h: virtual key positions, independent of the input method.
 const E: u16 = 0x0e;
+const S: u16 = 1;
 const L: u16 = 0x25;
 
 // CGEventTypes.h: bits 16..=23 cover keyboard modifiers and special keys.
@@ -31,6 +32,7 @@ pub struct KeyEvent {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Action {
     OpenFinder,
+    Sleep,
     LockScreen,
 }
 
@@ -60,10 +62,11 @@ impl Press {
     }
 }
 
-/// Only E and L need a record of how their initial down was handled.
+/// Track each shortcut independently until its physical release.
 #[derive(Default)]
 pub struct Hotkeys {
     e: Press,
+    s: Press,
     l: Press,
 }
 
@@ -74,6 +77,7 @@ impl Hotkeys {
         }
         let (press, action) = match event.keycode {
             E => (&mut self.e, Action::OpenFinder),
+            S => (&mut self.s, Action::Sleep),
             L => (&mut self.l, Action::LockScreen),
             _ => return Decision::Pass,
         };
@@ -95,7 +99,7 @@ impl Hotkeys {
         }
     }
 
-    /// Forget both presses if the tap might have missed a release.
+    /// Forget captured presses if the tap might have missed a release.
     pub fn reset(&mut self) {
         *self = Self::default();
     }

@@ -3,6 +3,7 @@ pub mod monitors;
 mod selection;
 mod shortcuts;
 mod spaces;
+mod system;
 
 use self::shortcuts::{Sample, Shortcuts};
 use std::{
@@ -239,12 +240,7 @@ fn probe_event(down: bool) -> Result<Owned, &'static str> {
     tagged_event(F20, down, 0, PROBE_TAG)
 }
 
-fn action_pair(action: Action) -> Result<[Owned; 2], &'static str> {
-    // Specify the chord on both edges, without changing physical Option.
-    let (code, flags, tag) = match action {
-        Action::OpenFinder => (N, COMMAND, FINDER_TAG),
-        Action::LockScreen => (Q, CONTROL_COMMAND, LOCK_TAG),
-    };
+fn action_pair(code: u16, flags: u64, tag: i64) -> Result<[Owned; 2], &'static str> {
     Ok([
         tagged_event(code, true, flags, tag)?,
         tagged_event(code, false, flags, tag)?,
@@ -259,6 +255,7 @@ enum Target {
 
 fn dispatch(
     session: &Session,
+    native: impl FnOnce(Action),
     now: impl Fn() -> Sample,
     activate_finder: impl FnOnce() -> i32,
     mut post: impl FnMut(Target, &Owned),
@@ -266,18 +263,28 @@ fn dispatch(
     let Some(action) = session.shortcuts.borrow().pending_action() else {
         return Ok(());
     };
-    let pair = action_pair(action)?;
+    let pair = match action {
+        Action::OpenFinder => action_pair(N, COMMAND, FINDER_TAG)?,
+        Action::LockScreen => action_pair(Q, CONTROL_COMMAND, LOCK_TAG)?,
+        Action::Sleep => {
+            // Consume before crossing into system APIs. No borrow or replay on wake.
+            let confirmed = session.shortcuts.borrow_mut().take(now());
+            if confirmed == Some(action) {
+                native(action);
+            }
+            return Ok(());
+        }
+    };
     session.shortcuts.borrow_mut().observe(now());
     if session.shortcuts.borrow().pending_action().is_none() {
         return Ok(());
     }
     // No borrow across AppKit. Never send Command-N to an arbitrary front app.
-    let target = match action {
-        Action::OpenFinder => {
-            let pid = activate_finder();
-            (pid > 0).then_some(Target::Finder(pid))
-        }
-        Action::LockScreen => Some(Target::System),
+    let target = if action == Action::OpenFinder {
+        let pid = activate_finder();
+        (pid > 0).then_some(Target::Finder(pid))
+    } else {
+        Some(Target::System)
     };
     // Activation can take time. Consume even a failed request, never replay it.
     let confirmed = session.shortcuts.borrow_mut().take(now());
@@ -333,6 +340,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
         switcher.tick(session, &screens)?;
         dispatch(
             session,
+            system::perform,
             Sample::now,
             || unsafe { win_keys_activate_finder() },
             |target, event| unsafe {

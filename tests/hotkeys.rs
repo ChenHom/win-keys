@@ -7,8 +7,9 @@ use win_keys::hotkeys::{
 
 // Fixtures use the Quartz flags and virtual key codes, without an event tap.
 const E: u16 = 14;
+const S: u16 = 1;
 const L: u16 = 37;
-const SHORTCUTS: [(u16, Action); 2] = [(E, OpenFinder), (L, LockScreen)];
+const SHORTCUTS: [(u16, Action); 3] = [(E, OpenFinder), (S, Action::Sleep), (L, LockScreen)];
 const OPTION: u64 = 1 << 19;
 const CONTROL: u64 = 1 << 18;
 const COMMAND: u64 = 1 << 20;
@@ -129,7 +130,7 @@ fn number_arrow_and_native_shortcuts_pass_even_during_a_captured_press() {
 fn all_other_virtual_keys_pass_with_option() {
     let mut keys = Hotkeys::default();
     for code in 0..=u16::MAX {
-        if !matches!(code, E | L) {
+        if !SHORTCUTS.iter().any(|&(key, _)| key == code) {
             for kind in [Down, Repeat, Up] {
                 assert_eq!(
                     keys.handle(key(code, kind, OPTION)),
