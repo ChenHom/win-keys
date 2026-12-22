@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f373609aa25b50-14a43-0
+title: Records updated
+status: recorded
+description: Andrew 確認每個空框代表可切換一步，依實際位置更新左右格數
+refs:
+- S-16
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:45:34.999Z
+updated_at: 2026-12-22T02:45:34.999Z
+data:
+  recorded_at: 2026-12-22T02:45:34.999Z
+  revisions:
+    S-16: c4ed8d5ab769b0f127786f2ddabb1d0aa6aa688cb9c390f6d575e19a21d9db68
+  transitions:
+  - after_revision: c4ed8d5ab769b0f127786f2ddabb1d0aa6aa688cb9c390f6d575e19a21d9db68
+    before_revision: e2e8267985a6974004929d8d29fb619cf69b20d6296e3c00adabcd34694c10c1
+    from: draft
+    id: S-16
+    kind: story
+    to: draft
