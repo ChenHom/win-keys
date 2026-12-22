@@ -1,0 +1,35 @@
+schema_version: 1
+kind: change
+id: C-25
+title: 確認最新空間列後才顯示面板
+status: accepted
+description: POC A 六種視窗設定均曾消失。改為送鍵前隱藏，收到最新目標排列再顯示，沿用既有唯讀 SkyLight 查詢，不新增私有 API。
+refs:
+- S-24
+- S-25
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T08:12:59.908Z
+updated_at: 2026-12-22T08:13:00.236Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: 20803bebed76efadf89208be3f872e61e3e10f0fdfe238e8f802cdaa0db604a7
+    capability: monitor-selection
+    path: .project-ledger/changes/C-25/specs/monitor-selection/spec.md
+  - baseline: 566271ba02a219bc570ef4b353f22eb3b9eeb674c25b0e25cd4c2f05c3b0a273
+    capability: target-spaces
+    path: .project-ledger/changes/C-25/specs/target-spaces/spec.md
+  - baseline: f816f4ee93983360bd3e176d07716769cb5fe51ee1ea27fc5ebfc6cdd8ccc110
+    capability: space-row-refresh
+    path: .project-ledger/changes/C-25/specs/space-row-refresh/spec.md

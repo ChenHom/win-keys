@@ -1,0 +1,29 @@
+schema_version: 1
+kind: story
+id: S-26
+title: 暫隱切換中的提示，繪製完成再顯示
+status: pending
+description: 依 POC A 結果調整顯示時機，保留單次面板、連按與放鍵取消，不增加切換等待。
+refs:
+- S-24
+- S-25
+paths:
+- src/macos
+- docs
+- README.md
+- guides
+- tests
+depends_on: []
+layer: null
+wave: null
+release: null
+change: C-25
+changes: []
+owner: null
+required_checks:
+- rust-tests
+required_gates: []
+risk: standard
+created_at: 2026-12-22T08:13:00.406Z
+updated_at: 2026-12-22T08:13:00.406Z
+data: {}

@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3853e9e0e03a8-175e6-0
+title: Records updated
+status: recorded
+description: 依 Andrew 確認保留現有唯讀查詢，放棄強制常駐面板
+refs:
+- C-25
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T08:13:00.237Z
+updated_at: 2026-12-22T08:13:00.237Z
+data:
+  recorded_at: 2026-12-22T08:13:00.237Z
+  revisions:
+    C-25: e79398ea9b34e51eb58b0003945bf9e5cb3197917e2a20246568911d0f6f655f
+  transitions:
+  - after_revision: e79398ea9b34e51eb58b0003945bf9e5cb3197917e2a20246568911d0f6f655f
+    before_revision: a9a3ee53b75b4e8726feb4f443554d57af903f96f7749514b6343eb1215cb30c
+    from: pending
+    id: C-25
+    kind: change
+    to: accepted
