@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3726bad342a00-b548-0
+title: Records updated
+status: recorded
+description: 依 Andrew 的雙螢幕實測回報列為後續改善，不阻擋 S-10
+refs:
+- S-11
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:28:03.043Z
+updated_at: 2026-12-22T02:28:03.043Z
+data:
+  recorded_at: 2026-12-22T02:28:03.043Z
+  revisions:
+    S-11: db140c19310f7245b8d4213454cc12dae09f92875e1dd19b1e93a48959e70248
+  transitions:
+  - after_revision: db140c19310f7245b8d4213454cc12dae09f92875e1dd19b1e93a48959e70248
+    before_revision: null
+    from: null
+    id: S-11
+    kind: story
+    to: draft
