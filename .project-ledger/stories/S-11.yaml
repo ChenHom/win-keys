@@ -9,6 +9,7 @@ description: |-
   改善後在相同配置比較常態與最慢回應，確認使用者能及時判斷按鍵已生效，保留每次有效按鍵的切換順序、指定螢幕、編號顯示及游標與焦點還原。
 
   可重跑的離線實驗見 docs/design/space-latency/README.md。150 ms 間隔的第三次方向鍵排程等待 2140 ms。未解釋個別首次延遲，須量測實機。
+  2026-12-22，Andrew 確認 poc/s11-session 的 ae2d0db 游標定位與放鍵還原測試正確。session 模式日誌確認目標為作用中螢幕而游標在別處時有定位，兩者均在目標時略過移動。跨螢幕定位保留 60 ms，方向鍵及換向不設等待。此為 POC 實測，尚未整合正式版。
 refs:
 - S-9
 - S-10
@@ -26,5 +27,5 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T02:28:03.036Z
-updated_at: 2026-12-22T03:52:51.547Z
+updated_at: 2026-12-22T05:23:32.897Z
 data: {}

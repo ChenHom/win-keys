@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f37bff5970aba8-90ff-0
+title: Records updated
+status: recorded
+description: Andrew 已確認 S-11 游標修正版實測正確
+refs:
+- S-11
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T05:23:32.898Z
+updated_at: 2026-12-22T05:23:32.898Z
+data:
+  recorded_at: 2026-12-22T05:23:32.898Z
+  revisions:
+    S-11: 643ad1d62819a0e3b86407d1d5b20c2a57608feb647423ae4b41bc673bfb17b7
+  transitions:
+  - after_revision: 643ad1d62819a0e3b86407d1d5b20c2a57608feb647423ae4b41bc673bfb17b7
+    before_revision: f08a97956b523db97a548c8dcd554c73c185a69a22d359bdeab25f4c0fb11079
+    from: draft
+    id: S-11
+    kind: story
+    to: draft
