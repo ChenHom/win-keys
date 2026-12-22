@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f37697c4764380-6d42-0
+title: Implement S-16
+status: done
+description: ''
+refs:
+- S-16
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:44:30.459Z
+updated_at: 2026-12-22T03:46:28.331Z
+data:
+  base: ab97fdaee08bc0b64bdbc13e1cb68bf8d8133342
+  branch: aep/S-16-attempt-18f37697c4764380-6d42-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f37697c4764380-6d42-0

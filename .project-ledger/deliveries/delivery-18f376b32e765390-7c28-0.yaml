@@ -1,0 +1,36 @@
+schema_version: 1
+kind: delivery
+id: delivery-18f376b32e765390-7c28-0
+title: Deliver S-16
+status: integrated
+description: ''
+refs:
+- S-16
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:46:28.201Z
+updated_at: 2026-12-22T03:46:28.331Z
+data:
+  attempt: attempt-18f37697c4764380-6d42-0
+  evidence:
+  - check-18f376b2ee07dd88-7ac5-0
+  fingerprint: 9c1f77e3c8cdca2c9ac6839ec17ef137f49a21509ae0e95ce280c44d01ec91ed
+  head: 08795e36ffd5831993f20e5be7a364034c706666
+  integration_head: 08795e36ffd5831993f20e5be7a364034c706666
+  integration_producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  operation: local_merge
+  producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  tree_verified: true
