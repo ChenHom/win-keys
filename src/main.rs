@@ -6,39 +6,21 @@ mod macos;
 
 use std::{env, process::ExitCode};
 
-const HELP: &str = "\
-Usage: win-keys <command>
-
-  run           Option+E opens a new Finder window, Option+L locks the screen (foreground)
-                Option+S puts the Mac to sleep
-                Option+I opens System Settings
-                Option+A opens the Apple menu
-                Left Option+N selects a monitor, then Left/Right switches Spaces
-  run --probe   Test one tagged F20 down/up pair, then stay in pass-through mode
-  monitors      List shortcut numbers, display IDs, positions and names
-  doctor        Check this process only, without testing the background service
-  --help        Show this help
-  --version     Show the version
-
-Only one run (including --probe) per user, shared with Homebrew services.";
+mod cli;
+use clap::{CommandFactory, Parser};
+use cli::{Cli, Command};
 
 fn main() -> ExitCode {
-    let args: Vec<_> = env::args_os().skip(1).collect();
-    let result = if args.is_empty() || args == ["--help"] {
-        println!("{HELP}");
-        Ok(())
-    } else if args == ["--version"] {
-        println!("win-keys {}", env!("CARGO_PKG_VERSION"));
-        Ok(())
-    } else if args == ["monitors"] {
-        macos::monitors::list()
-    } else if args == ["doctor"] {
-        check_access(true)
-    } else if args == ["run"] || args == ["run", "--probe"] {
-        run(args.len() == 2)
-    } else {
-        eprintln!("Invalid arguments.\n{HELP}");
-        return ExitCode::from(2);
+    let cli = Cli::parse();
+    if let Some(topic) = cli.skill {
+        print!("{}", topic.guide());
+        return ExitCode::SUCCESS;
+    }
+    let result = match cli.command {
+        Some(Command::Monitors) => macos::monitors::list(),
+        Some(Command::Doctor) => check_access(true),
+        Some(Command::Run { probe }) => run(probe),
+        None => Cli::command().print_help().map_err(|_| "cannot print help"),
     };
 
     match result {

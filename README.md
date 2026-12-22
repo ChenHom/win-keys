@@ -2,6 +2,26 @@
 
 在 Apple Silicon Mac 上用熟悉的 Windows 按鍵開啟 Finder、控制系統，或指定螢幕切換 Space。用 Option（⌥）代替 Windows 鍵。
 
+## 快速開始
+
+1. 用 Homebrew 安裝（Apple Silicon Mac）。
+
+   ```sh
+   brew install andrew0928/tools/win-keys
+   ```
+
+2. 把這句話交給能操作這台 Mac 的 AI Agent。
+
+   > 請讀取 `win-keys --skill`，帶我完成所有設定，確認快捷鍵生效並教我使用。
+
+Agent 會找出要授權的執行檔，引導你在「輔助使用」手動開啟權限，再啟動服務並請你按 ⌥E 測試。**只授權 win-keys，Terminal 和 Agent 都不需要授權。** 升級後若失效，請 Agent 讀取 `win-keys --skill accessibility` 協助排錯。也可以直接按下方的[手動安裝步驟](#透過-homebrew-安裝)操作。
+
+## 快捷鍵與使用範圍
+
+每個快捷鍵對應一個固定的操作流程。設定範圍最多考慮功能分組開關，目前尚未提供。若需要自訂綁鍵或腳本，建議使用 [Hammerspoon](https://www.hammerspoon.org/)。
+
+`win-keys --help` 列出指令與按鍵。自 v0.3.2 起，`win-keys --skill` 與 `win-keys --skill index` 均列出離線指南，主題包括 `accessibility`、`hotkeys`、`spaces`、`service` 及 `author`。讀取指南無須授權或啟動服務。
+
 | 快捷鍵 | 行為 |
 | --- | --- |
 | ⌥E | 每按一次 E 新增一個獨立的 Finder 視窗。一直按住 ⌥，按放 E 兩次會開兩個視窗。 |
@@ -157,6 +177,7 @@ tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
 使用 Apple Silicon Mac、Rust 1.89 以上與 Xcode Command Line Tools。Cargo 會用系統 Clang 將[呼叫 Finder 的 AppKit 程式碼](src/macos/finder.m)連進同一個執行檔。
 
 ```sh
+cargo fetch --locked
 cargo test --locked --offline
 cargo build --release --locked --offline
 target/release/win-keys --help

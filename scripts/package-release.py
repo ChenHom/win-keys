@@ -52,6 +52,22 @@ def build(directory, version):
     return binary.read_bytes()
 
 
+def crate_notices():
+    metadata = json.loads(output("cargo", "metadata", "--locked", "--offline",
+                                 "--format-version", "1"))
+    texts = []
+    for pkg in sorted(metadata["packages"], key=lambda p: (p["name"], p["version"])):
+        if not pkg["source"]:
+            continue
+        directory = Path(pkg["manifest_path"]).parent
+        texts.append(f"{pkg['name']} {pkg['version']} ({pkg['license']})")
+        files = sorted(directory.glob("LICENSE*"))
+        if not files:
+            raise SystemExit(f"Missing license for {pkg['name']}")
+        texts.extend(f.read_text() for f in files)
+    return "\n\n".join(texts).encode()
+
+
 def archive(executable, notices):
     # Set every variable field explicitly. Never include build or host paths.
     buffer = io.BytesIO()
@@ -59,6 +75,7 @@ def archive(executable, notices):
         with tarfile.open(fileobj=stream, mode="w", format=tarfile.USTAR_FORMAT) as tar:
             for name, data, mode in (
                 ("win-keys", executable, 0o755),
+                ("THIRD-PARTY.txt", crate_notices(), 0o644),
                 ("LICENSE", (ROOT / "LICENSE").read_bytes(), 0o644),
                 ("RUST-LIBRARY-COPYRIGHT.html", notices, 0o644),
             ):

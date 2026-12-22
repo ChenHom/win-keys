@@ -87,3 +87,72 @@ fn doctor_only_reports_this_process() {
         );
     }
 }
+
+#[test]
+fn guides_are_embedded_and_indexed() {
+    let index = cli(&["--skill"]);
+    assert!(index.status.success() && index.stderr.is_empty());
+    assert_eq!(index.stdout, cli(&["--skill", "index"]).stdout);
+    let topics = String::from_utf8(index.stdout).unwrap();
+    for (topic, guide) in [
+        ("accessibility", include_str!("../guides/accessibility.md")),
+        ("hotkeys", include_str!("../guides/hotkeys.md")),
+        ("spaces", include_str!("../guides/spaces.md")),
+        ("service", include_str!("../guides/service.md")),
+        ("author", include_str!("../guides/author.md")),
+    ] {
+        assert!(topics.contains(&format!("win-keys --skill {topic}")));
+        let result = Command::new(env!("CARGO_BIN_EXE_win-keys"))
+            .current_dir("/")
+            .args(["--skill", topic])
+            .output()
+            .unwrap();
+        assert!(result.status.success() && result.stderr.is_empty());
+        assert_eq!(result.stdout, guide.as_bytes());
+    }
+    let help = String::from_utf8(cli(&["--help"]).stdout).unwrap();
+    assert!(help.contains("win-keys --skill accessibility") && help.contains("Hammerspoon"));
+}
+
+#[test]
+fn one_topic_covers_setup_verification_and_recovery() {
+    let text = String::from_utf8(cli(&["--skill", "accessibility"]).stdout).unwrap();
+    for step in [
+        "realpath",
+        "Privacy_Accessibility",
+        "⌘⇧G",
+        "brew services run",
+        "brew services info",
+        "tap=active mode=shortcuts",
+        "⌥E",
+        "access unavailable",
+        "already running",
+        "win-keys monitors",
+    ] {
+        assert!(text.contains(step), "{step}");
+    }
+    let author = String::from_utf8(cli(&["--skill", "author"]).stdout).unwrap();
+    for link in [
+        "github.com/andrew0928/win-keys",
+        "facebook.com/andrew.blog.0928",
+        "columns.chicken-house.net",
+    ] {
+        assert!(author.contains(link));
+    }
+}
+
+#[test]
+fn invalid_skills_never_run_commands() {
+    for args in [
+        &["--skill", "missing"][..],
+        &["--skill", "index", "extra"],
+        &["--skill", "author", "monitors"],
+        &["doctor", "--skill"],
+        &["--skill", "spaces", "run"],
+        &["--skill", "--skill"],
+    ] {
+        let out = cli(args);
+        assert_eq!(out.status.code(), Some(2), "{args:?}");
+        assert!(!out.stderr.is_empty() && out.stdout.is_empty());
+    }
+}
