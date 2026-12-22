@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f37988d68962e8-a994-0
+title: Records updated
+status: recorded
+description: 依 Andrew 要求統一方框尺寸
+refs:
+- C-19
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T04:38:24.872Z
+updated_at: 2026-12-22T04:38:24.872Z
+data:
+  recorded_at: 2026-12-22T04:38:24.872Z
+  revisions:
+    C-19: 82c562fca4c4d4fa1e59969286403d7887239f902baa323299137a5affffc0b1
+  transitions:
+  - after_revision: 82c562fca4c4d4fa1e59969286403d7887239f902baa323299137a5affffc0b1
+    before_revision: 89be05093b6a7bf72e3a47750a23163d3af84052b7190a028995058eca051338
+    from: draft
+    id: C-19
+    kind: change
+    to: accepted
