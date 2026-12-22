@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f375fcfcc2ef90-17b84-0
+title: Records updated
+status: recorded
+description: 依 Andrew 要求，將授權操作、人工引導與生效驗證集中在同一個 Skill 主題
+refs:
+- S-19
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:33:25.683Z
+updated_at: 2026-12-22T03:33:25.683Z
+data:
+  recorded_at: 2026-12-22T03:33:25.683Z
+  revisions:
+    S-19: ab1c1a85ee0673c957f65b59a709d636fdcfd12a140b020ad31c36da3df46940
+  transitions:
+  - after_revision: ab1c1a85ee0673c957f65b59a709d636fdcfd12a140b020ad31c36da3df46940
+    before_revision: 3e35f2506dfa4032e222a13775fb88266d250361c1d93f38e9eea09d4f60d502
+    from: draft
+    id: S-19
+    kind: story
+    to: draft

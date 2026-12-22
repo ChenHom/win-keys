@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3760a341f3d88-12d9-0
+title: Records updated
+status: recorded
+description: Andrew 確認兩步上手流程，先 Homebrew 安裝，再由 Agent 引導後續設定與使用
+refs:
+- S-19
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:34:22.447Z
+updated_at: 2026-12-22T03:34:22.447Z
+data:
+  recorded_at: 2026-12-22T03:34:22.447Z
+  revisions:
+    S-19: e2054bea5f8654502f17417e0c5c7bf329a96257121c40a90100ffe87aa44b17
+  transitions:
+  - after_revision: e2054bea5f8654502f17417e0c5c7bf329a96257121c40a90100ffe87aa44b17
+    before_revision: ab1c1a85ee0673c957f65b59a709d636fdcfd12a140b020ad31c36da3df46940
+    from: draft
+    id: S-19
+    kind: story
+    to: draft

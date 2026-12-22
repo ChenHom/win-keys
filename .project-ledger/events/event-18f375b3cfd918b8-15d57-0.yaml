@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f375b3cfd918b8-15d57-0
+title: Records updated
+status: recorded
+description: 依 Andrew 要求與同一 Homebrew tap 的 Rust CLI 及離線 Skill 規範對齊
+refs:
+- S-18
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:28:11.397Z
+updated_at: 2026-12-22T03:28:11.397Z
+data:
+  recorded_at: 2026-12-22T03:28:11.397Z
+  revisions:
+    S-18: 5a3cc55a148b3a1718c521b9ad2ee9c3ccbd84cab2ad9d85b12896bd86172508
+  transitions:
+  - after_revision: 5a3cc55a148b3a1718c521b9ad2ee9c3ccbd84cab2ad9d85b12896bd86172508
+    before_revision: 65f221eee69451eb876192ad0890c98f72e1d28d7ec84a953f9bd9bc1ba89f65
+    from: draft
+    id: S-18
+    kind: story
+    to: draft

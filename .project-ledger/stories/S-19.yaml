@@ -1,0 +1,49 @@
+schema_version: 1
+kind: story
+id: S-19
+title: Homebrew 安裝後，由 Agent 透過 --skill 引導完成設定與使用
+status: draft
+description: |-
+  README 開頭列出兩步上手流程。
+  1. 使用者透過 Homebrew 執行 brew install andrew0928/tools/win-keys。
+  2. 使用者告訴 Agent「請讀取 win-keys --skill，帶我完成所有設定，確認快捷鍵生效並教我使用。」
+  Agent 自行從索引第一項讀取 win-keys --skill accessibility，不要求使用者選 topic 或另查指令。README、--help 及索引優先介紹此入口。授權所需的操作、對話引導、驗證、失敗修復與重試都寫在這一個離線主題。其他主題可指向它，完成授權不必讀 service、其他指南或原始碼。輸出指南本身無副作用，下列步驟由 Agent 在使用者委託範圍內逐步執行。無法操作本機時逐步提供指令和判讀方式。
+  1. 先用白話說明全域快捷鍵為何需要輔助使用。沿用 ADR-1，單檔採 ad hoc 簽章，無 Developer ID。使用者親自授權，升級後可能需要重新加入。只授權 Homebrew 的 win-keys，不要求授權 Terminal 或 Agent，不代按權限開關、不索取密碼。
+  2. 分辨首次設定、升級與快捷鍵失效。檢查安裝、版本、brew services info win-keys 及 realpath "$(brew --prefix win-keys)/bin/win-keys"，顯示本機可直接複製的完整路徑。若已可用不重設。發現開發版或另一個 run 時先辨識，避免誤停或移除其他授權。
+  3. Agent 可開啟設定頁（open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"），提供中英文選單路徑與名稱差異。引導使用者按 ＋、⌘⇧G、貼上實際路徑、Return、打開並開啟開關。一次只要求一個可確認的動作，在人工操作處停下等回覆。升級後若舊項目失效，即使開關仍亮，先停止該服務，協助辨識舊項目，請使用者按 − 移除後加入新版。無法辨識時不猜測。
+  4. 使用者完成後，按需用 brew services stop win-keys 和 brew services run win-keys 啟動或重啟，避免註冊登入啟動。核對 brew services info win-keys 的 Running、目前 PID 與 tail -n 5 "$(brew --prefix)/var/log/win-keys.log" 的同 PID tap=active mode=shortcuts。請使用者按一次 ⌥E，等待確認新增 Finder 視窗。不要以鎖定或睡眠測試。區分「已手動設定」「服務已啟用」「快捷鍵已實測」，缺少證據時說明尚待確認的項目。不能僅憑開關、Loaded、舊日誌或前景 doctor 判定成功。
+  5. 對 access unavailable、重複執行、服務未啟動、日誌過期或已啟動卻無反應，提供辨別依據和下一步。檢查路徑、單例、安全輸入及按鍵衝突，修正後回到同一驗證步驟。仍失敗時彙整已確認事項、最少必要的去識別化診斷和下一步，不反覆要求重設權限。
+  驗收：讓 Agent 僅讀此主題演練首次授權、舊版開關亮但新版失效、已正常不需重設、服務顯示啟動但 ⌥E 無反應。確認 Agent 在需人工操作處等待、能依結果分支、未收到實測回覆時不宣稱成功。
+
+  完成設定後，Agent 主動接續使用教學。從 ⌥E 開 Finder 開始，說明 ⌥I、⌥A、⌥L 和 ⌥S 的行為，不主動鎖定或睡眠。依 monitors 結果引導選擇有效編號、預覽螢幕及切換 Space，說明前置設定、放鍵與下次登入時如何啟動服務。Agent 可自行讀取其餘主題補充教學。
+  端到端驗收從 Homebrew 已安裝、尚未授權開始。使用者只給一次上手指令，Agent 自行接續各步驟，確認服務可用並帶使用者完成實際操作。
+
+  其他 CLI 與指南要求
+  使用者可直接讀取 --help，Agent 可從同一個執行檔讀取 --skill。兩者都不需要啟動服務或授權。README、--help、--skill 同步說明固定工作流程、設定上限與替代工具 Hammerspoon，不將尚未實作的分組開關列成可用功能。
+  --help 列出當版每組快捷鍵、用途及主要限制，指向 --skill。Skill 說明左右 Option、按住、連按、放鍵、攔截與原生行為，以及各流程的前提、操作、預期結果與失敗處理。
+  安裝後，Agent 能逐步引導手動 Accessibility 授權、服務啟停與檢查、升級重新授權、移除及排錯。能區分前景 doctor 與背景服務狀態，說明睡眠與鎖定的差別，依 monitors 的 N 引導選擇螢幕、切換 Space 與放鍵。以當版實際支援的功能回答。
+  Skill 收錄 About Author，列出 Andrew Wu、GitHub 專案 https://github.com/andrew0928/win-keys 、Facebook https://www.facebook.com/andrew.blog.0928/ 和 Blog https://columns.chicken-house.net/ 。
+  驗收時比對 README、--help、--skill 與實際按鍵，讓 Agent 僅依輸出引導使用者查找快捷鍵、切換第二台螢幕的 Space，以及處理升級後快捷鍵失效。
+
+
+  CLI 依據 homebrew-tools 所列的 fit-fusion v0.3.2（fit-merge）及 clock-ping v0.2.1。參考 https://github.com/andrew0928/fit-fusion/tree/v0.3.2/src/rust/pair-merge 及 https://github.com/andrew0928/WebServerClock/tree/clock-ping-v0.2.1 。
+  以 clap 4.6 的 derive（Parser、Subcommand、ValueEnum）取代手動比對 args_os。只有動態說明需要時才開 string。維持無參數顯示說明、--version、run、run --probe、monitors、doctor 與既有退出碼。測試 Cargo.lock、離線建置、單檔封裝並檢查新增依賴的授權聲明。無須先決定 S-18。
+  --skill [TOPIC] 採 num_args = 0..=1、default_missing_value = "index"。guides/*.md 以 include_str! 內嵌，執行時不讀專案檔、不連網、不查權限、不啟動服務。--skill 與 --skill index 的 stdout 完全相同，按任務列出可直接執行的命令與用途，指回 --help。各主題按使用情境提供步驟、結果與排錯。建議主題 hotkeys、spaces、service，細分可調整。--skill author 依同系列格式列出上述連結及 https://columns.chicken-house.net/2000/01/01/about-me/ 。
+  CLI 整合測試逐一驗證索引、每個主題、作者連結與 --help 範例。有效查詢 stdout 輸出 Markdown、退出 0。未知主題、多餘參數、與操作命令混用時 stderr 提示用法、退出 2，不能執行操作。
+refs:
+- ADR-1
+- ADR-5
+paths: []
+depends_on: []
+layer: L-4
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:15:40.463Z
+updated_at: 2026-12-22T03:34:22.446Z
+data: {}

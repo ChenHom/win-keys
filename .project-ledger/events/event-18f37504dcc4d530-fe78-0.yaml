@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f37504dcc4d530-fe78-0
+title: Records updated
+status: recorded
+description: Andrew 指定專案定位
+refs:
+- ADR-5
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:15:39.995Z
+updated_at: 2026-12-22T03:15:39.995Z
+data:
+  recorded_at: 2026-12-22T03:15:39.995Z
+  revisions:
+    ADR-5: b3cf279d2b1c5e35be58938fc42793a671c8eef7d18c3e83d698eb3b27ffd43d
+  transitions:
+  - after_revision: b3cf279d2b1c5e35be58938fc42793a671c8eef7d18c3e83d698eb3b27ffd43d
+    before_revision: null
+    from: null
+    id: ADR-5
+    kind: decision
+    to: draft

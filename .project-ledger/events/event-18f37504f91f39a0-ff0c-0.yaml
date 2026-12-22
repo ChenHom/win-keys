@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f37504f91f39a0-ff0c-0
+title: Records updated
+status: recorded
+description: 依 Andrew 要求新增兩項待辦，參數細節另議
+refs:
+- S-18
+- S-19
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:15:40.470Z
+updated_at: 2026-12-22T03:15:40.470Z
+data:
+  recorded_at: 2026-12-22T03:15:40.470Z
+  revisions:
+    S-18: 65f221eee69451eb876192ad0890c98f72e1d28d7ec84a953f9bd9bc1ba89f65
+    S-19: d491f22cbec6afd8aafbb36e5caff2bbc5782268de2f55890666d651ce77da87
+  transitions:
+  - after_revision: 65f221eee69451eb876192ad0890c98f72e1d28d7ec84a953f9bd9bc1ba89f65
+    before_revision: null
+    from: null
+    id: S-18
+    kind: story
+    to: draft
+  - after_revision: d491f22cbec6afd8aafbb36e5caff2bbc5782268de2f55890666d651ce77da87
+    before_revision: null
+    from: null
+    id: S-19
+    kind: story
+    to: draft
