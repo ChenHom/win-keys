@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-18
 title: 放鍵後保留指定螢幕最後切到的 Space
-status: accepted
+status: closed
 description: 避免還原焦點時喚回已離開的 Space，仍保留安全的游標及跨螢幕還原。
 refs:
 - S-9
@@ -19,10 +19,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T04:11:44.705Z
-updated_at: 2026-12-22T04:11:44.893Z
+updated_at: 2026-12-22T04:38:06.468Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f379846d0a9188-a60b-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 5d872917e87d07bab0d190651b0b178afeca6d62
+    integration_fingerprint: acd6ff114f87e0670e40fba6a74f7e41eb36d269fd797420b20d786fe60270ab
+    integration_head: 5d872917e87d07bab0d190651b0b178afeca6d62
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-20
+    verification_evidence:
+    - check-18f3798314647f18-a424-0
+    verification_fingerprint: acd6ff114f87e0670e40fba6a74f7e41eb36d269fd797420b20d786fe60270ab
   specs:
   - baseline: null
     capability: space-release

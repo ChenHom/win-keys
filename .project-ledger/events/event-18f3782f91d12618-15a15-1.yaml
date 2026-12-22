@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3782f91d12618-15a15-1
+title: Records updated
+status: recorded
+description: ''
+refs:
+- check-18f3782f69150870-15a15-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T04:13:41.956Z
+updated_at: 2026-12-22T04:13:41.956Z
+data:
+  recorded_at: 2026-12-22T04:13:41.956Z
+  revisions:
+    check-18f3782f69150870-15a15-0: 515d41c752f7ade69ec56873fe55a83e55ec1d3153d82e22e8a82a76231d37d2
+  transitions:
+  - after_revision: 515d41c752f7ade69ec56873fe55a83e55ec1d3153d82e22e8a82a76231d37d2
+    before_revision: null
+    from: null
+    id: check-18f3782f69150870-15a15-0
+    kind: evidence
+    to: pass
