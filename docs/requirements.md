@@ -9,6 +9,7 @@
 | Option + E | 每次新增一個獨立 Finder 視窗，保留既有視窗。按住 Option、只放開 E 再按一次 E，應再開一個。位置依 Finder 的新視窗設定。 |
 | Option + S | 讓整台 Mac 進入睡眠。 |
 | Option + I | 開啟系統設定，已開啟時帶到前景。 |
+| Option + A | 展開左上角 Apple 選單，用方向鍵選取、Esc 關閉。 |
 | Option + L | 鎖定目前登入工作階段，等同 Control + Command + Q。只關閉顯示器不算成功。 |
 | 按住左 Option + N | 只在第 N 台螢幕正中央顯示大編號 N，與 CLI 排列編號一致。 |
 | 左 Option + N + ← 或 → | 只切換第 N 台螢幕的上一個或下一個 Space。 |
@@ -21,12 +22,10 @@
 - 持續按住左 Option 和數字時，直接接按左右方向鍵都作用在同一台螢幕。切換動畫中、方向鍵放開後及連按期間都持續顯示編號。連按期間不覆寫原始位置與焦點，也不在方向鍵放開時還原。
 - 左 Option 或數字任一先放開即隱藏編號並退出，只還原一次游標和原 App 的原視窗焦點。目標螢幕保留最後選定的 Space。若沒按過方向鍵，直接退出。若使用者已自行移動滑鼠，不搶回游標。
 - 只有有效編號才攔截。兩台螢幕時，左 Option + 3 至 9 仍交給原 App。有效的左 Option + 數字即使沒按方向鍵也不補送，會占用對應的特殊字元輸入。右 Option + 數字維持原行為。
-- P0 先測主鍵盤數字列。只有多螢幕組合限定左 Option，字母快捷鍵支援左右 Option。額外按住 Command、Control 或 Shift 時不匹配。按住快捷鍵字母 的自動重複不觸發第二次動作。詳見 [ADR-2](../.project-roadmap/decisions/ADR-2.md)。
+- P0 先測主鍵盤數字列。只有多螢幕組合限定左 Option，字母快捷鍵支援左右 Option。額外按住 Command、Control 或 Shift 時不匹配。長按字母只觸發一次動作。詳見 [ADR-2](../.project-roadmap/decisions/ADR-2.md)。
 - 螢幕拔除或排列改變時隱藏編號並取消舊選擇，避免操作錯誤螢幕。切換到邊界時沿用系統行為。
 
-## 後續候選快捷鍵（不影響 S-10）
-
-[S-15 獨立實驗](design/apple-menu-poc/README.md)先以 Option + A 測試直接展開左上角 Apple 選單。單按 Option 維持原行為。在 cmux 與 Edge 都應能用方向鍵導覽、Esc 關閉，且不依賴 Control + F2。上述操作已在 cmux 與 Edge 通過獨立 POC，正式服務尚未整合。
+單按 Option 維持原行為。Option + A 沿用 [S-15 獨立實驗](design/apple-menu-poc/README.md) 的 Accessibility 方式，目標不明時跳過，不發送 Control + F2 或 Return。Option + S 要求整機睡眠，喚醒後不重播。Option + I 只開啟系統內建的設定程式。
 
 ## 後續螢幕提示（不影響 S-10）
 

@@ -1,6 +1,6 @@
 # S-15 組合鍵展開 Apple 選單
 
-使用者回報 cmux 和 Edge 攔截 Control + F2。保留單按 Option 的原生行為，先測試 Option + A 是否能直接展開 Apple 選單。此獨立實驗不更動 win-keys 服務，正式服務尚未整合。
+使用者回報 cmux 和 Edge 攔截 Control + F2。保留單按 Option 的原生行為，先測試 Option + A 是否能直接展開 Apple 選單。此獨立實驗不更動 win-keys 服務，v0.3.0 已整合這項操作。
 
 按鍵攔截器僅消耗符合條件的 A 按下、重複與放開。它不訂閱修飾鍵變化。測試期間左右 Option + A 原本輸入的特殊字元會被占用。使用 Accessibility 查詢前景 App 的選單列，核對首項角色及 Apple 標題，再以 [AXUIElementPerformAction](https://developer.apple.com/documentation/applicationservices/1462091-axuielementperformaction?language=objc) 要求展開。若目標不明或前景已改變就跳過，不發送 Control + F2、Return 或滑鼠事件。
 
@@ -34,4 +34,4 @@ cat "$log"
 
 授權後，以 `47812eb` 的獨立 POC 測試。Andrew 確認在 cmux 與 Edge 按 Option + A 都能展開 Apple 選單，可用方向鍵移動選項、Esc 關閉，單按 Option 不會觸發。日誌亦觀察到 `AXPress=0`。此路徑不依賴 Control + F2。
 
-正式整合排在 S-10 後。全螢幕隱藏選單列、多螢幕及特殊字元衝突仍待驗證。
+正式版沿用上述做法。全螢幕隱藏選單列、多螢幕及特殊字元衝突仍待驗證。

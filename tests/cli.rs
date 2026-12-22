@@ -20,6 +20,7 @@ fn usage_describes_the_opt_in_probe() {
             "Option+L",
             "Option+S",
             "Option+I",
+            "Option+A",
             "lock",
             "--probe",
             "F20",

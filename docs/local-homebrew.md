@@ -19,7 +19,7 @@ brew tap | grep -Fx local/win-keys-s5
 需要 Python 3 和兩份本機檔案。
 
 - **Formula** 使用專案外的 `andrew0928/homebrew-tools` 副本。確認 `Formula/win-keys.rb` 的版本、MIT、SHA-256、服務設定及正式下載網址後，在本機提交草案。預設讀取已安裝 tap 的 HEAD，其他副本請在準備指令加上 `--repo /path/to/homebrew-tools --commit <已核對的提交>`。測試會執行該提交的 Ruby 程式，僅使用已審查的來源。
-- **安裝包** 從下列指令產生 0.2.0 及其 SHA-256。測試 RC 時沿用相同工具鏈。
+- **安裝包** 從下列指令產生 0.3.0 及其 SHA-256。測試 RC 時沿用相同工具鏈。
 
 ```sh
 export PATH="$(brew --prefix rustup)/bin:$PATH"
@@ -32,7 +32,7 @@ python3 scripts/package-release.py
 
 ## 2. 安裝到本機
 
-選一個起始版本。預設直接測 0.2.0，若要測升級，改執行 `python3 scripts/prepare-local-tap.py --with-rc`。
+選一個起始版本。預設直接測 0.3.0，若要測升級，改執行 `python3 scripts/prepare-local-tap.py --with-rc`。
 
 ```sh
 python3 scripts/prepare-local-tap.py
@@ -46,7 +46,7 @@ brew test local/win-keys-s5/win-keys
 win-keys --version
 ```
 
-[準備腳本](../scripts/prepare-local-tap.py)會比對安裝包、校驗檔和 Formula 的 SHA-256。正式 Formula 可依 GitHub 標籤推導版本。腳本換成本機 `file://` 時會補上版本。RC 在暫存副本建置為 `0.2.0-rc.1`，替換雜湊並由 RC 網址推導版本。本機穩定版必須明訂 `version "0.2.0"`，Homebrew 7.0.21 曾將穩定版檔名末尾的 arm64 誤判成版本 64。過程中請保留安裝包及臨時 tap。
+[準備腳本](../scripts/prepare-local-tap.py)會比對安裝包、校驗檔和 Formula 的 SHA-256。正式 Formula 可依 GitHub 標籤推導版本。腳本換成本機 `file://` 時會補上版本。RC 在暫存副本建置為 `0.3.0-rc.1`，替換雜湊並由 RC 網址推導版本。本機穩定版必須明訂 `version "0.3.0"`，Homebrew 7.0.21 曾將穩定版檔名末尾的 arm64 誤判成版本 64。過程中請保留安裝包及臨時 tap。
 
 `brew test` 檢查版本和說明。確認顯示所選版本，再核對已安裝的單檔。
 
@@ -58,10 +58,10 @@ codesign --verify --strict "$exe"
 codesign -dv --verbose=4 "$exe" 2>&1 | grep -E '^(Identifier|Signature|CDHash)='
 ```
 
-預期架構是 `arm64`，識別碼為 `io.github.andrew0928.win-keys`，簽章為 `adhoc`。記下實體路徑及 CDHash。安裝 0.2.0 後，再比對執行檔與本機安裝包。`codesign --verify` 和 `cmp` 成功時沒有輸出。RC 請等第 5 節升級後再執行這一行。
+預期架構是 `arm64`，識別碼為 `io.github.andrew0928.win-keys`，簽章為 `adhoc`。記下實體路徑及 CDHash。安裝 0.3.0 後，再比對執行檔與本機安裝包。`codesign --verify` 和 `cmp` 成功時沒有輸出。RC 請等第 5 節升級後再執行這一行。
 
 ```sh
-tar -xOf target/dist/win-keys-v0.2.0-macos-arm64.tar.gz win-keys | cmp - "$exe"
+tar -xOf target/dist/win-keys-v0.3.0-macos-arm64.tar.gz win-keys | cmp - "$exe"
 ```
 
 ## 3. 服務啟停與未授權檢查
@@ -103,7 +103,7 @@ brew services info win-keys
 
 測完先執行 `brew services stop win-keys`。
 
-## 5. 選測從 RC 升級到 0.2.0
+## 5. 選測從 RC 升級到 0.3.0
 
 只適用於第 2 節選了 `--with-rc` 的測試。確認服務已停止，將臨時 tap 的 Formula 切換至候選版。
 
@@ -113,7 +113,7 @@ cp "$tap/assets/win-keys.rb.next" "$tap/Formula/win-keys.rb"
 brew outdated --verbose win-keys
 ```
 
-看到 `(0.2.0-rc.1) < 0.2.0` 再繼續。指定套件的 `brew outdated` 在發現可升級版本時會傳回 1。
+看到 `(0.3.0-rc.1) < 0.3.0` 再繼續。指定套件的 `brew outdated` 在發現可升級版本時會傳回 1。
 
 ```sh
 brew upgrade local/win-keys-s5/win-keys
@@ -139,7 +139,7 @@ brew uninstall local/win-keys-s5/win-keys
 brew list --versions win-keys
 ```
 
-若升級後仍剩本次的 `0.2.0-rc.1`，再執行一次上面兩行。確認沒有剩餘版本後移除臨時 tap。若只建立了 tap 而未安裝，直接從這裡開始。
+若升級後仍剩本次的 `0.3.0-rc.1`，再執行一次上面兩行。確認沒有剩餘版本後移除臨時 tap。若只建立了 tap 而未安裝，直接從這裡開始。
 
 ```sh
 brew untap local/win-keys-s5

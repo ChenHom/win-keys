@@ -4,6 +4,7 @@
 const E: u16 = 0x0e;
 const S: u16 = 1;
 const I: u16 = 34;
+const A: u16 = 0;
 const L: u16 = 0x25;
 
 // CGEventTypes.h: bits 16..=23 cover keyboard modifiers and special keys.
@@ -35,6 +36,7 @@ pub enum Action {
     OpenFinder,
     Sleep,
     Settings,
+    AppleMenu,
     LockScreen,
 }
 
@@ -70,6 +72,7 @@ pub struct Hotkeys {
     e: Press,
     s: Press,
     i: Press,
+    a: Press,
     l: Press,
 }
 
@@ -82,6 +85,7 @@ impl Hotkeys {
             E => (&mut self.e, Action::OpenFinder),
             S => (&mut self.s, Action::Sleep),
             I => (&mut self.i, Action::Settings),
+            A => (&mut self.a, Action::AppleMenu),
             L => (&mut self.l, Action::LockScreen),
             _ => return Decision::Pass,
         };

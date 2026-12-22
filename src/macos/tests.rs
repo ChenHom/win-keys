@@ -110,6 +110,7 @@ fn quartz_press_filters_both_edges_and_yields_one_deferred_action() {
         (E, Action::OpenFinder),
         (1, Action::Sleep),
         (34, Action::Settings),
+        (0, Action::AppleMenu),
         (L, Action::LockScreen),
     ] {
         let session = Session::new(State::Shortcuts);
@@ -153,7 +154,7 @@ fn native_chords_extra_modifiers_and_probe_mode_pass_unchanged() {
             assert_eq!(unsafe { CGEventGetFlags(event.raw()) }, flags);
         }
     }
-    for code in [E, 34, 1, L] {
+    for code in [E, 0, 34, 1, L] {
         let event = fixture(code, true, OPTION, now);
         assert_eq!(deliver(&probe, DOWN, &event), event.raw());
     }
@@ -467,7 +468,11 @@ fn monitor_gesture_through_quartz_filter_ignores_our_events_and_secure_input_can
 
 #[test]
 fn native_actions_are_consumed_once_and_never_replayed_after_sleep() {
-    for (code, expected) in [(34, Action::Settings), (1, Action::Sleep)] {
+    for (code, expected) in [
+        (0, Action::AppleMenu),
+        (34, Action::Settings),
+        (1, Action::Sleep),
+    ] {
         for interrupted in [false, true] {
             let session = Session::new(State::Shortcuts);
             let now = Sample::clock(false);

@@ -1,15 +1,18 @@
 # win-keys
 
-在 Apple Silicon Mac 上用熟悉的 Windows 按鍵開啟 Finder、鎖定畫面，或指定螢幕切換 Space。用 Option（⌥）代替 Windows 鍵。
+在 Apple Silicon Mac 上用熟悉的 Windows 按鍵開啟 Finder、控制系統，或指定螢幕切換 Space。用 Option（⌥）代替 Windows 鍵。
 
 | 快捷鍵 | 行為 |
 | --- | --- |
 | ⌥E | 每按一次 E 新增一個獨立的 Finder 視窗。一直按住 ⌥，按放 E 兩次會開兩個視窗。 |
 | ⌥S | 讓整台 Mac 進入睡眠。 |
 | ⌥I | 開啟系統設定，已開啟時帶到前景。 |
+| ⌥A | 展開左上角 Apple 選單，用方向鍵選取、Esc 關閉。 |
 | ⌥L | 要求 macOS 透過 ⌃⌘Q 鎖定目前工作階段。請先確認鍵盤配置與原生鎖定快捷鍵可用。 |
 
-以上字母快捷鍵可用左右 Option。長按字母只觸發一次。加入其他修飾鍵及原生鎖定鍵維持系統行為。新視窗的位置與 Finder 的 ⌘N 相同，可在「Finder → 設定（⌘,）→ 一般 → [開啟新 Finder 視窗時顯示](https://support.apple.com/zh-tw/guide/mac-help/mchlp2803/27/mac/27)」選擇。
+⌥S、⌥I、⌥A 自 v0.3.0 起提供。這些字母快捷鍵支援左右 Option，會占用對應的特殊字元。單按 Option 維持原有行為。長按字母只觸發一次。加入其他修飾鍵及原生鎖定鍵維持系統行為。新視窗的位置與 Finder 的 ⌘N 相同，可在「Finder → 設定（⌘,）→ 一般 → [開啟新 Finder 視窗時顯示](https://support.apple.com/zh-tw/guide/mac-help/mchlp2803/27/mac/27)」選擇。
+
+**⌥S 會讓整台 Mac 睡眠。** 若只想鎖定畫面，請按 ⌥L。⌥A 透過輔助使用直接展開 Apple 選單，不依賴 Control + F2。若無法確認選單目標，會略過這次操作。
 
 ## 多螢幕切換 Space（v0.2.0 起）
 
@@ -39,7 +42,7 @@ win-keys --version
 realpath "$(brew --prefix win-keys)/bin/win-keys"
 ```
 
-複製最後一行輸出的完整路徑，下一步會用到。以 [v0.2.0](https://github.com/andrew0928/win-keys/releases/tag/v0.2.0) 為例，路徑是 `/opt/homebrew/Cellar/win-keys/0.2.0/bin/win-keys`。請以自己電腦上 `realpath` 的結果為準。
+複製最後一行輸出的完整路徑，下一步會用到。以 [v0.3.0](https://github.com/andrew0928/win-keys/releases/tag/v0.3.0) 為例，路徑是 `/opt/homebrew/Cellar/win-keys/0.3.0/bin/win-keys`。請以自己電腦上 `realpath` 的結果為準。
 
 ### 2. 設定 win-keys 的輔助使用權限
 
@@ -107,7 +110,7 @@ brew services run win-keys
 brew services stop win-keys
 ```
 
-停止後，⌥E 和 ⌥L 會恢復原有行為。若你是在前景執行 `win-keys run`，請在該終端機按 **Control + C** 結束。
+停止後，所有快捷鍵都會恢復原有行為。若你是在前景執行 `win-keys run`，請在該終端機按 **Control + C** 結束。
 
 ### 2. 移除輔助使用授權
 

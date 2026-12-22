@@ -10,6 +10,7 @@ unsafe extern "C" {
 
 unsafe extern "C" {
     fn win_keys_open_settings();
+    fn win_keys_open_apple_menu();
 }
 
 fn sleep() {
@@ -31,6 +32,7 @@ fn sleep() {
 pub(super) fn perform(action: Action) {
     match action {
         Action::Settings => unsafe { win_keys_open_settings() },
+        Action::AppleMenu => unsafe { win_keys_open_apple_menu() },
         Action::Sleep => sleep(),
         Action::OpenFinder | Action::LockScreen => unreachable!("handled by tagged events"),
     }

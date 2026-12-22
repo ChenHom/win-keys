@@ -9,11 +9,13 @@ use win_keys::hotkeys::{
 const E: u16 = 14;
 const S: u16 = 1;
 const I: u16 = 34;
+const A: u16 = 0;
 const L: u16 = 37;
-const SHORTCUTS: [(u16, Action); 4] = [
+const SHORTCUTS: [(u16, Action); 5] = [
     (E, OpenFinder),
     (S, Action::Sleep),
     (I, Action::Settings),
+    (A, Action::AppleMenu),
     (L, LockScreen),
 ];
 const OPTION: u64 = 1 << 19;

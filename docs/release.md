@@ -96,3 +96,17 @@ tail -n 5 "$(brew --prefix)/var/log/win-keys.log"
 - macOS 27.3 arm64、Rust 1.93.1、Apple Clang 21.0.0、SDK 27.3。一般與 release 模式各 46 項測試通過。兩次乾淨建置的 ad hoc 簽章執行檔相同。匿名下載安裝包與校驗檔並逐位元組比對通過。安裝包 SHA-256 為 `d204ac53c17853ef5d74a697328f607e269287ba7a3bec9b42d9056b14b06860`。
 - Homebrew 7.0.21 臨時 tap 使用正式 0.1.0 套件升級至本機 0.2.0 候選版。兩版均通過 brew test。新版可列出兩台螢幕。開發版運作時第二份服務被拒絕，暫停開發版後，未授權的 Homebrew 服務只啟動一次、提示授權並以 1 退出。測完停止該服務，恢復開發版。
 - 正式 Formula 的 style、audit、安裝與 test 通過，執行檔與封存檔相符。已移除本次試裝套件及臨時 tap。依維護者選擇，正式版手動授權、授權後服務啟停與完整跨機操作留給 [S-17](../.project-ledger/stories/S-17.yaml)。
+
+## v0.3.0 系統快捷鍵驗證
+
+在 macOS 27.3 arm64 使用 Rust 1.93.1。測試左右 Option、額外修飾鍵、長按、配對放鍵與中斷後不重播。測試以替身接收睡眠請求，避免中斷機器。另以 AppKit 橋接程式連續開啟兩次系統設定，確認都在前景且 PID 相同。
+
+以以下指令離線驗證 Apple 選單目標辨識，不需額外授權。
+
+```sh
+mkdir -p target
+clang -Wall -Werror -fobjc-arc -framework AppKit -framework Carbon tests/apple-menu.m -o target/menu-test
+target/menu-test
+```
+
+[Apple 選單 POC](design/apple-menu-poc/README.md) 曾在 cmux、Edge 通過。正式版實機驗收時再測 ⌥A 展開、方向鍵、Esc、單按 Option 與 ⌥I。只在方便時測 ⌥S，核對系統睡眠與喚醒後沒有再次觸發。
