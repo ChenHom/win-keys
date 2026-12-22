@@ -19,19 +19,23 @@ bool win_keys_layout_changed(void) {
 - (BOOL)canBecomeMainWindow { return NO; }
 @end
 
-static const CGFloat tileSize = 56, tileGap = 14;
+static const CGFloat tileSize = 168, tileGap = 14;
 static WinKeysBadge *panel;
 static NSView *box;
 static NSTimer *timer;
 static bool reading;
 static SpaceRow shown;
 static NSTextField *label;
-static void prepareWinKeysBadge(void) {
-    [NSApplication.sharedApplication setActivationPolicy:NSApplicationActivationPolicyAccessory];
-    [NSApp finishLaunching];
+static CGDirectDisplayID panelDisplay;
+
+static void prepareWinKeysBadge(NSScreen *screen, CGDirectDisplayID display) {
+    [panel orderOut:nil];
+    [panel close];
+    panelDisplay = display;
     panel=[[WinKeysBadge alloc] initWithContentRect:NSMakeRect(0,0,tileSize,tileSize)
         styleMask:NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel
-        backing:NSBackingStoreBuffered defer:NO];
+        backing:NSBackingStoreBuffered defer:NO screen:screen];
+    panel.releasedWhenClosed=NO;
     panel.opaque=NO;
     panel.backgroundColor=NSColor.clearColor;
     panel.ignoresMouseEvents=YES;
@@ -58,9 +62,24 @@ bool win_keys_prepare_badge(void) {
     @autoreleasepool {
         if (CGDisplayRegisterReconfigurationCallback(reconfigure, NULL) != kCGErrorSuccess)
             return false;
-        prepareWinKeysBadge();
+        [NSApplication.sharedApplication setActivationPolicy:NSApplicationActivationPolicyAccessory];
+        [NSApp finishLaunching];
         return true;
     }
+}
+
+// Use the same live Quartz geometry as cursor positioning. AppKit's Y axis
+// runs up from the bottom of the primary display, even on offset screens.
+static NSRect badgeFrame(CGDirectDisplayID display) {
+    CGRect bounds = CGDisplayBounds(display);
+    if (!CGDisplayIsActive(display) || CGRectIsEmpty(bounds)) return NSZeroRect;
+    bounds.origin.y = CGRectGetHeight(CGDisplayBounds(CGMainDisplayID())) - CGRectGetMaxY(bounds);
+    return bounds;
+}
+
+static bool centered(NSRect frame) {
+    return fabs(NSMidX(panel.frame) - NSMidX(frame)) < 1 &&
+           fabs(NSMidY(panel.frame) - NSMidY(frame)) < 1;
 }
 
 // Keep the number centered even at the first and last Space.
@@ -70,7 +89,8 @@ static void drawRow(NSRect frame, SpaceRow row) {
         if (view != box) [view removeFromSuperview];
     NSUInteger count = MAX(row.left, row.right);
     CGFloat fullWidth = tileSize + 2 * count * (tileSize + tileGap);
-    CGFloat scale = MIN(1, MAX(1, NSWidth(frame) - 32) / fullWidth);
+    CGFloat scale = MIN(1, MIN(MAX(1, NSWidth(frame) - 32) / fullWidth,
+                               MAX(1, NSHeight(frame) - 32) / tileSize));
     CGFloat size = tileSize * scale;
     CGFloat pitch = (tileSize + tileGap) * scale;
     CGFloat boxX = count * pitch;
@@ -103,13 +123,26 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
         if (number) {
             for (NSScreen *screen in NSScreen.screens) {
                 if ([screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue] != display) continue;
-                NSRect frame = screen.frame;
+                NSRect frame = badgeFrame(display);
+                if (NSIsEmptyRect(frame)) break;
+                // Do not carry a panel's previous screen association across displays.
+                if (panelDisplay != display) prepareWinKeysBadge(screen, display);
                 label.stringValue = @(number).stringValue;
                 drawRow(frame, (SpaceRow){0,0});
                 [panel orderFrontRegardless];
-                if (![NSScreen screensHaveSeparateSpaces]) return true;
+                if (!centered(frame)) drawRow(frame, shown);
+                bool separate = NSScreen.screensHaveSeparateSpaces;
                 timer = [NSTimer scheduledTimerWithTimeInterval:0.12 repeats:YES block:^(NSTimer *tick) {
-                    if (reading) return;
+                    NSRect current = badgeFrame(display);
+                    if (NSIsEmptyRect(current)) {
+                        [tick invalidate];
+                        [panel orderOut:nil];
+                        atomic_store(&changed, true);
+                        return;
+                    }
+                    // macOS can reposition an existing panel without a Space change.
+                    if (!centered(current)) drawRow(current, shown);
+                    if (!separate || reading) return;
                     reading = true;
                     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
                         @autoreleasepool {
@@ -117,8 +150,9 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                             dispatch_async(dispatch_get_main_queue(), ^{
                                 reading = false;
                                 // A release or reselection invalidates this snapshot.
-                                if (timer == tick && (shown.left != row.left || shown.right != row.right))
-                                    drawRow(frame, row);
+                                if (timer != tick || (shown.left == row.left && shown.right == row.right)) return;
+                                NSRect latest = badgeFrame(display);
+                                if (!NSIsEmptyRect(latest)) drawRow(latest, row);
                             });
                         }
                     });

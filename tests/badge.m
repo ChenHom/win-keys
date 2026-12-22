@@ -18,26 +18,62 @@ static void checkRow(NSRect frame, SpaceRow row) {
     assert(left == row.left);
 }
 
+// Compare the visible window with Quartz, independently of AppKit's cached frame.
+static void checkPlacement(uint32_t display) {
+    NSArray *windows = CFBridgingRelease(CGWindowListCopyWindowInfo(
+        kCGWindowListOptionIncludingWindow, (CGWindowID)panel.windowNumber));
+    CGRect actual;
+    assert(windows.count == 1);
+    assert(CGRectMakeWithDictionaryRepresentation(
+        (__bridge CFDictionaryRef)windows[0][@"kCGWindowBounds"], &actual));
+    CGRect target = CGDisplayBounds(display);
+    assert(fabs(CGRectGetMidX(actual) - CGRectGetMidX(target)) < 1);
+    assert(fabs(CGRectGetMidY(actual) - CGRectGetMidY(target)) < 1);
+}
+
 int main(void) {
     @autoreleasepool {
         assert(win_keys_prepare_badge());
+        NSScreen *first = NSScreen.screens.firstObject;
+        prepareWinKeysBadge(first, [first.deviceDescription[@"NSScreenNumber"] unsignedIntValue]);
         SpaceRow cases[] = {{0,0},{0,2},{1,1},{2,0},{0,16},{13,3}};
         NSRect frame = NSMakeRect(-1024, 100, 1024, 768);
         for (size_t i = 0; i < sizeof(cases)/sizeof(*cases); ++i) {
             drawRow(frame, cases[i]);
             checkRow(frame, cases[i]);
+            if (i < 4) assert(NSWidth(box.frame) == 168);
+            else assert(NSWidth(box.frame) < 168);
         }
         int n = 0;
         for (NSScreen *screen in NSScreen.screens) {
             uint32_t display = [screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue];
-            SpaceRow expected = readRow(display);
+            SpaceRow expected = NSScreen.screensHaveSeparateSpaces ? readRow(display) : (SpaceRow){0,0};
             assert(win_keys_badge(display, ++n));
             [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.35]];
             assert(panel.visible && !panel.keyWindow && panel.ignoresMouseEvents);
             checkRow(screen.frame, expected);
+            checkPlacement(display);
+            // Simulate an external relocation without changing the Space row.
+            [panel setFrameOrigin:NSMakePoint(10,10)];
+            [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.45]];
+            checkPlacement(display);
             assert(win_keys_badge(0,0));
             [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.15]];
             assert(!panel.visible && !timer);
+        }
+        if (n >= 2) {
+            for (int i = 0; i < 3; ++i) {
+                int index = i % 2;
+                NSScreen *s = NSScreen.screens[index];
+                uint32_t display = [s.deviceDescription[@"NSScreenNumber"] unsignedIntValue];
+                assert(win_keys_badge(display, index+1));
+                [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.04]];
+                checkPlacement(display);
+            }
+            [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.4]];
+            checkPlacement([first.deviceDescription[@"NSScreenNumber"] unsignedIntValue]);
+            assert([label.stringValue isEqual:@"1"]);
+            assert(win_keys_badge(0,0));
         }
         printf("badge checks passed: %d screens\n", n);
     }
