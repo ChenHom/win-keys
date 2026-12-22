@@ -11,6 +11,7 @@ Usage: win-keys <command>
 
   run           Option+E opens a new Finder window, Option+L locks the screen (foreground)
                 Option+S puts the Mac to sleep
+                Option+I opens System Settings
                 Left Option+N selects a monitor, then Left/Right switches Spaces
   run --probe   Test one tagged F20 down/up pair, then stay in pass-through mode
   monitors      List shortcut numbers, display IDs, positions and names

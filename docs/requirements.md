@@ -8,6 +8,7 @@
 | --- | --- |
 | Option + E | 每次新增一個獨立 Finder 視窗，保留既有視窗。按住 Option、只放開 E 再按一次 E，應再開一個。位置依 Finder 的新視窗設定。 |
 | Option + S | 讓整台 Mac 進入睡眠。 |
+| Option + I | 開啟系統設定，已開啟時帶到前景。 |
 | Option + L | 鎖定目前登入工作階段，等同 Control + Command + Q。只關閉顯示器不算成功。 |
 | 按住左 Option + N | 只在第 N 台螢幕正中央顯示大編號 N，與 CLI 排列編號一致。 |
 | 左 Option + N + ← 或 → | 只切換第 N 台螢幕的上一個或下一個 Space。 |

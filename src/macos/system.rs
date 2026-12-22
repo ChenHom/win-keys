@@ -8,6 +8,10 @@ unsafe extern "C" {
     fn IOServiceClose(connection: u32) -> i32;
 }
 
+unsafe extern "C" {
+    fn win_keys_open_settings();
+}
+
 fn sleep() {
     // IOPMLib.h: the console user can request system sleep without sudo.
     unsafe {
@@ -26,6 +30,7 @@ fn sleep() {
 
 pub(super) fn perform(action: Action) {
     match action {
+        Action::Settings => unsafe { win_keys_open_settings() },
         Action::Sleep => sleep(),
         Action::OpenFinder | Action::LockScreen => unreachable!("handled by tagged events"),
     }

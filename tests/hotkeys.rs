@@ -8,8 +8,14 @@ use win_keys::hotkeys::{
 // Fixtures use the Quartz flags and virtual key codes, without an event tap.
 const E: u16 = 14;
 const S: u16 = 1;
+const I: u16 = 34;
 const L: u16 = 37;
-const SHORTCUTS: [(u16, Action); 3] = [(E, OpenFinder), (S, Action::Sleep), (L, LockScreen)];
+const SHORTCUTS: [(u16, Action); 4] = [
+    (E, OpenFinder),
+    (S, Action::Sleep),
+    (I, Action::Settings),
+    (L, LockScreen),
+];
 const OPTION: u64 = 1 << 19;
 const CONTROL: u64 = 1 << 18;
 const COMMAND: u64 = 1 << 20;

@@ -3,6 +3,7 @@
 // HIToolbox/Events.h: virtual key positions, independent of the input method.
 const E: u16 = 0x0e;
 const S: u16 = 1;
+const I: u16 = 34;
 const L: u16 = 0x25;
 
 // CGEventTypes.h: bits 16..=23 cover keyboard modifiers and special keys.
@@ -33,6 +34,7 @@ pub struct KeyEvent {
 pub enum Action {
     OpenFinder,
     Sleep,
+    Settings,
     LockScreen,
 }
 
@@ -67,6 +69,7 @@ impl Press {
 pub struct Hotkeys {
     e: Press,
     s: Press,
+    i: Press,
     l: Press,
 }
 
@@ -78,6 +81,7 @@ impl Hotkeys {
         let (press, action) = match event.keycode {
             E => (&mut self.e, Action::OpenFinder),
             S => (&mut self.s, Action::Sleep),
+            I => (&mut self.i, Action::Settings),
             L => (&mut self.l, Action::LockScreen),
             _ => return Decision::Pass,
         };

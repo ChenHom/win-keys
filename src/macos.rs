@@ -266,7 +266,7 @@ fn dispatch(
     let pair = match action {
         Action::OpenFinder => action_pair(N, COMMAND, FINDER_TAG)?,
         Action::LockScreen => action_pair(Q, CONTROL_COMMAND, LOCK_TAG)?,
-        Action::Sleep => {
+        Action::Settings | Action::Sleep => {
             // Consume before crossing into system APIs. No borrow or replay on wake.
             let confirmed = session.shortcuts.borrow_mut().take(now());
             if confirmed == Some(action) {
