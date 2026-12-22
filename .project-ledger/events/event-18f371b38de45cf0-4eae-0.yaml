@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f371b38de45cf0-4eae-0
+title: Records updated
+status: recorded
+description: macOS 27.3 arm64、Rust 1.93.1。測試 Quartz 事件、連按、放鍵順序、取消、還原排程與合成按鍵旗標。release CLI 實測螢幕清單。無實際送鍵，切換畫面、游標還原及原欄位續打待 Andrew 於 S-10 親驗。
+refs:
+- attempt-18f371836f425b10-2270-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:14:52.244Z
+updated_at: 2026-12-22T02:14:52.244Z
+data:
+  recorded_at: 2026-12-22T02:14:52.244Z
+  revisions:
+    attempt-18f371836f425b10-2270-0: 97ef357c5d81f30330147d67c1b6e37f553c2cf6a1b0818bbfe9b349bd8becb9
+  transitions:
+  - after_revision: 97ef357c5d81f30330147d67c1b6e37f553c2cf6a1b0818bbfe9b349bd8becb9
+    before_revision: 8c3165c094ae6befd4ddf6ad0bfe43620df073556affb64b3cab3fe39aa17d7e
+    from: running
+    id: attempt-18f371836f425b10-2270-0
+    kind: attempt
+    to: review
