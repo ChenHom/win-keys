@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f379890635ee30-aa41-0
+title: Implement S-21
+status: done
+description: ''
+refs:
+- S-21
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T04:38:25.672Z
+updated_at: 2026-12-22T04:39:12.048Z
+data:
+  base: 100ac3cd0d0a5e0158e51b02bfb9519af77874fc
+  branch: aep/S-21-attempt-18f379890635ee30-aa41-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f379890635ee30-aa41-0
