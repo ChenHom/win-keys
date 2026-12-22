@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f376cc672b8c28-8c44-0
+title: Records updated
+status: recorded
+description: 正式開始已排定的工作
+refs:
+- S-19
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:48:16.527Z
+updated_at: 2026-12-22T03:48:16.527Z
+data:
+  recorded_at: 2026-12-22T03:48:16.527Z
+  revisions:
+    S-19: 4507e8652c7ad433e6096b14d7e1704f71b847b62db37aeba5a8ad9d5ad3cf45
+  transitions:
+  - after_revision: 4507e8652c7ad433e6096b14d7e1704f71b847b62db37aeba5a8ad9d5ad3cf45
+    before_revision: 955e802b491abe92304f190e0f3604abe3ee13edaef652d6ef9909bc3d53c2cd
+    from: cancelled
+    id: S-19
+    kind: story
+    to: pending
