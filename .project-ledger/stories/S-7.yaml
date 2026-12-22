@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-7
 title: 用 win-keys monitors 查詢螢幕與快捷鍵編號
-status: pending
+status: integrated
 description: 提供 CLI 與服務共用的顯示器排列規則。查詢不啟動服務、不要求先授權快捷鍵、不改變桌面。
 refs: []
 paths:
@@ -25,5 +25,6 @@ required_checks:
 required_gates: []
 risk: standard
 created_at: 2026-12-21T07:41:42.655Z
-updated_at: 2026-12-21T07:41:42.655Z
-data: {}
+updated_at: 2026-12-22T02:09:39.527Z
+data:
+  delivery: delivery-18f3716ab7b43eb8-1122-0

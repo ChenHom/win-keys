@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f371559fc1c920-348-0
+title: Implement S-7
+status: done
+description: ''
+refs:
+- S-7
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:08:08.817Z
+updated_at: 2026-12-22T02:09:39.527Z
+data:
+  base: 099ed5a203c4c0ca7e24a98e0522c9c385fd8fb6
+  branch: aep/S-7-attempt-18f371559fc1c920-348-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f371559fc1c920-348-0

@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3716a621dd838-efc-0
+title: Records updated
+status: recorded
+description: macOS 27.3 arm64、Rust 1.93.1。實機核對 monitors 的欄位與編號排序，模擬重排、拔除與十台顯示器，未實際拔線。
+refs:
+- attempt-18f371559fc1c920-348-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:09:37.977Z
+updated_at: 2026-12-22T02:09:37.977Z
+data:
+  recorded_at: 2026-12-22T02:09:37.977Z
+  revisions:
+    attempt-18f371559fc1c920-348-0: 63c5bda0c7772c1e5e3edd29ded0005b3c79d527861fae7342cd479364d8e4fd
+  transitions:
+  - after_revision: 63c5bda0c7772c1e5e3edd29ded0005b3c79d527861fae7342cd479364d8e4fd
+    before_revision: 2c9a72aee8cefe5a31d818dd32c195a8cf72375758e80ddba701c8ad1018351d
+    from: running
+    id: attempt-18f371559fc1c920-348-0
+    kind: attempt
+    to: review

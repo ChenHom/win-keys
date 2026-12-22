@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-7
 title: 用 win-keys monitors 查詢螢幕與快捷鍵編號
-status: accepted
+status: closed
 description: 提供 CLI 與服務共用的顯示器排列規則。查詢不啟動服務、不要求先授權快捷鍵、不改變桌面。
 refs:
 - RM-3
@@ -19,10 +19,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-21T07:41:42.655Z
-updated_at: 2026-12-21T07:42:05.756Z
+updated_at: 2026-12-22T02:09:39.936Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f3716ab7b43eb8-1122-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 663cb2c17f4d8f3b533e619cb629b3a694b8aaa4
+    integration_fingerprint: 445b2009c2bbf0ab6c5ee59de89483fe3325c1bff654c5757ce91290088ffdda
+    integration_head: 663cb2c17f4d8f3b533e619cb629b3a694b8aaa4
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-7
+    verification_evidence:
+    - check-18f3716a7b9a6178-f9e-0
+    verification_fingerprint: 445b2009c2bbf0ab6c5ee59de89483fe3325c1bff654c5757ce91290088ffdda
   specs:
   - baseline: null
     capability: monitors
