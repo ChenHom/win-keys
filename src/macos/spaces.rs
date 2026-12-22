@@ -126,10 +126,10 @@ impl Switcher {
                         break;
                     }
                     session.shortcuts.borrow_mut().selection.steps.pop_front();
+                    screens.will_switch(step);
                     for event in &events {
                         unsafe { CGEventPost(HID, event.raw()) };
                     }
-                    screens.posted(step);
                     self.sent = true;
                 }
             }

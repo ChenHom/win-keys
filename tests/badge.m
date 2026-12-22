@@ -31,6 +31,44 @@ static void checkPlacement(uint32_t display) {
     assert(fabs(CGRectGetMidY(actual) - CGRectGetMidY(target)) < 1);
 }
 
+// Drive main-thread completions deterministically without posting any keys.
+static void checkVisibility(uint32_t display) {
+    SpaceRow first = {0,2}, middle = {1,1}, last = {2,0};
+    assert(win_keys_badge(display, 1));
+    NSTimer *session = timer;
+    assert(!panel.visible);
+    presentRow(session, 0, display, first);
+    assert(panel.visible && shown.right == 2);
+    WinKeysBadge *original = panel;
+    win_keys_badge_will_switch(true);
+    assert(!panel.visible);
+    uint64_t old = refresh.revision;
+    presentRow(session, old, display, middle);
+    assert(!panel.visible);
+    win_keys_badge_will_switch(true);
+    presentRow(session, old, display, middle);
+    presentRow(session, refresh.revision, display, middle);
+    assert(!panel.visible && shown.right == 2);
+    presentRow(session, refresh.revision, display, last);
+    assert(!panel.visible);
+    presentRow(session, refresh.revision, display, last);
+    assert(panel == original && panel.visible && shown.left == 2);
+    // A boundary yields the same row and must restore visibility.
+    win_keys_badge_will_switch(true);
+    presentRow(session, refresh.revision, display, last);
+    presentRow(session, refresh.revision, display, last);
+    assert(panel.visible);
+    win_keys_badge_will_switch(false);
+    uint64_t pending = refresh.revision;
+    assert(win_keys_badge(0,0));
+    presentRow(session, pending, display, middle);
+    assert(!panel && !original.visible);
+    assert(win_keys_badge(display, 1));
+    presentRow(session, 0, display, last);
+    assert(!panel.visible);
+    assert(win_keys_badge(0,0));
+}
+
 int main(void) {
     @autoreleasepool {
         assert(win_keys_prepare_badge());
@@ -55,6 +93,9 @@ int main(void) {
             assert(NSEqualRects(initialFrame, panel.frame));
             assert([tiles isEqualToArray:panel.contentView.subviews]);
         }
+        endBadge();
+        if (NSScreen.screensHaveSeparateSpaces)
+            checkVisibility([first.deviceDescription[@"NSScreenNumber"] unsignedIntValue]);
         int n = 0;
         for (NSScreen *screen in NSScreen.screens) {
             uint32_t display = [screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue];
@@ -84,6 +125,10 @@ int main(void) {
                 NSScreen *s = NSScreen.screens[index];
                 uint32_t display = [s.deviceDescription[@"NSScreenNumber"] unsignedIntValue];
                 assert(win_keys_badge(display, index+1));
+                NSDate *limit = [NSDate dateWithTimeIntervalSinceNow:0.5];
+                while (!panel.visible && limit.timeIntervalSinceNow > 0)
+                    [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.01]];
+                assert(panel.visible);
                 [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.04]];
                 checkPlacement(display);
             }

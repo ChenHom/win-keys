@@ -9,10 +9,12 @@ typedef struct {
     uint64_t revision;
     SpaceRow target;
     double deadline;
+    bool matched;
 } RowRefresh;
 
-static inline void postedArrow(RowRefresh *r, SpaceRow shown, bool right, double now) {
+static inline void beginArrow(RowRefresh *r, SpaceRow shown, bool right, double now) {
     ++r->revision;
+    r->matched = false;
     if (now >= r->deadline) r->target = shown;
     if (right && r->target.right) {
         ++r->target.left;
@@ -27,8 +29,15 @@ static inline void postedArrow(RowRefresh *r, SpaceRow shown, bool right, double
 
 static inline bool acceptSnapshot(RowRefresh *r, uint64_t revision, SpaceRow row, double now) {
     if (revision != r->revision) return false;
-    if (now < r->deadline && (r->target.left || r->target.right) &&
-        (row.left != r->target.left || row.right != r->target.right)) return false;
+    if (now < r->deadline) {
+        // Without an initial layout there is no reliable target. Fall back
+        // to the actual observation at the deadline, never a guessed row.
+        bool match = (r->target.left || r->target.right) &&
+                     row.left == r->target.left && row.right == r->target.right;
+        bool stable = match && r->matched;
+        r->matched = match;
+        if (!stable) return false;
+    }
     r->deadline = 0;
     return true;
 }

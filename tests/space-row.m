@@ -4,30 +4,42 @@
 static void checkRefresh(void) {
     SpaceRow first = {0,2}, middle = {1,1}, last = {2,0};
     RowRefresh r = {0};
-    postedArrow(&r, first, true, 1);
+    beginArrow(&r, first, true, 1);
     uint64_t old = r.revision;
-    postedArrow(&r, first, true, 1.2);
+    beginArrow(&r, first, true, 1.2);
     assert(!acceptSnapshot(&r, old, last, 1.21));
     assert(!acceptSnapshot(&r, r.revision, first, 1.22));
     assert(!acceptSnapshot(&r, r.revision, middle, 1.23));
     assert(!acceptSnapshot(&r, r.revision, (SpaceRow){0,0}, 1.24));
-    assert(acceptSnapshot(&r, r.revision, last, 1.25));
+    assert(!acceptSnapshot(&r, r.revision, last, 1.25));
+    assert(acceptSnapshot(&r, r.revision, last, 1.29));
     // Boundary, then a rapid reversal.
-    postedArrow(&r, last, true, 2);
-    assert(acceptSnapshot(&r, r.revision, last, 2.01));
-    postedArrow(&r, last, false, 3);
-    postedArrow(&r, last, true, 3.1);
+    beginArrow(&r, last, true, 2);
+    assert(!acceptSnapshot(&r, r.revision, last, 2.01));
+    assert(acceptSnapshot(&r, r.revision, last, 2.05));
+    beginArrow(&r, last, false, 3);
+    beginArrow(&r, last, true, 3.1);
     assert(!acceptSnapshot(&r, r.revision, middle, 3.2));
-    assert(acceptSnapshot(&r, r.revision, last, 3.3));
+    assert(!acceptSnapshot(&r, r.revision, last, 3.3));
+    assert(acceptSnapshot(&r, r.revision, last, 3.34));
     // If macOS only accepts one step, converge to the actual position.
-    postedArrow(&r, last, false, 4);
-    postedArrow(&r, last, false, 4.1);
+    beginArrow(&r, last, false, 4);
+    beginArrow(&r, last, false, 4.1);
     assert(!acceptSnapshot(&r, r.revision, middle, 4.2));
     assert(acceptSnapshot(&r, r.revision, middle, 5.4));
     assert(acceptSnapshot(&r, r.revision, first, 5.5));
-    // An arrow before the initial lookup must not suppress the first valid row.
-    postedArrow(&r, (SpaceRow){0,0}, true, 6);
-    assert(acceptSnapshot(&r, r.revision, middle, 6.1));
+    // Early input without a baseline cannot safely identify a pre-switch row.
+    beginArrow(&r, (SpaceRow){0,0}, true, 6);
+    assert(!acceptSnapshot(&r, r.revision, middle, 6.1));
+    assert(acceptSnapshot(&r, r.revision, last, 7.3));
+    // A stale generation or a transient match cannot reshow the panel.
+    beginArrow(&r, first, true, 8);
+    assert(!acceptSnapshot(&r, r.revision, middle, 8.1));
+    beginArrow(&r, first, true, 8.11);
+    assert(!acceptSnapshot(&r, r.revision, last, 8.2));
+    assert(!acceptSnapshot(&r, r.revision, middle, 8.3));
+    assert(!acceptSnapshot(&r, r.revision, last, 8.4));
+    assert(acceptSnapshot(&r, r.revision, last, 8.5));
 }
 
 int main(int argc, char **argv) {

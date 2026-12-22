@@ -31,6 +31,7 @@ static NSTextField *label;
 
 static void endBadge(void) {
     refresh = (RowRefresh){0};
+    shown = (SpaceRow){0,0};
     [timer invalidate];
     timer = nil;
     [panel close];
@@ -140,11 +141,27 @@ static double uptime(void) {
     return clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1e9;
 }
 
-// Called on the main thread after the complete Control-arrow sequence.
-void win_keys_badge_posted(bool right) {
+// Hide the old content before macOS starts the transition. Never wait here.
+void win_keys_badge_will_switch(bool right) {
     if (!timer) return;
-    postedArrow(&refresh, shown, right, uptime());
+    if (panel.visible) [panel orderOut:nil];
+    beginArrow(&refresh, shown, right, uptime());
     timer.fireDate = [NSDate dateWithTimeIntervalSinceNow:0.016];
+}
+
+static void presentRow(NSTimer *tick, uint64_t revision, CGDirectDisplayID display, SpaceRow row) {
+    if (!tick || timer != tick) return;
+    if (!acceptSnapshot(&refresh, revision, row, uptime())) {
+        tick.fireDate = [NSDate dateWithTimeIntervalSinceNow:0.032];
+        return;
+    }
+    // An unchanged row still needs to be shown after a boundary or reversal.
+    if (panel.visible && shown.left == row.left && shown.right == row.right) return;
+    NSRect frame = badgeFrame(display);
+    if (NSIsEmptyRect(frame)) return;
+    drawRow(frame, row);
+    if (!panel.visible) [panel orderFrontRegardless];
+    if (!centered(frame)) drawRow(frame, row);
 }
 
 bool win_keys_badge(uint32_t display, uint32_t number) {
@@ -153,13 +170,9 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
         if (number) {
             for (NSScreen *screen in NSScreen.screens) {
                 if ([screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue] != display) continue;
-                NSRect frame = badgeFrame(display);
-                if (NSIsEmptyRect(frame)) break;
+                if (NSIsEmptyRect(badgeFrame(display))) break;
                 prepareWinKeysBadge(screen);
                 label.stringValue = @(number).stringValue;
-                drawRow(frame, (SpaceRow){0,0});
-                [panel orderFrontRegardless];
-                if (!centered(frame)) drawRow(frame, shown);
                 bool separate = NSScreen.screensHaveSeparateSpaces;
                 timer = [NSTimer scheduledTimerWithTimeInterval:0.12 repeats:YES block:^(NSTimer *tick) {
                     NSRect current = badgeFrame(display);
@@ -169,8 +182,12 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                         return;
                     }
                     // macOS can reposition an existing panel without a Space change.
-                    if (!centered(current)) drawRow(current, shown);
-                    if (!separate || reading) return;
+                    if (panel.visible && !centered(current)) drawRow(current, shown);
+                    if (!separate) {
+                        presentRow(tick, refresh.revision, display, (SpaceRow){0,0});
+                        return;
+                    }
+                    if (reading) return;
                     reading = true;
                     uint64_t revision = refresh.revision;
                     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
@@ -178,14 +195,7 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                             SpaceRow row = readRow(display);
                             dispatch_async(dispatch_get_main_queue(), ^{
                                 reading = false;
-                                if (timer != tick) return;
-                                if (!acceptSnapshot(&refresh, revision, row, uptime())) {
-                                    tick.fireDate = [NSDate dateWithTimeIntervalSinceNow:0.032];
-                                    return;
-                                }
-                                if (shown.left == row.left && shown.right == row.right) return;
-                                NSRect latest = badgeFrame(display);
-                                if (!NSIsEmptyRect(latest)) drawRow(latest, row);
+                                presentRow(tick, revision, display, row);
                             });
                         }
                     });
