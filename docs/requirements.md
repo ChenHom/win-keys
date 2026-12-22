@@ -24,7 +24,7 @@
 
 ## 後續候選快捷鍵（不影響 S-10）
 
-[S-15 獨立實驗](design/apple-menu-poc/README.md)先以 Option + A 測試直接展開左上角 Apple 選單。單按 Option 維持原行為。在 cmux 與 Edge 都應能用方向鍵導覽、Esc 關閉，且不依賴 Control + F2。正式鍵位待驗證。
+[S-15 獨立實驗](design/apple-menu-poc/README.md)先以 Option + A 測試直接展開左上角 Apple 選單。單按 Option 維持原行為。在 cmux 與 Edge 都應能用方向鍵導覽、Esc 關閉，且不依賴 Control + F2。上述操作已在 cmux 與 Edge 通過獨立 POC，正式服務尚未整合。
 
 ## 範圍與限制
 

@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f373234f815348-1193a-0
+title: Records updated
+status: recorded
+description: Andrew 確認三項操作通過，保留 S-10 後整合
+refs:
+- S-15
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:41:11.745Z
+updated_at: 2026-12-22T02:41:11.745Z
+data:
+  recorded_at: 2026-12-22T02:41:11.745Z
+  revisions:
+    S-15: d2abe11d893d70f97c21b0490eeb2de335c42bcfc39670a794c428630f76bcb0
+  transitions:
+  - after_revision: d2abe11d893d70f97c21b0490eeb2de335c42bcfc39670a794c428630f76bcb0
+    before_revision: e346aa2b3de2908632895cbbe49f3c0cd2091e76b0451b3a5c5a65d83b2a4fc1
+    from: draft
+    id: S-15
+    kind: story
+    to: draft
