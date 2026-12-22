@@ -4,6 +4,35 @@
 // Unknown layouts have no neighbors. Never infer a move from posted keys.
 typedef struct { NSUInteger left, right; } SpaceRow;
 
+// A target filters intermediate snapshots only. Never paint it as a result.
+typedef struct {
+    uint64_t revision;
+    SpaceRow target;
+    double deadline;
+} RowRefresh;
+
+static inline void postedArrow(RowRefresh *r, SpaceRow shown, bool right, double now) {
+    ++r->revision;
+    if (now >= r->deadline) r->target = shown;
+    if (right && r->target.right) {
+        ++r->target.left;
+        --r->target.right;
+    } else if (!right && r->target.left) {
+        --r->target.left;
+        ++r->target.right;
+    }
+    // Bound the wait for a missing step. This never blocks key delivery.
+    r->deadline = now + 1.2;
+}
+
+static inline bool acceptSnapshot(RowRefresh *r, uint64_t revision, SpaceRow row, double now) {
+    if (revision != r->revision) return false;
+    if (now < r->deadline && (r->target.left || r->target.right) &&
+        (row.left != r->target.left || row.right != r->target.right)) return false;
+    r->deadline = 0;
+    return true;
+}
+
 static NSNumber *spaceID(id space) {
     if (![space isKindOfClass:NSDictionary.class]) return nil;
     NSNumber *value = space[@"id64"];

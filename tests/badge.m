@@ -44,6 +44,17 @@ int main(void) {
             if (i < 4) assert(NSWidth(box.frame) == 168);
             else assert(NSWidth(box.frame) < 168);
         }
+        // A three-Space transition must not resize the window or replace its tiles.
+        drawRow(frame, (SpaceRow){0,2});
+        NSRect initialFrame = panel.frame;
+        NSArray *tiles = panel.contentView.subviews.copy;
+        for (NSUInteger i = 1; i <= 2; i++) {
+            SpaceRow next = {i,2-i};
+            drawRow(frame, next);
+            checkRow(frame, next);
+            assert(NSEqualRects(initialFrame, panel.frame));
+            assert([tiles isEqualToArray:panel.contentView.subviews]);
+        }
         int n = 0;
         for (NSScreen *screen in NSScreen.screens) {
             uint32_t display = [screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue];

@@ -25,10 +25,12 @@ static NSView *box;
 static NSTimer *timer;
 static bool reading;
 static SpaceRow shown;
+static RowRefresh refresh;
 static NSTextField *label;
 
 
 static void endBadge(void) {
+    refresh = (RowRefresh){0};
     [timer invalidate];
     timer = nil;
     [panel close];
@@ -91,9 +93,11 @@ static bool centered(NSRect frame) {
 // Keep the number centered even at the first and last Space.
 static void drawRow(NSRect frame, SpaceRow row) {
     shown = row;
-    for (NSView *view in panel.contentView.subviews.copy)
-        if (view != box) [view removeFromSuperview];
-    NSUInteger count = MAX(row.left, row.right);
+    // Reserve room for both endpoints where possible. Moving through the
+    // middle then only moves existing tiles, without resizing the window.
+    NSUInteger neighbors = row.left + row.right;
+    NSUInteger capacity = MAX(0, NSWidth(frame) - 32 - tileSize) / (2 * (tileSize + tileGap));
+    NSUInteger count = MAX(MAX(row.left, row.right), MIN(neighbors, capacity));
     CGFloat fullWidth = tileSize + 2 * count * (tileSize + tileGap);
     CGFloat scale = MIN(1, MIN(MAX(1, NSWidth(frame) - 32) / fullWidth,
                                MAX(1, NSHeight(frame) - 32) / tileSize));
@@ -101,25 +105,46 @@ static void drawRow(NSRect frame, SpaceRow row) {
     CGFloat pitch = (tileSize + tileGap) * scale;
     CGFloat boxX = count * pitch;
     CGFloat width = 2 * boxX + size;
-    [panel setFrame:NSMakeRect(NSMidX(frame) - width/2, NSMidY(frame) - size/2,
-                               width, size) display:NO];
+    NSRect bounds = NSMakeRect(NSMidX(frame) - width/2, NSMidY(frame) - size/2, width, size);
+    if (!NSEqualRects(panel.frame, bounds)) [panel setFrame:bounds display:NO];
     box.frame = NSMakeRect(boxX, 0, size, size);
     box.layer.cornerRadius = size/5;
     label.font = [NSFont monospacedDigitSystemFontOfSize:size * 0.625 weight:NSFontWeightSemibold];
     CGFloat height = label.intrinsicContentSize.height;
     label.frame = NSMakeRect(0, (size-height)/2, size, height);
+    while (panel.contentView.subviews.count > neighbors + 1)
+        [panel.contentView.subviews.lastObject removeFromSuperview];
+    NSUInteger index = 1; // subview zero is the numbered box
     for (NSInteger i = -(NSInteger)row.left; i <= (NSInteger)row.right; ++i) {
         if (!i) continue;
         NSRect rect = NSOffsetRect(box.frame, i * pitch, 0);
-        NSView *tile = [[NSView alloc] initWithFrame:rect];
-        tile.wantsLayer = YES;
+        NSView *tile;
+        if (index < panel.contentView.subviews.count) {
+            tile = panel.contentView.subviews[index];
+            tile.frame = rect;
+        } else {
+            tile = [[NSView alloc] initWithFrame:rect];
+            tile.wantsLayer = YES;
+            [panel.contentView addSubview:tile];
+        }
+        ++index;
         tile.layer.cornerRadius = size/5;
         tile.layer.borderWidth = MIN(2, size/5);
         tile.layer.borderColor = [NSColor colorWithWhite:1 alpha:0.9].CGColor;
         tile.layer.backgroundColor = [NSColor colorWithWhite:0.08 alpha:0.64].CGColor;
-        [panel.contentView addSubview:tile];
     }
     [panel displayIfNeeded];
+}
+
+static double uptime(void) {
+    return clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1e9;
+}
+
+// Called on the main thread after the complete Control-arrow sequence.
+void win_keys_badge_posted(bool right) {
+    if (!timer) return;
+    postedArrow(&refresh, shown, right, uptime());
+    timer.fireDate = [NSDate dateWithTimeIntervalSinceNow:0.016];
 }
 
 bool win_keys_badge(uint32_t display, uint32_t number) {
@@ -147,13 +172,18 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                     if (!centered(current)) drawRow(current, shown);
                     if (!separate || reading) return;
                     reading = true;
+                    uint64_t revision = refresh.revision;
                     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
                         @autoreleasepool {
                             SpaceRow row = readRow(display);
                             dispatch_async(dispatch_get_main_queue(), ^{
                                 reading = false;
-                                // A release or reselection invalidates this snapshot.
-                                if (timer != tick || (shown.left == row.left && shown.right == row.right)) return;
+                                if (timer != tick) return;
+                                if (!acceptSnapshot(&refresh, revision, row, uptime())) {
+                                    tick.fireDate = [NSDate dateWithTimeIntervalSinceNow:0.032];
+                                    return;
+                                }
+                                if (shown.left == row.left && shown.right == row.right) return;
                                 NSRect latest = badgeFrame(display);
                                 if (!NSIsEmptyRect(latest)) drawRow(latest, row);
                             });

@@ -84,6 +84,7 @@ pub fn list() -> Result<(), &'static str> {
 
 unsafe extern "C" {
     fn win_keys_prepare_badge() -> bool;
+    fn win_keys_badge_posted(right: bool);
     fn win_keys_layout_changed() -> bool;
     fn win_keys_badge(display: u32, number: u32) -> bool;
 }
@@ -106,6 +107,13 @@ impl Screens {
         Self {
             displays,
             shown: None,
+        }
+    }
+
+    pub fn posted(&self, step: super::selection::Step) {
+        // Previously queued steps can outlive their selection.
+        if self.shown == Some((step.index, step.press)) {
+            unsafe { win_keys_badge_posted(step.key == 124) };
         }
     }
 

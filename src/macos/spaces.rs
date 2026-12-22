@@ -129,6 +129,7 @@ impl Switcher {
                     for event in &events {
                         unsafe { CGEventPost(HID, event.raw()) };
                     }
+                    screens.posted(step);
                     self.sent = true;
                 }
             }

@@ -1,4 +1,4 @@
-// Run the native focus guard regression without a live event tap or TCC access.
+// Run native Space regressions without a live event tap or TCC access.
 use std::process::Command;
 
 #[test]
@@ -9,6 +9,11 @@ fn release_never_raises_a_sibling_on_the_switched_display() {
 #[test]
 fn original_display_space_identity_gates_restoration() {
     check("session-space");
+}
+
+#[test]
+fn space_indicator_rejects_stale_and_intermediate_rows() {
+    check("space-row");
 }
 
 fn check(name: &str) {
