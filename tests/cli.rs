@@ -156,3 +156,30 @@ fn invalid_skills_never_run_commands() {
         assert!(!out.stderr.is_empty() && out.stdout.is_empty());
     }
 }
+
+#[test]
+fn permission_guide_separates_formula_trust_from_system_consent() {
+    let out = cli(&["--skill", "accessibility"]);
+    assert!(out.status.success());
+    let guide = String::from_utf8(out.stdout).unwrap();
+    for marker in [
+        "untrusted tap",
+        "brew tap-info andrew0928/tools",
+        "brew trust --formula andrew0928/tools/win-keys",
+        "等待本人確認",
+        "System & App Protection Override",
+        "五項",
+        "特定 App",
+        "Cancel",
+        "等待本人決定",
+        "Agent 不代按",
+        "勿自行擴權",
+        "executable=",
+        "tap=active mode=shortcuts",
+        "快捷鍵待測",
+    ] {
+        assert!(guide.contains(marker), "missing {marker}");
+    }
+    assert!(!guide.contains("brew trust andrew0928/tools"));
+    assert!(!guide.contains("HOMEBREW_NO_REQUIRE_TAP_TRUST"));
+}

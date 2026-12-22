@@ -1,6 +1,6 @@
 # win-keys 操作指南
 
-首次安裝或快捷鍵失效時，Agent 請先執行 `win-keys --skill accessibility`。依使用者的語言帶他完成設定、驗證與試用。請自行讀取所需主題，不必要求使用者選指令。若對方只想查詢，直接回答並保留現有設定。
+首次安裝、Homebrew 回報 untrusted tap、出現 System & App Protection Override、升級後需重新授權或快捷鍵失效時，Agent 請先執行 `win-keys --skill accessibility`。依使用者的語言帶他完成設定、驗證與試用。請自行讀取所需主題，不必要求使用者選指令。若對方只想查詢，直接回答並保留現有設定。
 
 - `win-keys --skill accessibility`　首次授權、升級後修復、啟動、實測與下一步。
 - `win-keys --skill hotkeys`　查詢快捷鍵、觸發時機和原生按鍵衝突。

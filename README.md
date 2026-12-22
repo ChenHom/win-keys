@@ -59,7 +59,7 @@ Agent 會找出要授權的執行檔，引導你在「輔助使用」手動開�
 
 ### 1. 安裝正式版
 
-若 Homebrew 提示來源尚未受信任，確認來源後可執行 `brew trust --formula andrew0928/tools/win-keys`，只信任這個 Formula，再重試安裝。
+若 Homebrew 提示 `untrusted tap`，先透過 `brew tap-info andrew0928/tools` 確認來源，並檢視 [Formula](https://github.com/andrew0928/homebrew-tools/blob/main/Formula/win-keys.rb)。[Homebrew 載入 Formula 時可以你的權限執行程式碼](https://docs.brew.sh/Tap-Trust)。若你信任這個來源，可執行 `brew trust --formula andrew0928/tools/win-keys`，只信任這個 Formula，再重試安裝。
 
 ```sh
 brew install andrew0928/tools/win-keys
@@ -84,6 +84,8 @@ open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibil
 1. 在權限清單下方按 **＋**，若系統要求，請先驗證身分。
 2. 在選擇檔案的視窗按 **⌘⇧G**（Command + Shift + G），貼上剛才複製的完整路徑，按 Return。
 3. 選取 `win-keys`，按「打開」（Open），確認清單中 `win-keys` 旁的開關已開啟。
+
+**看到五個 OK 時，先確認授權範圍。** macOS 27.3 起可能顯示 System & App Protection Override。五項 OK 是對完整控制風險的逐項確認，無法單獨勾選快捷鍵需要的權限。完整控制可存取私人資料、監看按鍵並操作其他 App。若不確定請按 Cancel。若系統提供限制特定 App 的選項，可先限制再測試，部分功能可能無法使用。詳見 [Apple 說明](https://support.apple.com/en-us/149699)，或讓 Agent 讀取 `win-keys --skill accessibility` 陪你逐步確認。
 
 ### 3. 啟動服務並試按快捷鍵
 
