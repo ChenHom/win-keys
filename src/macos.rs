@@ -2,6 +2,7 @@
 pub mod monitors;
 mod selection;
 mod shortcuts;
+mod spaces;
 
 use self::shortcuts::{Sample, Shortcuts};
 use std::{
@@ -209,7 +210,10 @@ unsafe fn filter_shortcut(session: &Session, kind: u32, event: Ref, now: Sample)
         kind,
         flags: unsafe { CGEventGetFlags(event) },
         synthetic: field(SOURCE_PID) != 0
-            || matches!(field(USER_DATA), FINDER_TAG | LOCK_TAG | PROBE_TAG),
+            || matches!(
+                field(USER_DATA),
+                FINDER_TAG | LOCK_TAG | PROBE_TAG | spaces::TAG
+            ),
     };
     let timestamp = unsafe { CGEventGetTimestamp(event) };
     let decision = session.shortcuts.borrow_mut().filter(key, timestamp, now);
@@ -290,13 +294,19 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
     const RUN_HANDLED_SOURCE: i32 = 4;
     const POLL: Duration = Duration::from_millis(250);
     let mut screens = monitors::Screens::new(session);
+    let mut switcher = spaces::Switcher::default();
     let mut last_check = Instant::now();
     let mut last_sample = Instant::now();
     eprintln!("pid={} tap=active mode=shortcuts", std::process::id());
     loop {
         // Return after handling one source. A trigger is consumed on this
         // turn, after Quartz receives the callback's filtering decision.
-        let result = unsafe { CFRunLoopRunInMode(kCFRunLoopDefaultMode, POLL.as_secs_f64(), 1) };
+        let timeout = if switcher.active() {
+            0.01
+        } else {
+            POLL.as_secs_f64()
+        };
+        let result = unsafe { CFRunLoopRunInMode(kCFRunLoopDefaultMode, timeout, 1) };
         if session.state.get() == State::Disabled {
             return Err("session tap disabled, stopping. Check access and restart the service.");
         }
@@ -305,13 +315,14 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
         }
         // Other run-loop sources can keep firing even when no key events
         // arrive. Do not rely on a timeout alone to notice Secure Input.
-        if last_sample.elapsed() >= POLL {
+        if switcher.active() || last_sample.elapsed() >= POLL {
             session.shortcuts.borrow_mut().observe(Sample::now());
             last_sample = Instant::now();
         }
         screens.update(session);
         let pending = session.shortcuts.borrow().pending_action();
-        if pending.is_some() || last_check.elapsed() >= Duration::from_secs(2) {
+        let starting = !switcher.active() && !session.shortcuts.borrow().selection.steps.is_empty();
+        if starting || pending.is_some() || last_check.elapsed() >= Duration::from_secs(2) {
             if !unsafe { CGEventTapIsEnabled(tap.raw()) } || access() != (true, true) {
                 return Err(
                     "session tap or access lost. Check Accessibility and restart the service.",
@@ -319,6 +330,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
             }
             last_check = Instant::now();
         }
+        switcher.tick(session, &screens)?;
         dispatch(
             session,
             Sample::now,

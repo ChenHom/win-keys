@@ -7,13 +7,19 @@
 | ⌥E | 每按一次 E 新增一個獨立的 Finder 視窗。一直按住 ⌥，按放 E 兩次會開兩個視窗。 |
 | ⌥L | 要求 macOS 透過 ⌃⌘Q 鎖定目前工作階段。請先確認鍵盤配置與原生鎖定快捷鍵可用。 |
 
-左右 Option 都可以。長按字母只觸發一次。加入其他修飾鍵、Option 加數字或方向鍵及原生鎖定鍵維持系統行為。新視窗的位置與 Finder 的 ⌘N 相同，可在「Finder → 設定（⌘,）→ 一般 → [開啟新 Finder 視窗時顯示](https://support.apple.com/zh-tw/guide/mac-help/mchlp2803/27/mac/27)」選擇。
+以上兩組可用左右 Option。長按字母只觸發一次。加入其他修飾鍵及原生鎖定鍵維持系統行為。新視窗的位置與 Finder 的 ⌘N 相同，可在「Finder → 設定（⌘,）→ 一般 → [開啟新 Finder 視窗時顯示](https://support.apple.com/zh-tw/guide/mac-help/mchlp2803/27/mac/27)」選擇。
 
-## 開發版多螢幕操作
+## 開發版多螢幕操作（尚未發布）
 
 執行 `win-keys monitors` 查看快捷鍵編號 N、系統 Display ID、左上角座標與螢幕名稱。查詢不需要啟動服務或授權。以主螢幕左上角為原點，向右和向下為正。按水平起點從左到右編號，同起點由上到下。前九台可用數字鍵，其他顯示 `-`。重新排列或拔插後請重新查詢。快捷鍵使用 N，不使用 Display ID。
 
 在開發版服務按住左 Option + 主鍵盤數字 N，只有目標螢幕中央顯示大編號。放開任一鍵即隱藏。有效組合會占用該特殊字元，不補送。右 Option、無效編號和加按 Command、Control 或 Shift 的組合維持原行為。
+
+保持左 Option + N，按放 ← 或 → 就能切換該螢幕的 Space。可以連按，放開方向鍵後編號仍在。未選螢幕時，Option + ←／→ 保留逐字移動等原生行為。
+
+- 請先啟用 macOS 的「顯示器具有獨立的 Spaces」和 Mission Control 的 Control + ←／→。系統快捷鍵若已改綁，請先還原。
+- 第一次按方向鍵才暫移游標。放開左 Option 或數字立即隱藏編號，等已排入的切換完成後嘗試還原游標和原視窗焦點。最多排隊八步，超額按鍵不再新增切換。
+- 拖曳時跳過切換。若自行移動滑鼠或改變螢幕配置，取消餘下步驟，不搶回游標。原視窗已不在可見桌面時不會強行切回。
 
 ## 透過 Homebrew 安裝
 
@@ -162,7 +168,7 @@ Andrew Wu（[andrew0928](https://github.com/andrew0928)）。原創程式碼和�
 
 測試下一版時，請依[本機 Homebrew 驗證](docs/local-homebrew.md)試裝、啟動服務、測試快捷鍵、升級與清理。
 
-[操作規格](docs/requirements.md)與[實機驗收計畫](docs/poc.md)涵蓋前兩階段。多螢幕切換仍在[實驗階段](docs/design/space-poc/README.md)。另見[單檔服務測試](docs/design/service-probe/README.md)、[單一執行個體](docs/design/single-instance.md)與[發行流程](docs/release.md)。
+[操作規格](docs/requirements.md)與[實機驗收計畫](docs/poc.md)涵蓋前兩階段。多螢幕切換的技術驗證見[原始實驗](docs/design/space-poc/README.md)。另見[單檔服務測試](docs/design/service-probe/README.md)、[單一執行個體](docs/design/single-instance.md)與[發行流程](docs/release.md)。
 
 [ADR-1](.project-roadmap/decisions/ADR-1.md) 說明單檔發行與權限設計。[RM-1](.project-roadmap/plans/RM-1.md) 排定開發階段，[RM-2](.project-roadmap/plans/RM-2.md) 追蹤第一階段，[RM-3](.project-roadmap/plans/RM-3.md) 追蹤第二階段的螢幕編號提示與 Space 切換。正式 Formula 與服務設定由 `andrew0928/homebrew-tools` 統一維護。
 

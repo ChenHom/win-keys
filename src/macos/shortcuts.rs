@@ -1,4 +1,4 @@
-//! Main-loop state only. Never retain an event or queue a sequence of actions.
+//! Main-loop state only. Retain no raw input. Only Space steps can queue.
 use win_keys::hotkeys::{Action, Decision, Hotkeys, KeyEvent};
 
 unsafe extern "C" {

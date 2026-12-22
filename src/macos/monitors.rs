@@ -90,7 +90,7 @@ unsafe extern "C" {
 
 // Owned by the main loop. Never hold a RefCell borrow across AppKit calls.
 pub(super) struct Screens {
-    displays: Vec<Display>,
+    pub(super) displays: Vec<Display>,
     shown: Option<usize>,
 }
 

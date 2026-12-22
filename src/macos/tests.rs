@@ -429,3 +429,28 @@ fn interrupted_request_does_not_activate_finder_or_post_later() {
         .unwrap();
     }
 }
+
+#[test]
+fn monitor_gesture_through_quartz_filter_ignores_our_events_and_secure_input_cancels() {
+    let session = Session::new(State::Shortcuts);
+    session.shortcuts.borrow_mut().selection.count = 2;
+    let now = Sample::clock(false);
+    let filter = |code, kind, flags| {
+        let event = fixture(code, true, flags, now);
+        unsafe { filter_shortcut(&session, kind, event.raw(), now).is_null() }
+    };
+    assert!(!filter(58, FLAGS_CHANGED, OPTION | 0x20));
+    assert!(filter(19, DOWN, OPTION | 0x20));
+    assert!(!filter(124, DOWN, OPTION | COMMAND));
+    assert!(filter(123, DOWN, OPTION | (1 << 21) | (1 << 23)));
+    let synthetic = tagged_event(124, true, OPTION, spaces::TAG).unwrap();
+    assert!(!unsafe { filter_shortcut(&session, DOWN, synthetic.raw(), now) }.is_null());
+    let mut shortcuts = session.shortcuts.borrow_mut();
+    assert_eq!(shortcuts.selection.steps.len(), 1);
+    shortcuts.observe(Sample {
+        secure: true,
+        ..now
+    });
+    assert!(shortcuts.selection.steps.is_empty());
+    assert!(shortcuts.selection.selected.is_none());
+}

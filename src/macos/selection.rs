@@ -1,4 +1,5 @@
 //! Only physical presses that we claimed may consume repeats and releases.
+use std::collections::VecDeque;
 use win_keys::hotkeys::{KeyEvent, Kind};
 
 const DIGITS: [u16; 9] = [18, 19, 20, 21, 23, 22, 26, 28, 25];
@@ -8,10 +9,20 @@ const LEFT: u64 = 0x20;
 const RIGHT: u64 = 0x40;
 const EXTRA: u64 = (1 << 17) | (1 << 18) | (1 << 20) | RIGHT;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct Step {
+    pub index: usize,
+    pub press: u64,
+    pub key: u16,
+}
+
 #[derive(Default)]
 pub(super) struct Selection {
     pub count: usize,
     pub selected: Option<usize>,
+    pub steps: VecDeque<Step>,
+    pub press: u64,
+    pub cancelled: bool,
     left: bool,
     captured: u16,
 }
@@ -20,6 +31,7 @@ impl Selection {
     pub fn reset(&mut self) {
         *self = Self {
             count: self.count,
+            cancelled: true,
             ..Self::default()
         };
     }
@@ -27,6 +39,8 @@ impl Selection {
     pub fn invalidate(&mut self) {
         // Keep ownership of previously swallowed keys until their matching up.
         self.selected = None;
+        self.steps.clear();
+        self.cancelled = true;
         self.count = 0;
     }
 
@@ -41,8 +55,13 @@ impl Selection {
             }
             return false;
         }
-        let Some(index) = DIGITS.iter().position(|&code| code == key.keycode) else {
-            return false;
+        let index = match key.keycode {
+            123 => 9,
+            124 => 10,
+            code => match DIGITS.iter().position(|&k| k == code) {
+                Some(i) => i,
+                None => return false,
+            },
         };
         let bit = 1 << index;
         if self.captured & bit != 0 {
@@ -57,9 +76,25 @@ impl Selection {
         if key.kind != Kind::Down || !self.left || flags & (OPTION | EXTRA) != OPTION {
             return false;
         }
+        if index >= 9 {
+            let Some(index) = self.selected else {
+                return false;
+            };
+            // Bound the backlog when physical presses outpace the system animation.
+            if self.steps.len() < 8 {
+                self.steps.push_back(Step {
+                    index,
+                    press: self.press,
+                    key: key.keycode,
+                });
+            }
+            self.captured |= bit;
+            return true;
+        }
         if index >= self.count || self.selected.is_some() {
             return false;
         }
+        self.press = self.press.wrapping_add(1);
         self.selected = Some(index);
         self.captured |= bit;
         true
