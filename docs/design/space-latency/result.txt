@@ -1,0 +1,5 @@
+isolated: input=[0] posted=[220] lag=[220] restore=[1290] dropped=0
+burst: input=[0, 150, 300] posted=[220, 1330, 2440] lag=[220, 1180, 2140] restore=[3510] dropped=0
+reselect: input=[0, 300] posted=[220, 1760] lag=[220, 1460] restore=[1290, 2830] dropped=0
+reselect-immediate: input=[0, 300] posted=[220, 1510] lag=[220, 1210] restore=[1290, 2580] dropped=0
+saturation: input=[0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] posted=[220, 1330, 2440, 3550, 4660, 5770, 6880, 7990, 9100] lag=[220, 1230, 2240, 3250, 4260, 5270, 6280, 7290, 8300] restore=[10170] dropped=2
