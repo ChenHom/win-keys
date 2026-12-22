@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-11
 title: 改善指定螢幕首次與連續切換 Space 的回應延遲
-status: draft
+status: pending
 description: |-
   2026-12-22，macOS 27.3、雙螢幕、本機開發版 d11c846，使用臨時 launchd 服務。Andrew 回報功能正常。按住左 Option + N 接按方向鍵及連按時，有時幾乎無感，有時等到秒級，難以判斷按鍵是否已被接受。此為主觀回報，尚無逐次計時。此次不改變測試版本及 S-10 驗收條件。
   分開量測單次、快速連按及放鍵後再次切換。比較接收方向鍵、等待佇列、送出系統快捷鍵與畫面開始切換的時間，避免記錄一般輸入。檢查 src/macos/spaces.rs 的首次定位 180 ms、四個事件之間各 40 ms 和最後事件後的 990 ms 等待。排程可能造成累積等待，單次偶發延遲的原因待確認。
@@ -14,18 +14,24 @@ refs:
 - S-9
 - S-10
 paths:
-- src/macos
+- src
 - tests
+- docs
+- README.md
+- Cargo.toml
+- Cargo.lock
+- guides
 depends_on: []
 layer: null
 wave: null
 release: null
-change: null
+change: C-20
 changes: []
 owner: null
-required_checks: []
+required_checks:
+- rust-tests
 required_gates: []
 risk: standard
 created_at: 2026-12-22T02:28:03.036Z
-updated_at: 2026-12-22T05:23:32.897Z
+updated_at: 2026-12-22T05:37:06.166Z
 data: {}

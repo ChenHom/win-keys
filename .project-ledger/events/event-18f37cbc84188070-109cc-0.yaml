@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f37cbc84188070-109cc-0
+title: Records updated
+status: recorded
+description: 依 Andrew 確認的 S-11 行為與本機 POC 驗收
+refs:
+- C-20
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T05:37:05.362Z
+updated_at: 2026-12-22T05:37:05.362Z
+data:
+  recorded_at: 2026-12-22T05:37:05.362Z
+  revisions:
+    C-20: e9659d1e0232d2cb678623c6b3b69bae5b4084f3aec2d818227a6fe449261c04
+  transitions:
+  - after_revision: e9659d1e0232d2cb678623c6b3b69bae5b4084f3aec2d818227a6fe449261c04
+    before_revision: 329f1c99da082c34630059a91cbe7728c50f9b3405586cf06f7eabe261024fff
+    from: draft
+    id: C-20
+    kind: change
+    to: accepted

@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f37cbcb4024780-10a4c-0
+title: Records updated
+status: recorded
+description: 依 Andrew 確認開始正式整合
+refs:
+- S-11
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T05:37:06.166Z
+updated_at: 2026-12-22T05:37:06.166Z
+data:
+  recorded_at: 2026-12-22T05:37:06.166Z
+  revisions:
+    S-11: 496393d6aae941e7e0afa587f483960084ab8174283ae882680013804b8cf946
+  transitions:
+  - after_revision: 496393d6aae941e7e0afa587f483960084ab8174283ae882680013804b8cf946
+    before_revision: f9366660855d5da88ffa5d7e03c56b933d1d1a06d5a1734c5211c8abdd6cf478
+    from: cancelled
+    id: S-11
+    kind: story
+    to: pending

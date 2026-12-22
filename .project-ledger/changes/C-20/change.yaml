@@ -1,0 +1,33 @@
+schema_version: 1
+kind: change
+id: C-20
+title: 選定螢幕時定位，連按方向鍵直接送出原生切換
+status: accepted
+description: 依 Andrew 驗收的 S-11 原型，將保存和必要的游標定位提前至按下左 Option 加數字。移除方向鍵間固定等待，來源桌面改變時不還原。
+refs:
+- S-9
+- S-16
+- S-20
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T05:36:48.959Z
+updated_at: 2026-12-22T05:37:05.362Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: ab46f117a4aa5fa7f6401b0a32ac959206dbff722beef1a827f0665ec7d1a3e2
+    capability: monitor-selection
+    path: .project-ledger/changes/C-20/specs/monitor-selection/spec.md
+  - baseline: 59b55a206f4369aec822f438cee1ab5b362c99fcd26d0bd2e2458415e94330da
+    capability: target-spaces
+    path: .project-ledger/changes/C-20/specs/target-spaces/spec.md
