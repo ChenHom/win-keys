@@ -21,6 +21,7 @@ fn usage_describes_the_opt_in_probe() {
             "lock",
             "--probe",
             "F20",
+            "monitors",
             "doctor",
             "--version",
             "Only one run (including --probe) per user",
@@ -50,6 +51,7 @@ fn rejects_extra_arguments_without_starting_the_service() {
     for args in [
         &["run", "--other"][..],
         &["doctor", "--probe"],
+        &["monitors", "--probe"],
         &["--probe"],
     ] {
         let out = cli(args);

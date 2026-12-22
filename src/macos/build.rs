@@ -2,10 +2,16 @@
 use std::{env, path::PathBuf, process::Command};
 
 fn main() {
-    const SOURCE: &str = "src/macos/finder.m";
-    println!("cargo::rerun-if-changed={SOURCE}");
+    for name in ["finder", "monitors"] {
+        compile(name);
+    }
+}
+
+fn compile(name: &str) {
+    let source = format!("src/macos/{name}.m");
+    println!("cargo::rerun-if-changed={source}");
     println!("cargo::rerun-if-env-changed=MACOSX_DEPLOYMENT_TARGET");
-    let object = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("finder.o");
+    let object = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join(format!("{name}.o"));
     let arch = match env::var("CARGO_CFG_TARGET_ARCH").unwrap().as_str() {
         "aarch64" => "arm64",
         "x86_64" => "x86_64",
@@ -19,7 +25,7 @@ fn main() {
             "-Os",
             "-Wall",
             "-c",
-            SOURCE,
+            &source,
             "-o",
         ])
         .arg(&object)
@@ -28,7 +34,7 @@ fn main() {
             env::var("MACOSX_DEPLOYMENT_TARGET").unwrap_or_else(|_| "11.0".into()),
         )
         .status()
-        .expect("install Xcode Command Line Tools to compile the Finder bridge");
-    assert!(status.success(), "could not compile {SOURCE}");
+        .expect("install Xcode Command Line Tools to compile the AppKit bridge");
+    assert!(status.success(), "could not compile {source}");
     println!("cargo::rustc-link-arg-bin=win-keys={}", object.display());
 }

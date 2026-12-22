@@ -1,4 +1,5 @@
 //! The main run loop owns the tap. Only a decision crosses the callback boundary.
+pub mod monitors;
 mod shortcuts;
 
 use self::shortcuts::{Sample, Shortcuts};

@@ -11,6 +11,7 @@ Usage: win-keys <command>
 
   run           Option+E opens a new Finder window, Option+L locks the screen (foreground)
   run --probe   Test one tagged F20 down/up pair, then stay in pass-through mode
+  monitors      List shortcut numbers, display IDs, positions and names
   doctor        Check this process only, without testing the background service
   --help        Show this help
   --version     Show the version
@@ -25,6 +26,8 @@ fn main() -> ExitCode {
     } else if args == ["--version"] {
         println!("win-keys {}", env!("CARGO_PKG_VERSION"));
         Ok(())
+    } else if args == ["monitors"] {
+        macos::monitors::list()
     } else if args == ["doctor"] {
         check_access(true)
     } else if args == ["run"] || args == ["run", "--probe"] {
