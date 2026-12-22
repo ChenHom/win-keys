@@ -110,3 +110,9 @@ target/menu-test
 ```
 
 [Apple 選單 POC](design/apple-menu-poc/README.md) 曾在 cmux、Edge 通過。正式版實機驗收時再測 ⌥A 展開、方向鍵、Esc、單按 Option 與 ⌥I。只在方便時測 ⌥S，核對系統睡眠與喚醒後沒有再次觸發。
+
+### v0.3.0 發布紀錄
+
+2026-12-22 已發布 [GitHub Release](https://github.com/andrew0928/win-keys/releases/tag/v0.3.0) 與 [Homebrew Formula](https://github.com/andrew0928/homebrew-tools/blob/edca78d59a099284bffa5b45cd9fa045448488ba/Formula/win-keys.rb)。公開下載的 arm64 壓縮檔與本機封裝一致，SHA-256 為 `c594324e4c7e41d36a3c9802f10a20678e8b5881f4ad87f4e72b05584bf4cfea`。
+
+Homebrew 實測從 0.2.0 升級至 0.3.0，通過 `brew style`、`brew audit`、`brew test` 和簽章檢查。安裝後的執行檔與發布包內的檔案逐位元組相同。未啟動 Homebrew 服務，正式版快捷鍵實機驗收仍待進行。
