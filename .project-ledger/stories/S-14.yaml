@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-14
 title: Option + I 開啟系統設定
-status: pending
+status: integrated
 description: |
   按 Option + I 開啟 macOS 系統設定（System Settings），已開啟時帶到前景。沿用 E、L 的左右 Option 配對與額外修飾鍵放行規則，長按不重複，其他 App 不收到額外字元。
 refs: []
@@ -24,5 +24,6 @@ required_checks:
 required_gates: []
 risk: standard
 created_at: 2026-12-22T02:31:04.061Z
-updated_at: 2026-12-22T03:06:04.737Z
-data: {}
+updated_at: 2026-12-22T03:08:35.513Z
+data:
+  delivery: delivery-18f374a200626038-b29d-0

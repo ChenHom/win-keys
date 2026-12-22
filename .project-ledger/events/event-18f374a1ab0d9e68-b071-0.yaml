@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f374a1ab0d9e68-b071-0
+title: Records updated
+status: recorded
+description: 自動測試通過。用正式 AppKit 橋接程式獨立實測兩次，系統設定均在前景且 PID 相同。未修改設定。
+refs:
+- attempt-18f374932a89b7f8-a75b-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:08:33.959Z
+updated_at: 2026-12-22T03:08:33.959Z
+data:
+  recorded_at: 2026-12-22T03:08:33.959Z
+  revisions:
+    attempt-18f374932a89b7f8-a75b-0: abc6fa2f4183b806b0c4e5436f341e4afbd02dc7bcb8ad0be40fbae1d6b8622a
+  transitions:
+  - after_revision: abc6fa2f4183b806b0c4e5436f341e4afbd02dc7bcb8ad0be40fbae1d6b8622a
+    before_revision: 055e9256de82de58cfc1e8d7d3bd7ba39e3a357326a6f741212954aa92f5848d
+    from: running
+    id: attempt-18f374932a89b7f8-a75b-0
+    kind: attempt
+    to: review

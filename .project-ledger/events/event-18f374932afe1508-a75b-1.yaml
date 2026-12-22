@@ -1,0 +1,40 @@
+schema_version: 1
+kind: event
+id: event-18f374932afe1508-a75b-1
+title: Records updated
+status: recorded
+description: ''
+refs:
+- attempt-18f374932a89b7f8-a75b-0
+- S-14
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:07:31.681Z
+updated_at: 2026-12-22T03:07:31.681Z
+data:
+  recorded_at: 2026-12-22T03:07:31.681Z
+  revisions:
+    S-14: 55b341f04daa9d5fca657feaaaab7ed6e6775c1a19fc1e07a3b3e70208f940b2
+    attempt-18f374932a89b7f8-a75b-0: b68e76748e1e622e08a5c02ddfd4f232578fcfdd0fb0ba4cee21dda8019ffa96
+  transitions:
+  - after_revision: b68e76748e1e622e08a5c02ddfd4f232578fcfdd0fb0ba4cee21dda8019ffa96
+    before_revision: null
+    from: null
+    id: attempt-18f374932a89b7f8-a75b-0
+    kind: attempt
+    to: prepared
+  - after_revision: 55b341f04daa9d5fca657feaaaab7ed6e6775c1a19fc1e07a3b3e70208f940b2
+    before_revision: b5e571f6cec03b0d1ecac5a92a0f91fe2a199e9c773c6aa990184ef00be7f52d
+    from: pending
+    id: S-14
+    kind: story
+    to: in_progress

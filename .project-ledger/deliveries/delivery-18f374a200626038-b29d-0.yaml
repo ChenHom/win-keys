@@ -1,0 +1,36 @@
+schema_version: 1
+kind: delivery
+id: delivery-18f374a200626038-b29d-0
+title: Deliver S-14
+status: integrated
+description: ''
+refs:
+- S-14
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:08:35.390Z
+updated_at: 2026-12-22T03:08:35.513Z
+data:
+  attempt: attempt-18f374932a89b7f8-a75b-0
+  evidence:
+  - check-18f374a1c4ee6f88-b114-0
+  fingerprint: 1fca554c0b80d52c8df314bbb7937d3a5bc336b73249aecef1b3113e40569b6a
+  head: 40e5c529b12dc9cf377caa3b00b99c9251219e0f
+  integration_head: 40e5c529b12dc9cf377caa3b00b99c9251219e0f
+  integration_producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  operation: local_merge
+  producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  tree_verified: true

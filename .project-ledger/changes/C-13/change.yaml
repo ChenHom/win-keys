@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-13
 title: Option + I 開啟系統設定
-status: accepted
+status: closed
 description: 開啟系統設定，已開啟時帶到前景
 refs:
 - ADR-4
@@ -18,10 +18,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T03:06:03.218Z
-updated_at: 2026-12-22T03:06:04.431Z
+updated_at: 2026-12-22T03:08:35.912Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f374a200626038-b29d-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 40e5c529b12dc9cf377caa3b00b99c9251219e0f
+    integration_fingerprint: 1fca554c0b80d52c8df314bbb7937d3a5bc336b73249aecef1b3113e40569b6a
+    integration_head: 40e5c529b12dc9cf377caa3b00b99c9251219e0f
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-14
+    verification_evidence:
+    - check-18f374a1c4ee6f88-b114-0
+    verification_fingerprint: 1fca554c0b80d52c8df314bbb7937d3a5bc336b73249aecef1b3113e40569b6a
   specs:
   - baseline: null
     capability: system-settings
