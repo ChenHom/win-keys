@@ -22,6 +22,10 @@
 - P0 先測主鍵盤數字列。只有多螢幕組合限定左 Option，E、L 支援左右 Option。額外按住 Command、Control 或 Shift 時不匹配。按住 E 或 L 的自動重複不觸發第二次動作。詳見 [ADR-2](../.project-roadmap/decisions/ADR-2.md)。
 - 螢幕拔除或排列改變時隱藏編號並取消舊選擇，避免操作錯誤螢幕。切換到邊界時沿用系統行為。
 
+## 後續候選快捷鍵（不影響 S-10）
+
+[S-15 獨立實驗](design/apple-menu-poc/README.md)先以 Option + A 測試直接展開左上角 Apple 選單。單按 Option 維持原行為。在 cmux 與 Edge 都應能用方向鍵導覽、Esc 關閉，且不依賴 Control + F2。正式鍵位待驗證。
+
 ## 範圍與限制
 
 直接以 Rust 建立小型常駐 CLI，減少更新負擔、記憶體和高權限程式的攻擊面。固定動作，無網路、任意 shell 指令、外掛或自動更新。只保存辨識組合鍵需要的短期狀態，不記錄鍵盤內容。使用一般使用者權限，維持 SIP 開啟，優先採用公開 API。
