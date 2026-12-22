@@ -1,3 +1,4 @@
+#import "space_row.h"
 #import <AppKit/AppKit.h>
 #include <stdatomic.h>
 
@@ -19,6 +20,10 @@ bool win_keys_layout_changed(void) {
 @end
 
 static WinKeysBadge *panel;
+static NSView *box;
+static NSTimer *timer;
+static bool reading;
+static SpaceRow shown;
 static NSTextField *label;
 static void prepareWinKeysBadge(void) {
     [NSApplication.sharedApplication setActivationPolicy:NSApplicationActivationPolicyAccessory];
@@ -35,7 +40,8 @@ static void prepareWinKeysBadge(void) {
     panel.collectionBehavior=NSWindowCollectionBehaviorCanJoinAllSpaces |
         NSWindowCollectionBehaviorFullScreenAuxiliary | NSWindowCollectionBehaviorStationary |
         NSWindowCollectionBehaviorIgnoresCycle;
-    NSView *box=panel.contentView;
+    box=[[NSView alloc] initWithFrame:NSMakeRect(0,0,156,156)];
+    [panel.contentView addSubview:box];
     box.wantsLayer=YES;
     box.layer.backgroundColor=[NSColor colorWithWhite:0.08 alpha:0.82].CGColor;
     box.layer.cornerRadius=32;
@@ -60,16 +66,59 @@ bool win_keys_prepare_badge(void) {
     }
 }
 
+// Keep the number centered even at the first and last Space.
+static void drawRow(NSRect frame, SpaceRow row) {
+    shown = row;
+    for (NSView *view in panel.contentView.subviews.copy)
+        if (view != box) [view removeFromSuperview];
+    NSUInteger count = MAX(row.left, row.right);
+    CGFloat pitch = count ? MIN(70, MAX(0, frame.size.width/2 - 94)/count) : 0;
+    CGFloat half = 78 + pitch * count;
+    [panel setFrame:NSMakeRect(NSMidX(frame)-half, NSMidY(frame)-78, half*2, 156) display:NO];
+    [box setFrameOrigin:NSMakePoint(half-78, 0)];
+    CGFloat size = pitch * 0.78;
+    for (NSInteger i = -(NSInteger)row.left; i <= (NSInteger)row.right; ++i) {
+        if (!i) continue;
+        CGFloat x = half + i*pitch + (i > 0 ? 78 : -78) - pitch/2 * (i > 0 ? 1 : -1);
+        NSView *tile = [[NSView alloc] initWithFrame:NSMakeRect(x-size/2, 78-size/2, size, size)];
+        tile.wantsLayer = YES;
+        tile.layer.cornerRadius = size/5;
+        tile.layer.borderWidth = MIN(2, size/5);
+        tile.layer.borderColor = [NSColor colorWithWhite:1 alpha:0.9].CGColor;
+        tile.layer.backgroundColor = [NSColor colorWithWhite:0.08 alpha:0.64].CGColor;
+        [panel.contentView addSubview:tile];
+    }
+    [panel displayIfNeeded];
+}
+
 bool win_keys_badge(uint32_t display, uint32_t number) {
     @autoreleasepool {
+        [timer invalidate];
+        timer = nil;
         if (number) {
             for (NSScreen *screen in NSScreen.screens) {
                 if ([screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue] != display) continue;
                 NSRect frame = screen.frame;
-                [panel setFrameOrigin:NSMakePoint(NSMidX(frame)-78, NSMidY(frame)-78)];
                 label.stringValue = @(number).stringValue;
+                drawRow(frame, (SpaceRow){0,0});
                 [panel orderFrontRegardless];
-                [panel displayIfNeeded];
+                if (![NSScreen screensHaveSeparateSpaces]) return true;
+                timer = [NSTimer scheduledTimerWithTimeInterval:0.12 repeats:YES block:^(NSTimer *tick) {
+                    if (reading) return;
+                    reading = true;
+                    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+                        @autoreleasepool {
+                            SpaceRow row = readRow(display);
+                            dispatch_async(dispatch_get_main_queue(), ^{
+                                reading = false;
+                                // A release or reselection invalidates this snapshot.
+                                if (timer == tick && (shown.left != row.left || shown.right != row.right))
+                                    drawRow(frame, row);
+                            });
+                        }
+                    });
+                }];
+                [timer fire];
                 return true;
             }
         }

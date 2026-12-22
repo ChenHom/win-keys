@@ -1,4 +1,4 @@
-# S-16 精簡版 Mission Control 空間列（草稿）
+# S-16 精簡版 Mission Control 空間列
 
 按住左 Option + N，顯示該螢幕的 Control + ↑（Mission Control）空間列縮影。依原順序每個 Space 一格，包含目前所在格。用編號與空框表達位置，不開啟 Mission Control 或擷取視窗內容。例如第一台螢幕有三個 Space，左右各有一個時，顯示 `□ [1] □`，按 → 可往右切一格。[1] 固定在第一台螢幕中央，數字沿用 `win-keys monitors` 的快捷鍵編號。空框只描述該螢幕上的其他 Space。
 
@@ -25,3 +25,15 @@ Andrew 確認每個空框代表沿該方向還能切換一步。同一側最多�
 - [既有實驗](space-poc/README.md)透過 SkyLight 讀過清單和目前的 Space。正式版仍需評估相容性。[獨立 Spaces 設定](https://developer.apple.com/documentation/appkit/nsscreen/screenshaveseparatespaces)及[切換通知](https://developer.apple.com/documentation/appkit/nsworkspace/activespacedidchangenotification)本身不足以算出左右格數。優先做唯讀驗證，不改變原生切換方式。
 - 以 Control + ↑ 目視核對該螢幕的總格數、順序和目前位置，新增或刪除 Space 後再核對一次。比對左右邊界、僅一個 Space、全螢幕 App、不同螢幕各有不同數量、快速連按，以及從觸控板切換或在 Mission Control 重排後的結果。以實際可用方向鍵到達的順序為準。
 - 編號先顯示，查詢不得阻塞快捷鍵。資料無法確認時保留原編號，清掉舊框。切換目標、放鍵或拔插螢幕後，遲到的結果不得重新顯示。
+
+## v0.3.1 實作與驗證
+
+用動態載入的 SkyLight 做唯讀查詢，按住時每 120 ms 最多一個在途請求，放鍵或重選時丟棄舊回覆。兩台螢幕都已驗證讀取、格數、置中與隱藏。離線測試另涵蓋順序、全螢幕類型、缺值及重複項。實際切換、重排、全螢幕與跨機驗收仍待進行。
+
+```sh
+mkdir -p target
+clang -Wall -Werror -fobjc-arc -framework AppKit tests/space-row.m -o target/row
+target/row --live
+clang -Wall -Werror -fobjc-arc -framework AppKit -framework QuartzCore -framework CoreGraphics tests/badge.m -o target/badge-test
+target/badge-test
+```
