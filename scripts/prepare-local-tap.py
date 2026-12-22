@@ -13,7 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 TAP = "local/win-keys-s5"
-VERSION = "0.1.0"
+VERSION = re.search(r'^version = "([0-9]+[.][0-9]+[.][0-9]+)"$', (ROOT / "Cargo.toml").read_text(), re.M)[1]
 RC = VERSION + "-rc.1"
 ARCHIVE = f"win-keys-v{VERSION}-macos-arm64.tar.gz"
 

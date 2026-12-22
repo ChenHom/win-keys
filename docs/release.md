@@ -4,6 +4,10 @@
 
 首版的產品是 Apple Silicon Mac 上的單一執行檔。正式 Formula 和服務設定由 [andrew0928/homebrew-tools](https://github.com/andrew0928/homebrew-tools) 的 `Formula/win-keys.rb` 管理。準備安裝包可以離線進行。依 ADR-3 採用 MIT。核對 Formula 也標示 MIT，並安裝 LICENSE 及 Rust 版權聲明。後續正式發布須由維護者確認。
 
+## 快速發布與後續驗收
+
+依 [ADR-4](../.project-roadmap/decisions/ADR-4.md)，先完成版本與說明更新、建置、套件和 Homebrew 安裝升級檢查。取得發布授權後整合 main、建立標籤與 GitHub Release，更新正式 Formula，核對公開附件及安裝結果。完整多螢幕與快捷鍵回歸由 [S-17](../.project-ledger/stories/S-17.yaml) 另行追蹤，未測項目不阻擋發布。收到問題後可用下一個修訂版修正。
+
 ## 準備候選版
 
 1. 更新 `Cargo.toml` 的版本並用 `cargo generate-lockfile --offline` 同步 `Cargo.lock`，檢查差異。正式版使用三段數字，Git 標籤採 `vMAJOR.MINOR.PATCH`。
@@ -53,7 +57,7 @@ shasum -a 256 "$check_dir/win-keys"
 - 在外部 tap 更新首頁、正式下載網址、版本和封存檔雜湊。使用一般帳號，由 `service` 啟動 `opt_bin/"win-keys", "run"`，停用 `keep_alive`，標準錯誤寫到 `var/log/win-keys.log`。提交前執行 `brew style`，以整合後的 Formula 執行 `brew audit` 和 `brew test`。
 - 首次發行可在專案外用臨時 tap 和本機候選檔先測升級。用 `brew outdated --verbose win-keys` 確認版本順序。Homebrew 7.0.21 將 `0.1.0-dev` 排在 `0.1.0` 之後，`0.1.0-rc.1` 才能正常升至 `0.1.0`。不為測試上傳假的舊版本。第一次有兩個正式版本時再補跨正式版本升級證據。
 
-## 實機驗收
+## 實機驗收清單（可於發布後補測）
 
 依[第一階段驗收表](poc.md)使用尚未授權 Terminal 的一般帳號。先確認沒有既有安裝、服務、授權或使用者資料會受影響。只清理此次測試建立的資源。
 

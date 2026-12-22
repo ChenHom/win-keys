@@ -1,6 +1,6 @@
 # win-keys
 
-在 Apple Silicon Mac 上用熟悉的 Windows 按鍵開啟 Finder 或鎖定畫面。用 Option（⌥）代替 Windows 鍵。
+在 Apple Silicon Mac 上用熟悉的 Windows 按鍵開啟 Finder、鎖定畫面，或指定螢幕切換 Space。用 Option（⌥）代替 Windows 鍵。
 
 | 快捷鍵 | 行為 |
 | --- | --- |
@@ -9,11 +9,11 @@
 
 以上兩組可用左右 Option。長按字母只觸發一次。加入其他修飾鍵及原生鎖定鍵維持系統行為。新視窗的位置與 Finder 的 ⌘N 相同，可在「Finder → 設定（⌘,）→ 一般 → [開啟新 Finder 視窗時顯示](https://support.apple.com/zh-tw/guide/mac-help/mchlp2803/27/mac/27)」選擇。
 
-## 開發版多螢幕操作（尚未發布）
+## 多螢幕切換 Space（v0.2.0 起）
 
 執行 `win-keys monitors` 查看快捷鍵編號 N、系統 Display ID、左上角座標與螢幕名稱。查詢不需要啟動服務或授權。以主螢幕左上角為原點，向右和向下為正。按水平起點從左到右編號，同起點由上到下。前九台可用數字鍵，其他顯示 `-`。重新排列或拔插後請重新查詢。快捷鍵使用 N，不使用 Display ID。
 
-在開發版服務按住左 Option + 主鍵盤數字 N，只有目標螢幕中央顯示大編號。放開任一鍵即隱藏。有效組合會占用該特殊字元，不補送。右 Option、無效編號和加按 Command、Control 或 Shift 的組合維持原行為。
+啟動服務後，按住左 Option + 主鍵盤數字 N，只有目標螢幕中央顯示大編號。放開任一鍵即隱藏。有效組合會占用該特殊字元，不補送。右 Option、無效編號和加按 Command、Control 或 Shift 的組合維持原行為。
 
 保持左 Option + N，按放 ← 或 → 就能切換該螢幕的 Space。可以連按，放開方向鍵後編號仍在。未選螢幕時，Option + ←／→ 保留逐字移動等原生行為。
 
@@ -21,11 +21,15 @@
 - 第一次按方向鍵才暫移游標。放開左 Option 或數字立即隱藏編號，等已排入的切換完成後嘗試還原游標和原視窗焦點。最多排隊八步，超額按鍵不再新增切換。
 - 拖曳時跳過切換。若自行移動滑鼠或改變螢幕配置，取消餘下步驟，不搶回游標。原視窗已不在可見桌面時不會強行切回。
 
+目前連按方向鍵有時會等到秒級才看到切換，請等動畫結束再確認結果。若遇到問題，歡迎[回報](https://github.com/andrew0928/win-keys/issues)，附上版本、macOS 版本、螢幕數量與操作步驟即可。
+
 ## 透過 Homebrew 安裝
 
 適用於已安裝 [Homebrew](https://brew.sh/) 的 Apple Silicon Mac。正式版由 [andrew0928/tools](https://github.com/andrew0928/homebrew-tools) 提供，內含一個 ad hoc 簽章的 arm64 執行檔與版權聲明。無需安裝 Rust。以下指令都用一般帳號執行，不加 `sudo`。
 
 ### 1. 安裝正式版
+
+若 Homebrew 提示來源尚未受信任，確認來源後可執行 `brew trust --formula andrew0928/tools/win-keys`，只信任這個 Formula，再重試安裝。
 
 ```sh
 brew install andrew0928/tools/win-keys
@@ -33,7 +37,7 @@ win-keys --version
 realpath "$(brew --prefix win-keys)/bin/win-keys"
 ```
 
-複製最後一行輸出的完整路徑，下一步會用到。以 [v0.1.0](https://github.com/andrew0928/win-keys/releases/tag/v0.1.0) 為例，路徑是 `/opt/homebrew/Cellar/win-keys/0.1.0/bin/win-keys`。請以自己電腦上 `realpath` 的結果為準。
+複製最後一行輸出的完整路徑，下一步會用到。以 [v0.2.0](https://github.com/andrew0928/win-keys/releases/tag/v0.2.0) 為例，路徑是 `/opt/homebrew/Cellar/win-keys/0.2.0/bin/win-keys`。請以自己電腦上 `realpath` 的結果為準。
 
 ### 2. 設定 win-keys 的輔助使用權限
 
@@ -59,7 +63,7 @@ open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibil
 brew services run win-keys
 ```
 
-等幾秒後按 **⌥E**，應該會開啟一個新的 Finder 視窗。**⌥L 會真的鎖定畫面**，請在方便解鎖時再測。
+等幾秒後按 **⌥E**，應該會開啟一個新的 Finder 視窗。按住左 **⌥ + 1** 可確認第一台螢幕的編號。**⌥L 會真的鎖定畫面**，請在方便解鎖時再測。
 
 ## 升級
 
@@ -156,7 +160,7 @@ target/release/win-keys doctor
 
 ## 重跑開發實驗
 
-[螢幕編號預覽](docs/design/monitor-poc/README.md)可獨立測試左 Option + 數字的中央提示。這項第二階段實驗尚未包含在正式版。
+[螢幕編號預覽](docs/design/monitor-poc/README.md)可獨立測試左 Option + 數字的中央提示。日常使用請直接執行正式版服務，不必安裝實驗 App。
 
 [兩個原始 POC 的操作與畫面](docs/design/replay/README.md)保留了指定螢幕切換 Space 的實驗與前景按鍵計數視窗。先停止正在執行的 win-keys。從完整 Git 副本執行 `./docs/design/replay/poc keys` 開啟計數視窗，或執行 `./docs/design/replay/poc spaces` 檢查切換實驗的權限。
 
