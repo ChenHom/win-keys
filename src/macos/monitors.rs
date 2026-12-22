@@ -82,6 +82,57 @@ pub fn list() -> Result<(), &'static str> {
     Ok(())
 }
 
+unsafe extern "C" {
+    fn win_keys_prepare_badge() -> bool;
+    fn win_keys_layout_changed() -> bool;
+    fn win_keys_badge(display: u32, number: u32) -> bool;
+}
+
+// Owned by the main loop. Never hold a RefCell borrow across AppKit calls.
+pub(super) struct Screens {
+    displays: Vec<Display>,
+    shown: Option<usize>,
+}
+
+impl Screens {
+    pub fn new(session: &super::Session) -> Self {
+        let displays = if unsafe { win_keys_prepare_badge() } {
+            snapshot()
+        } else {
+            eprintln!("monitor shortcuts unavailable");
+            Vec::new()
+        };
+        session.shortcuts.borrow_mut().selection.count = displays.len();
+        Self {
+            displays,
+            shown: None,
+        }
+    }
+
+    pub fn update(&mut self, session: &super::Session) {
+        if unsafe { win_keys_layout_changed() } {
+            session.shortcuts.borrow_mut().selection.invalidate();
+            unsafe { win_keys_badge(0, 0) };
+            self.shown = None;
+            self.displays = snapshot();
+            session.shortcuts.borrow_mut().selection.count = self.displays.len();
+        }
+        let selected = session.shortcuts.borrow().selection.selected;
+        if selected == self.shown {
+            return;
+        }
+        if let Some(index) = selected {
+            if !unsafe { win_keys_badge(self.displays[index].id, index as u32 + 1) } {
+                session.shortcuts.borrow_mut().selection.invalidate();
+                self.shown = None;
+                return;
+            }
+        } else {
+            unsafe { win_keys_badge(0, 0) };
+        }
+        self.shown = selected;
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;

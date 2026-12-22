@@ -1,5 +1,6 @@
 //! The main run loop owns the tap. Only a decision crosses the callback boundary.
 pub mod monitors;
+mod selection;
 mod shortcuts;
 
 use self::shortcuts::{Sample, Shortcuts};
@@ -288,6 +289,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
     const RUN_TIMED_OUT: i32 = 3;
     const RUN_HANDLED_SOURCE: i32 = 4;
     const POLL: Duration = Duration::from_millis(250);
+    let mut screens = monitors::Screens::new(session);
     let mut last_check = Instant::now();
     let mut last_sample = Instant::now();
     eprintln!("pid={} tap=active mode=shortcuts", std::process::id());
@@ -307,6 +309,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
             session.shortcuts.borrow_mut().observe(Sample::now());
             last_sample = Instant::now();
         }
+        screens.update(session);
         let pending = session.shortcuts.borrow().pending_action();
         if pending.is_some() || last_check.elapsed() >= Duration::from_secs(2) {
             if !unsafe { CGEventTapIsEnabled(tap.raw()) } || access() != (true, true) {

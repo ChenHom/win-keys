@@ -2,7 +2,7 @@
 use std::{env, path::PathBuf, process::Command};
 
 fn main() {
-    for name in ["finder", "monitors"] {
+    for name in ["finder", "monitors", "badge"] {
         compile(name);
     }
 }

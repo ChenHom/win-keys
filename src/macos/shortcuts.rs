@@ -37,6 +37,7 @@ const MAX_AGE_NS: u64 = 250_000_000;
 const SLEEP_TOLERANCE_NS: u64 = 10_000_000;
 
 pub(super) struct Shortcuts {
+    pub selection: super::selection::Selection,
     keys: Hotkeys,
     pending: Option<(Action, u64)>,
     since: u64,
@@ -46,6 +47,7 @@ pub(super) struct Shortcuts {
 impl Shortcuts {
     pub fn new(now: Sample) -> Self {
         Self {
+            selection: Default::default(),
             keys: Hotkeys::default(),
             pending: None,
             since: now.uptime,
@@ -55,6 +57,7 @@ impl Shortcuts {
 
     pub fn reset(&mut self, now: Sample) {
         self.keys.reset();
+        self.selection.reset();
         self.pending = None;
         self.since = now.uptime;
         self.slept = now.slept;
@@ -81,6 +84,9 @@ impl Shortcuts {
         if !fresh(timestamp, now) {
             self.reset(now);
             return Decision::Pass;
+        }
+        if self.selection.filter(key) {
+            return Decision::Suppress;
         }
         let decision = self.keys.handle(key);
         if let Decision::Trigger(action) = decision {

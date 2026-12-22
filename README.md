@@ -13,6 +13,8 @@
 
 執行 `win-keys monitors` 查看快捷鍵編號 N、系統 Display ID、左上角座標與螢幕名稱。查詢不需要啟動服務或授權。以主螢幕左上角為原點，向右和向下為正。按水平起點從左到右編號，同起點由上到下。前九台可用數字鍵，其他顯示 `-`。重新排列或拔插後請重新查詢。快捷鍵使用 N，不使用 Display ID。
 
+在開發版服務按住左 Option + 主鍵盤數字 N，只有目標螢幕中央顯示大編號。放開任一鍵即隱藏。有效組合會占用該特殊字元，不補送。右 Option、無效編號和加按 Command、Control 或 Shift 的組合維持原行為。
+
 ## 透過 Homebrew 安裝
 
 適用於已安裝 [Homebrew](https://brew.sh/) 的 Apple Silicon Mac。正式版由 [andrew0928/tools](https://github.com/andrew0928/homebrew-tools) 提供，內含一個 ad hoc 簽章的 arm64 執行檔與版權聲明。無需安裝 Rust。以下指令都用一般帳號執行，不加 `sudo`。
