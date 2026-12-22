@@ -1,0 +1,29 @@
+schema_version: 1
+kind: change
+id: C-22
+title: 將空間列固定於指定螢幕並放大三倍
+status: accepted
+description: 修正第二台的空間列顯示在第一台的現象，保留按鍵與 Space 切換行為。
+refs:
+- S-11
+- S-21
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T07:41:08.356Z
+updated_at: 2026-12-22T07:41:08.675Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: display-badge
+    path: .project-ledger/changes/C-22/specs/display-badge/spec.md

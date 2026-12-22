@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f383818c210d20-3e15-0
+title: Records updated
+status: recorded
+description: 依 Andrew 錄影回報與放大三倍要求
+refs:
+- C-22
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T07:41:08.675Z
+updated_at: 2026-12-22T07:41:08.675Z
+data:
+  recorded_at: 2026-12-22T07:41:08.675Z
+  revisions:
+    C-22: e155553c82a1eb5e8ac6be18dc4a0dbe825dfa4de42efa66871c602dfc737628
+  transitions:
+  - after_revision: e155553c82a1eb5e8ac6be18dc4a0dbe825dfa4de42efa66871c602dfc737628
+    before_revision: 9b9083810468c9cdd436b3043972183d1411b48e0aaf700a1d24ea4f85be353b
+    from: draft
+    id: C-22
+    kind: change
+    to: accepted
