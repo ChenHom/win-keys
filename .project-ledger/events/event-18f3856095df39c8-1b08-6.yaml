@@ -1,0 +1,48 @@
+schema_version: 1
+kind: event
+id: event-18f3856095df39c8-1b08-6
+title: Records updated
+status: recorded
+description: ''
+refs:
+- delivery-18f385608d04c6d8-1b08-0
+- S-26
+- attempt-18f3853ecb395e68-17671-0
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T08:15:26.128Z
+updated_at: 2026-12-22T08:15:26.128Z
+data:
+  recorded_at: 2026-12-22T08:15:26.128Z
+  revisions:
+    S-26: 42a886ea4684a4f5862aa4c89ff6ea59e17bdd3ba7c8f8140adfef66fb6b83d9
+    attempt-18f3853ecb395e68-17671-0: 2426e56ad6e8c98c0497a2d0708277a37c30615dded649100fab97277b32ec3d
+    delivery-18f385608d04c6d8-1b08-0: 2455b1cc3b4339fda28952b1561b35cc56eaa67d66f6041a32d01ba58e6921b1
+  transitions:
+  - after_revision: 2455b1cc3b4339fda28952b1561b35cc56eaa67d66f6041a32d01ba58e6921b1
+    before_revision: a6dda33bb761395b7950368579a3ba33595c15dd80b16763effc52b93ccd0cfa
+    from: prepared
+    id: delivery-18f385608d04c6d8-1b08-0
+    kind: delivery
+    to: integrated
+  - after_revision: 42a886ea4684a4f5862aa4c89ff6ea59e17bdd3ba7c8f8140adfef66fb6b83d9
+    before_revision: 8fadab40a817f0e3ae2e8ac7afd9e1ab3f032e675c916027849ff87c7688dea5
+    from: in_progress
+    id: S-26
+    kind: story
+    to: integrated
+  - after_revision: 2426e56ad6e8c98c0497a2d0708277a37c30615dded649100fab97277b32ec3d
+    before_revision: 485ff14d67aed7942074e2a85d26d513257b25e8ab567efb7834ff3ca34f4171
+    from: review
+    id: attempt-18f3853ecb395e68-17671-0
+    kind: attempt
+    to: done

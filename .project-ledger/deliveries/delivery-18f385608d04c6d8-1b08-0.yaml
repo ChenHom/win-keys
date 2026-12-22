@@ -1,0 +1,36 @@
+schema_version: 1
+kind: delivery
+id: delivery-18f385608d04c6d8-1b08-0
+title: Deliver S-26
+status: integrated
+description: ''
+refs:
+- S-26
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T08:15:25.980Z
+updated_at: 2026-12-22T08:15:26.128Z
+data:
+  attempt: attempt-18f3853ecb395e68-17671-0
+  evidence:
+  - check-18f3855ca352cd30-16f0-0
+  fingerprint: fa1ff2b96abd6a415592cdd645ad31836d6a8569edc20171da66e53509560c9e
+  head: bb104636ed44b1f2acf7463394d2286d2526ac04
+  integration_head: bb104636ed44b1f2acf7463394d2286d2526ac04
+  integration_producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  operation: local_merge
+  producer:
+    binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+    cli_version: 5.0.4
+  tree_verified: true
