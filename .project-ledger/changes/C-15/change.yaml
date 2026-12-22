@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-15
 title: 讓 Option + E 在目前 Space 開啟新的 Finder 視窗
-status: accepted
+status: closed
 description: 服務 MUST 避免先啟用其他桌面的 Finder，僅向系統 Finder 發出新增視窗命令。
 refs:
 - ADR-4
@@ -18,10 +18,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T03:43:08.653Z
-updated_at: 2026-12-22T03:43:08.833Z
+updated_at: 2026-12-22T03:44:19.685Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f376952154dfd8-6a96-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 808c1df4829a7bdf7321f81ba0e2cb8c26725c49
+    integration_fingerprint: edb23f2b1d28d4f927055d5b3ccc5bd15c1560156a54a173e52260333d783d5f
+    integration_head: 808c1df4829a7bdf7321f81ba0e2cb8c26725c49
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-12
+    verification_evidence:
+    - check-18f37694e3ae5f88-6914-0
+    verification_fingerprint: edb23f2b1d28d4f927055d5b3ccc5bd15c1560156a54a173e52260333d783d5f
   specs:
   - baseline: null
     capability: finder-space

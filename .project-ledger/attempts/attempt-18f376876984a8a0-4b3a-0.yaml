@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f376876984a8a0-4b3a-0
+title: Implement S-12
+status: done
+description: ''
+refs:
+- S-12
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:43:20.214Z
+updated_at: 2026-12-22T03:44:19.266Z
+data:
+  base: 39ffb5f4666e945ef6496e5e74dc56eb8ed38635
+  branch: aep/S-12-attempt-18f376876984a8a0-4b3a-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f376876984a8a0-4b3a-0
