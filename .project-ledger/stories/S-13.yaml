@@ -1,0 +1,27 @@
+schema_version: 1
+kind: story
+id: S-13
+title: Option + S 讓 Mac 進入睡眠
+status: draft
+description: |
+  按 Option + S 讓整台 Mac 進入睡眠。驗收須區分系統睡眠、只關閉顯示器與鎖定畫面。沿用 E、L 的左右 Option 配對與額外修飾鍵放行規則，每次實體按下只觸發一次，喚醒後不重播。另行安排使用者方便時實測。
+refs: []
+paths:
+- src
+- tests
+- README.md
+- docs/requirements.md
+depends_on:
+- S-10
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:31:04.061Z
+updated_at: 2026-12-22T02:31:04.061Z
+data: {}

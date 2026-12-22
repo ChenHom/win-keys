@@ -1,0 +1,25 @@
+schema_version: 1
+kind: story
+id: S-15
+title: 評估以單鍵直接展開 Apple 選單
+status: draft
+description: |
+  探索類似 Windows 單按 Win 鍵的操作。目標是直接展開左上角 Apple 選單，能用方向鍵操作及 Esc 關閉。實際綁定尚未定案。
+  候選為單獨按下並放開左 Option。只在放開時判斷，期間若搭配任何其他鍵、修飾鍵或滑鼠操作就取消，包含原生快捷鍵及螢幕選擇。確認不誤觸、不延遲原組合、不移動游標。優先評估沿用 Accessibility，若無法辨識目標則不送出可能誤操作的按鍵。另測多螢幕與全螢幕隱藏選單列。
+refs: []
+paths:
+- docs/design
+depends_on:
+- S-10
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:31:04.061Z
+updated_at: 2026-12-22T02:31:04.061Z
+data: {}
