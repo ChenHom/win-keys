@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-14
 title: 以 Option + A 直接展開 Apple 選單
-status: accepted
+status: closed
 description: 直接展開前景 App 的 Apple 選單，保留方向鍵與 Esc，不移動游標，不送 Control + F2 或 Return。目標不明時跳過
 refs:
 - ADR-4
@@ -18,10 +18,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-22T03:06:03.218Z
-updated_at: 2026-12-22T03:06:05.158Z
+updated_at: 2026-12-22T03:10:36.208Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f374be00fe1278-c495-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 00e279cebaf143992f5fd35fb59a9e8c074d368d
+    integration_fingerprint: ce14fda1adba932b75d62c5c1ae141c0324a08174df30ee50bea357e5fec7226
+    integration_head: 00e279cebaf143992f5fd35fb59a9e8c074d368d
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-15
+    verification_evidence:
+    - check-18f374bd2244cc98-c2a2-0
+    verification_fingerprint: ce14fda1adba932b75d62c5c1ae141c0324a08174df30ee50bea357e5fec7226
   specs:
   - baseline: null
     capability: apple-menu

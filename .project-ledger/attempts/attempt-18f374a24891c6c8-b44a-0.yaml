@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f374a24891c6c8-b44a-0
+title: Implement S-15
+status: done
+description: ''
+refs:
+- S-15
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T03:08:36.602Z
+updated_at: 2026-12-22T03:10:35.790Z
+data:
+  base: f044d8ddf6e5a41c8d084877afd2c37b45d12781
+  branch: aep/S-15-attempt-18f374a24891c6c8-b44a-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f374a24891c6c8-b44a-0
