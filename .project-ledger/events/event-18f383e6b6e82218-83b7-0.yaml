@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f383e6b6e82218-83b7-0
+title: Records updated
+status: recorded
+description: 依 Andrew 要求將面板生命週期限制在單次操作
+refs:
+- C-23
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T07:48:23.185Z
+updated_at: 2026-12-22T07:48:23.185Z
+data:
+  recorded_at: 2026-12-22T07:48:23.185Z
+  revisions:
+    C-23: 79608c35fa73021f539bb6bc117ae9fa6c4bcf38065f2f7dcd443b9439144052
+  transitions:
+  - after_revision: 79608c35fa73021f539bb6bc117ae9fa6c4bcf38065f2f7dcd443b9439144052
+    before_revision: 4c0d201a0b0bc987a49615aeb9d767254c14214437ba0f316e44f0aa32dc3fb8
+    from: pending
+    id: C-23
+    kind: change
+    to: accepted

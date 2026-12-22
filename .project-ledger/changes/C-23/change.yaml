@@ -1,0 +1,28 @@
+schema_version: 1
+kind: change
+id: C-23
+title: 每次選擇螢幕建立獨立提示面板
+status: accepted
+description: 依 Andrew 要求不跨按鍵操作保留 NSPanel，量測建立與關閉的成本。
+refs:
+- S-23
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T07:48:22.871Z
+updated_at: 2026-12-22T07:48:23.185Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: null
+    capability: badge-lifetime
+    path: .project-ledger/changes/C-23/specs/badge-lifetime/spec.md
