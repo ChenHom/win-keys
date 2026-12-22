@@ -1,0 +1,63 @@
+// Inject an on-screen window list and Accessibility frame. No real focus changes.
+#import <AppKit/AppKit.h>
+#import <ApplicationServices/ApplicationServices.h>
+#include <assert.h>
+
+static CGRect visible, focused;
+static bool readable;
+static CFArrayRef windowInfo(CGWindowListOption options, CGWindowID wid) {
+    return CFBridgingRetain(@[@{@"kCGWindowIsOnscreen": @YES, @"kCGWindowNumber": @42,
+        @"kCGWindowOwnerPID": @(getpid()), @"kCGWindowLayer": @0,
+        @"kCGWindowBounds": CFBridgingRelease(CGRectCreateDictionaryRepresentation(visible))}]);
+}
+
+static AXError getAttribute(AXUIElementRef element, CFStringRef key, CFTypeRef *value) {
+    if (!readable) return kAXErrorCannotComplete;
+    if (CFEqual(key, kAXPositionAttribute))
+        *value = AXValueCreate(kAXValueCGPointType, &focused.origin);
+    else if (CFEqual(key, kAXSizeAttribute))
+        *value = AXValueCreate(kAXValueCGSizeType, &focused.size);
+    else return kAXErrorAttributeUnsupported;
+    return kAXErrorSuccess;
+}
+
+@interface FakeApp : NSObject
+@end
+@implementation FakeApp
+- (pid_t)processIdentifier { return getpid(); }
+- (BOOL)isHidden { return NO; }
+- (BOOL)isTerminated { return NO; }
+@end
+
+#define CGWindowListCopyWindowInfo windowInfo
+#define AXUIElementCopyAttributeValue getAttribute
+#import "../src/macos/spaces.m"
+
+int main(void) {
+    @autoreleasepool {
+        original = (id)[FakeApp new];
+        windowID = @42;
+        destinationBounds = CGRectMake(0,0,1000,800);
+        focusedWindow = AXUIElementCreateApplication(getpid());
+        readable = true;
+        visible = CGRectMake(1100,50,500,500);
+        focused = CGRectMake(100,50,500,500);
+        if (originalVisible()) {
+            fprintf(stderr,"FAIL: another visible window authorizes restoring the switched-away window\n");
+            return 1;
+        }
+        focused = visible;
+        assert(originalVisible());
+        visible = focused = CGRectMake(100,50,500,500);
+        assert(!originalVisible());
+        visible = focused = CGRectMake(950,50,500,500);
+        assert(!originalVisible());
+        visible = focused = CGRectMake(-900,50,500,500);
+        assert(originalVisible());
+        readable = false;
+        assert(!originalVisible());
+        forget();
+        assert(!originalVisible());
+        puts("Space release focus guards passed");
+    }
+}
