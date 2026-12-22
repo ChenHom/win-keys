@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3727a2819d8d8-bbf3-0
+title: Records updated
+status: recorded
+description: 依 Andrew 實測回報獨立追蹤 Finder 跨桌面問題，不阻擋 S-10
+refs:
+- S-12
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-22T02:29:05.235Z
+updated_at: 2026-12-22T02:29:05.235Z
+data:
+  recorded_at: 2026-12-22T02:29:05.235Z
+  revisions:
+    S-12: 8c34bf84f7c50360d9f156b56cc70f6f5e9a330cb56d70bc5ed06570a1c3872c
+  transitions:
+  - after_revision: 8c34bf84f7c50360d9f156b56cc70f6f5e9a330cb56d70bc5ed06570a1c3872c
+    before_revision: null
+    from: null
+    id: S-12
+    kind: story
+    to: draft
