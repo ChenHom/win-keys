@@ -1,0 +1,29 @@
+schema_version: 1
+kind: story
+id: S-28
+title: 固定雙倍 Space 提示框並裁切超出範圍的部分
+status: pending
+description: 編號與空框固定 112 點，保持置中、換頁和顯示時機，驗證多格與窄螢幕。
+refs:
+- S-23
+- S-26
+paths:
+- src/macos/badge.m
+- tests/badge.m
+- docs/design
+- README.md
+- guides/spaces.md
+depends_on: []
+layer: null
+wave: null
+release: null
+change: C-26
+changes: []
+owner: null
+required_checks:
+- rust-tests
+required_gates: []
+risk: standard
+created_at: 2026-12-23T02:24:56.878Z
+updated_at: 2026-12-23T02:24:56.878Z
+data: {}
