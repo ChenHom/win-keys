@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-29
 title: 配置變動後驗證提示面板的實際位置
-status: accepted
+status: closed
 description: 修正已選到正確目標但提示仍在主螢幕左上角的問題，保留按次選取與原生切換。
 refs:
 - S-7
@@ -21,10 +21,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-23T10:55:52.328Z
-updated_at: 2026-12-23T10:55:52.537Z
+updated_at: 2026-12-23T12:11:04.126Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f3e0d0c0bcdcb0-dbc1-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 32f25d2a54be67e2398f17071727d38b7d984b50
+    integration_fingerprint: 35477d259457a467c306e976f9bd18b0d29b44f854a057737c4a14448a9e54fe
+    integration_head: 32f25d2a54be67e2398f17071727d38b7d984b50
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-27
+    verification_evidence:
+    - check-18f3e0cef30bcae8-d93e-0
+    verification_fingerprint: 35477d259457a467c306e976f9bd18b0d29b44f854a057737c4a14448a9e54fe
   specs:
   - baseline: 466a4c1e2341c4189fcfe911ee7d4cb2aae54297416d57bed94cffcbd69d8800
     capability: monitor-selection
