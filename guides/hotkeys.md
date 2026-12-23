@@ -8,4 +8,9 @@
 - ⌥L 透過 ⌃⌘Q 要求鎖定，請先確認原生按鍵可用。
 - ⌥S 讓整台 Mac 睡眠。不要替使用者觸發鎖定或睡眠。
 
-多螢幕用左 Option 加數字，詳見 `win-keys --skill spaces`。若全部失效，讀取 `win-keys --skill accessibility`。每組快捷鍵對應固定流程，不支援自訂按鍵，進階需求可用 Hammerspoon。
+多螢幕快捷鍵使用左 Option + 螢幕編號 N：
+
+- 保持左 Option + N，按 ←／J 或 →／L 切換 Space，保留原視窗焦點。
+- 切換後繼續按住左 Option + N，再按 I 將鍵盤焦點移至目標螢幕最前方的視窗，不再切換 Space；無法安全辨識時不強制轉移。
+
+詳見 `win-keys --skill spaces`。若全部失效，讀取 `win-keys --skill accessibility`。每組快捷鍵對應固定流程，不支援自訂按鍵，進階需求可用 Hammerspoon。
