@@ -44,6 +44,7 @@ const CONTROL_COMMAND: u64 = (1 << 18) | COMMAND;
 #[link(name = "objc")]
 unsafe extern "C" {
     fn win_keys_resolve_finder() -> i32;
+    fn win_keys_shortcut_turn(timeout: f64) -> i32;
 }
 
 #[link(name = "ApplicationServices", kind = "framework")]
@@ -347,7 +348,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
         } else {
             POLL.as_secs_f64()
         };
-        let result = unsafe { CFRunLoopRunInMode(kCFRunLoopDefaultMode, timeout, 1) };
+        let result = unsafe { win_keys_shortcut_turn(timeout) };
         if let Err(error) = check_shortcut_turn(session.state.get(), result, healthy) {
             eprintln!("pid={} run_loop_result={result}", std::process::id());
             return Err(error);

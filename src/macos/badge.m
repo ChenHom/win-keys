@@ -76,6 +76,24 @@ bool win_keys_prepare_badge(void) {
     }
 }
 
+// The tap needs to return after one source, but CFRunLoop alone does not
+// dispatch AppKit's display changes. Drain this process's pending events on
+// the main thread, outside the tap and before looking up any NSScreen.
+int32_t win_keys_shortcut_turn(double timeout) {
+    @autoreleasepool {
+        SInt32 result = CFRunLoopRunInMode(kCFRunLoopDefaultMode, timeout, true);
+        if (result == kCFRunLoopRunFinished) return result;
+        // Never wait a second time or starve the shortcut state machine.
+        for (unsigned i = 0; i < 32; ++i) {
+            NSEvent *event = [NSApp nextEventMatchingMask:NSEventMaskAny
+                untilDate:NSDate.distantPast inMode:NSDefaultRunLoopMode dequeue:YES];
+            if (!event) break;
+            [NSApp sendEvent:event];
+        }
+        return result;
+    }
+}
+
 // Use the same live Quartz geometry as cursor positioning. AppKit's Y axis
 // runs up from the bottom of the primary display, even on offset screens.
 static NSRect badgeFrame(CGDirectDisplayID display) {

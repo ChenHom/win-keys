@@ -1,6 +1,28 @@
 // Explicit GUI smoke test. Displays only the badge, never posts input.
 #import "../src/macos/badge.m"
 #include <assert.h>
+// Use the service loop, including while no panel or selection exists.
+static void runTurns(double seconds) {
+    double end = uptime() + seconds;
+    do {
+        int32_t result = win_keys_shortcut_turn(0.01);
+        assert(result == kCFRunLoopRunHandledSource || result == kCFRunLoopRunTimedOut ||
+               result == kCFRunLoopRunStopped);
+    } while (uptime() < end);
+}
+
+// Queue a marker inside this application. It never reaches any other app
+// or the keyboard tap. CFRunLoopRunInMode alone leaves this queue unread.
+static void checkAppKitDispatch(void) {
+    NSEvent *marker = [NSEvent otherEventWithType:NSEventTypeApplicationDefined
+        location:NSZeroPoint modifierFlags:0 timestamp:uptime() windowNumber:0
+        context:nil subtype:0 data1:27 data2:0];
+    [NSApp postEvent:marker atStart:YES];
+    runTurns(0.05);
+    assert(![NSApp nextEventMatchingMask:NSEventMaskApplicationDefined
+        untilDate:NSDate.distantPast inMode:NSDefaultRunLoopMode dequeue:NO]);
+}
+
 static void checkRow(NSRect frame, SpaceRow row) {
     assert(panel.contentView.subviews.count == 1 + row.left + row.right);
     assert(NSWidth(box.frame) == 112 && NSHeight(box.frame) == 112);
@@ -74,6 +96,7 @@ static void checkVisibility(uint32_t display) {
 int main(void) {
     @autoreleasepool {
         assert(win_keys_prepare_badge());
+        checkAppKitDispatch();
         assert(!panel && !box && !label && !timer);
         assert(!win_keys_badge(0, 1));
         assert(!panel && !box && !label && !timer);
@@ -120,14 +143,14 @@ int main(void) {
             SpaceRow expected = NSScreen.screensHaveSeparateSpaces ? readRow(display) : (SpaceRow){0,0};
             assert(win_keys_badge(display, ++n));
             WinKeysBadge *initial = panel;
-            [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.35]];
+            runTurns(0.35);
             assert(panel.visible && !panel.keyWindow && panel.ignoresMouseEvents);
             checkRow(screen.frame, expected);
             checkPlacement(display);
             // Simulate an external relocation without changing the Space row.
             timer.fireDate = NSDate.distantFuture;
             [panel setFrameOrigin:NSMakePoint(0, CGRectGetHeight(CGDisplayBounds(CGMainDisplayID()))-NSHeight(panel.frame))];
-            [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.08]];
+            runTurns(0.08);
             CGRect displaced;
             assert(windowBounds(&displaced));
             CGRect target = CGDisplayBounds(display);
@@ -135,7 +158,7 @@ int main(void) {
             fprintf(stderr, "before correction %.0f %.0f\n",displaced.origin.x,displaced.origin.y);
             assert(offCenter(displaced, target));
             timer.fireDate = NSDate.date;
-            [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.45]];
+            runTurns(0.45);
             checkPlacement(display);
             assert(panel == initial);
             assert(win_keys_badge(0,0));
@@ -143,7 +166,7 @@ int main(void) {
             assert(win_keys_badge(display, n));
             assert(panel && panel != initial);
             assert(win_keys_badge(0,0));
-            [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.15]];
+            runTurns(0.15);
             assert(!panel && !box && !label && !timer);
         }
         if (n >= 2) {
@@ -154,12 +177,12 @@ int main(void) {
                 assert(win_keys_badge(display, index+1));
                 NSDate *limit = [NSDate dateWithTimeIntervalSinceNow:0.5];
                 while (!panel.visible && limit.timeIntervalSinceNow > 0)
-                    [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.01]];
+                    runTurns(0.01);
                 assert(panel.visible);
-                [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.04]];
+                runTurns(0.04);
                 checkPlacement(display);
             }
-            [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.4]];
+            runTurns(0.4);
             checkPlacement([first.deviceDescription[@"NSScreenNumber"] unsignedIntValue]);
             assert([label.stringValue isEqual:@"1"]);
             assert(win_keys_badge(0,0));
