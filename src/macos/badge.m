@@ -3,13 +3,13 @@
 #include <stdatomic.h>
 
 // CoreGraphics may notify us off the main thread. No AppKit work in this callback.
-static atomic_bool changed;
+static _Atomic uint64_t generation;
 static void reconfigure(CGDirectDisplayID display, CGDisplayChangeSummaryFlags flags, void *context) {
-    atomic_store(&changed, true);
+    atomic_fetch_add(&generation, 1);
 }
 
-bool win_keys_layout_changed(void) {
-    return atomic_exchange(&changed, false);
+uint64_t win_keys_layout_generation(void) {
+    return atomic_load(&generation);
 }
 
 @interface WinKeysBadge : NSPanel
@@ -19,11 +19,10 @@ bool win_keys_layout_changed(void) {
 - (BOOL)canBecomeMainWindow { return NO; }
 @end
 
-static const CGFloat tileSize = 168, tileGap = 14;
+static const CGFloat tileSize = 112, tileGap = 14;
 static WinKeysBadge *panel;
 static NSView *box;
 static NSTimer *timer;
-static bool reading;
 static SpaceRow shown;
 static RowRefresh refresh;
 static NSTextField *label;
@@ -41,11 +40,13 @@ static void endBadge(void) {
 }
 
 static void prepareWinKeysBadge(NSScreen *screen) {
-    panel=[[WinKeysBadge alloc] initWithContentRect:NSMakeRect(0,0,tileSize,tileSize)
+    panel=[[WinKeysBadge alloc] initWithContentRect:NSMakeRect(
+        (NSWidth(screen.frame)-tileSize)/2, (NSHeight(screen.frame)-tileSize)/2, tileSize,tileSize)
         styleMask:NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel
         backing:NSBackingStoreBuffered defer:NO screen:screen];
     panel.releasedWhenClosed=NO;
     panel.opaque=NO;
+    panel.contentView.clipsToBounds = YES;
     panel.backgroundColor=NSColor.clearColor;
     panel.ignoresMouseEvents=YES;
     panel.hidesOnDeactivate=NO;
@@ -69,11 +70,27 @@ static void prepareWinKeysBadge(NSScreen *screen) {
 
 bool win_keys_prepare_badge(void) {
     @autoreleasepool {
-        if (CGDisplayRegisterReconfigurationCallback(reconfigure, NULL) != kCGErrorSuccess)
-            return false;
         [NSApplication.sharedApplication setActivationPolicy:NSApplicationActivationPolicyAccessory];
         [NSApp finishLaunching];
-        return true;
+        return CGDisplayRegisterReconfigurationCallback(reconfigure, NULL) == kCGErrorSuccess;
+    }
+}
+
+// The tap needs to return after one source, but CFRunLoop alone does not
+// dispatch AppKit's display changes. Drain this process's pending events on
+// the main thread, outside the tap and before looking up any NSScreen.
+int32_t win_keys_shortcut_turn(double timeout) {
+    @autoreleasepool {
+        SInt32 result = CFRunLoopRunInMode(kCFRunLoopDefaultMode, timeout, true);
+        if (result == kCFRunLoopRunFinished) return result;
+        // Never wait a second time or starve the shortcut state machine.
+        for (unsigned i = 0; i < 32; ++i) {
+            NSEvent *event = [NSApp nextEventMatchingMask:NSEventMaskAny
+                untilDate:NSDate.distantPast inMode:NSDefaultRunLoopMode dequeue:YES];
+            if (!event) break;
+            [NSApp sendEvent:event];
+        }
+        return result;
     }
 }
 
@@ -86,29 +103,54 @@ static NSRect badgeFrame(CGDirectDisplayID display) {
     return bounds;
 }
 
-static bool centered(NSRect frame) {
-    return fabs(NSMidX(panel.frame) - NSMidX(frame)) < 1 &&
-           fabs(NSMidY(panel.frame) - NSMidY(frame)) < 1;
+static bool windowBounds(CGRect *actual) {
+    @autoreleasepool {
+        NSInteger number = panel.windowNumber;
+        if (number <= 0) return false;
+        NSArray *windows = CFBridgingRelease(CGWindowListCopyWindowInfo(
+            kCGWindowListOptionIncludingWindow, (CGWindowID)number));
+        NSDictionary *bounds = windows.firstObject[@"kCGWindowBounds"];
+        return bounds && CGRectMakeWithDictionaryRepresentation((__bridge CFDictionaryRef)bounds, actual)
+            && !CGRectIsEmpty(*actual);
+    }
+}
+
+static bool offCenter(CGRect actual, CGRect target) {
+    return !CGRectIsEmpty(target) &&
+        (fabs(CGRectGetMidX(actual)-CGRectGetMidX(target)) >= 1 ||
+         fabs(CGRectGetMidY(actual)-CGRectGetMidY(target)) >= 1);
+}
+
+// Check the visible window independently of AppKit's requested frame.
+static void verifyPlacement(CGDirectDisplayID display, NSRect frame) {
+    if (!panel.visible) return;
+    CGRect actual;
+    bool measured = windowBounds(&actual);
+    if (measured && !offCenter(actual, CGDisplayBounds(display))) return;
+    NSRect current = panel.frame;
+    NSPoint origin = NSMakePoint(NSMidX(frame)-NSWidth(current)/2,
+                                 NSMidY(frame)-NSHeight(current)/2);
+    if (NSEqualPoints(origin, current.origin)) {
+        // Avoid a no-op setFrame when the cached position disagrees.
+        if (!measured) return;
+        [panel setFrameOrigin:NSMakePoint(origin.x+1, origin.y)];
+    }
+    [panel setFrameOrigin:origin];
 }
 
 // Keep the number centered even at the first and last Space.
 static void drawRow(NSRect frame, SpaceRow row) {
     shown = row;
-    // Reserve room for both endpoints where possible. Moving through the
-    // middle then only moves existing tiles, without resizing the window.
+    // Keep the window stable across positions and clip at the target display.
     NSUInteger neighbors = row.left + row.right;
-    NSUInteger capacity = MAX(0, NSWidth(frame) - 32 - tileSize) / (2 * (tileSize + tileGap));
-    NSUInteger count = MAX(MAX(row.left, row.right), MIN(neighbors, capacity));
-    CGFloat fullWidth = tileSize + 2 * count * (tileSize + tileGap);
-    CGFloat scale = MIN(1, MIN(MAX(1, NSWidth(frame) - 32) / fullWidth,
-                               MAX(1, NSHeight(frame) - 32) / tileSize));
-    CGFloat size = tileSize * scale;
-    CGFloat pitch = (tileSize + tileGap) * scale;
-    CGFloat boxX = count * pitch;
-    CGFloat width = 2 * boxX + size;
-    NSRect bounds = NSMakeRect(NSMidX(frame) - width/2, NSMidY(frame) - size/2, width, size);
+    CGFloat size = tileSize;
+    CGFloat pitch = size + tileGap;
+    CGFloat width = MIN(NSWidth(frame), size + 2 * neighbors * pitch);
+    CGFloat panelHeight = MIN(NSHeight(frame), size);
+    NSRect bounds = NSMakeRect(NSMidX(frame) - width/2, NSMidY(frame) - panelHeight/2,
+                               width, panelHeight);
     if (!NSEqualRects(panel.frame, bounds)) [panel setFrame:bounds display:NO];
-    box.frame = NSMakeRect(boxX, 0, size, size);
+    box.frame = NSMakeRect((width-size)/2, (panelHeight-size)/2, size, size);
     box.layer.cornerRadius = size/5;
     label.font = [NSFont monospacedDigitSystemFontOfSize:size * 0.625 weight:NSFontWeightSemibold];
     CGFloat height = label.intrinsicContentSize.height;
@@ -130,7 +172,7 @@ static void drawRow(NSRect frame, SpaceRow row) {
         }
         ++index;
         tile.layer.cornerRadius = size/5;
-        tile.layer.borderWidth = MIN(2, size/5);
+        tile.layer.borderWidth = 2;
         tile.layer.borderColor = [NSColor colorWithWhite:1 alpha:0.9].CGColor;
         tile.layer.backgroundColor = [NSColor colorWithWhite:0.08 alpha:0.64].CGColor;
     }
@@ -161,7 +203,7 @@ static void presentRow(NSTimer *tick, uint64_t revision, CGDirectDisplayID displ
     if (NSIsEmptyRect(frame)) return;
     drawRow(frame, row);
     if (!panel.visible) [panel orderFrontRegardless];
-    if (!centered(frame)) drawRow(frame, row);
+    verifyPlacement(display, frame);
 }
 
 bool win_keys_badge(uint32_t display, uint32_t number) {
@@ -172,17 +214,19 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                 if ([screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue] != display) continue;
                 if (NSIsEmptyRect(badgeFrame(display))) break;
                 prepareWinKeysBadge(screen);
+                if (!panel) { endBadge(); return false; }
                 label.stringValue = @(number).stringValue;
                 bool separate = NSScreen.screensHaveSeparateSpaces;
+                __block bool reading = false;
                 timer = [NSTimer scheduledTimerWithTimeInterval:0.12 repeats:YES block:^(NSTimer *tick) {
                     NSRect current = badgeFrame(display);
                     if (NSIsEmptyRect(current)) {
                         endBadge();
-                        atomic_store(&changed, true);
+                        atomic_fetch_add(&generation, 1);
                         return;
                     }
                     // macOS can reposition an existing panel without a Space change.
-                    if (panel.visible && !centered(current)) drawRow(current, shown);
+                    verifyPlacement(display, current);
                     if (!separate) {
                         presentRow(tick, refresh.revision, display, (SpaceRow){0,0});
                         return;
@@ -200,8 +244,9 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                         }
                     });
                 }];
+                if (!timer) { endBadge(); return false; }
                 [timer fire];
-                return true;
+                return timer != nil;
             }
         }
         return !number;

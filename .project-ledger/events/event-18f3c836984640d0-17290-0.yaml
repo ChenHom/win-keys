@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3c836984640d0-17290-0
+title: Records updated
+status: recorded
+description: 保留 draft 編號轉 pending，立即 reopen
+refs:
+- S-27
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-23T04:40:13.059Z
+updated_at: 2026-12-23T04:40:13.059Z
+data:
+  recorded_at: 2026-12-23T04:40:13.059Z
+  revisions:
+    S-27: 30a205786b1cd163b339ef51af38a2462aeaeb36973bf5701b967a48a8c3b184
+  transitions:
+  - after_revision: 30a205786b1cd163b339ef51af38a2462aeaeb36973bf5701b967a48a8c3b184
+    before_revision: 806656d90d850c817870c0a386ae21c9bff721915997fb96907045f26e37b3fa
+    from: draft
+    id: S-27
+    kind: story
+    to: cancelled

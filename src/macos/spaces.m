@@ -92,6 +92,8 @@ static void forget(void) {
     original = nil;
     windowID = nil;
     destination = 0;
+    destinationBounds = sourceBounds = CGRectZero;
+    origin = target = CGPointZero;
     sourceDisplay = nil;
     destinationDisplay = nil;
     sourceSpace = 0;
@@ -109,7 +111,7 @@ static bool begin(uint32_t display, CGRect bounds) {
         if (destination || NSEvent.pressedMouseButtons ||
             (!NSScreen.screensHaveSeparateSpaces && NSScreen.screens.count > 1)) return false;
         origin = pointer();
-        if (!isfinite(origin.x) || !isfinite(origin.y)) return false;
+        if (!isfinite(origin.x) || !isfinite(origin.y)) { forget(); return false; }
         sourceSpace = inspectSpace(&sourceDisplay);
         NSString *selected = displayUUID(display);
         sourceBounds = CGRectNull;

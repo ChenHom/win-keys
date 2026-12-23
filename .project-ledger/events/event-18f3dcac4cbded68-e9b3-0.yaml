@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3dcac4cbded68-e9b3-0
+title: Records updated
+status: recorded
+description: 實機拔插、合蓋或喚醒後兩台提示皆落在主螢幕 (0,0)，切換正常。視窗實測 616 × 112，中心 (308,56)。重新驗證原定位需求。
+refs:
+- S-27
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-23T10:55:08.830Z
+updated_at: 2026-12-23T10:55:08.830Z
+data:
+  recorded_at: 2026-12-23T10:55:08.830Z
+  revisions:
+    S-27: a219363692eb42a0ee4085ce97f44d7ff4ab5d3141b5763e7160969b40e0012a
+  transitions:
+  - after_revision: a219363692eb42a0ee4085ce97f44d7ff4ab5d3141b5763e7160969b40e0012a
+    before_revision: c21561ff2ba8573773b072849c361315e8bf446cd6ecaefb25ff8f21b9ab3786
+    from: integrated
+    id: S-27
+    kind: story
+    to: pending

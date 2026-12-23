@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3c836a3d17fc8-172b9-0
+title: Records updated
+status: recorded
+description: 依 Andrew 確認開始實作
+refs:
+- S-27
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-23T04:40:13.253Z
+updated_at: 2026-12-23T04:40:13.253Z
+data:
+  recorded_at: 2026-12-23T04:40:13.253Z
+  revisions:
+    S-27: ce46beb2c5cd44b389f796ab3bc5df83790229cc71163ae690e747574f2a98c3
+  transitions:
+  - after_revision: ce46beb2c5cd44b389f796ab3bc5df83790229cc71163ae690e747574f2a98c3
+    before_revision: 30a205786b1cd163b339ef51af38a2462aeaeb36973bf5701b967a48a8c3b184
+    from: cancelled
+    id: S-27
+    kind: story
+    to: pending

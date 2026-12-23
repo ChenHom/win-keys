@@ -1,0 +1,32 @@
+schema_version: 1
+kind: event
+id: event-18f3e0d0e98bf9a0-dd26-0
+title: Records updated
+status: recorded
+description: ''
+refs:
+- C-29
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-23T12:11:04.127Z
+updated_at: 2026-12-23T12:11:04.127Z
+data:
+  recorded_at: 2026-12-23T12:11:04.127Z
+  revisions:
+    C-29: ca1caf1c21f3beaaafa44c08bca8147b71f68858e4f70b19260daafc08dcd2f7
+  transitions:
+  - after_revision: ca1caf1c21f3beaaafa44c08bca8147b71f68858e4f70b19260daafc08dcd2f7
+    before_revision: b3e91c699bafb4227f34c89010a941996ed9a20f0f1eb85d5d45d5bb3d0fd6aa
+    from: published
+    id: C-29
+    kind: change
+    to: closed

@@ -1,7 +1,7 @@
 //! Nonblocking, main-loop-only Control-arrow sequences. No waits inside the tap.
 use super::{
     CGEventPost, HID, Owned, Session,
-    monitors::{Bounds, Screens},
+    monitors::{Bounds, Screens, Target, generation},
     selection::{Selection, Step},
     tagged_event,
 };
@@ -67,7 +67,7 @@ impl Settling {
 
 #[derive(Debug, PartialEq)]
 enum Action {
-    Begin(u64, usize),
+    Begin(u64, Target),
     Send(Step),
     End,
     Idle,
@@ -87,9 +87,9 @@ fn next(current: Option<u64>, selection: &Selection, ready: bool) -> Action {
             return if ready { Action::End } else { Action::Idle };
         }
     } else if let Some(first) = step {
-        return Action::Begin(first.press, first.index);
-    } else if let Some(index) = selection.selected {
-        return Action::Begin(selection.press, index);
+        return Action::Begin(first.press, first.target);
+    } else if let Some(target) = selection.selected {
+        return Action::Begin(selection.press, target);
     }
     Action::Idle
 }
@@ -130,7 +130,7 @@ fn verification_action(
 
 #[derive(Default)]
 pub(super) struct Switcher {
-    current: Option<u64>,
+    current: Option<(u64, u64)>,
     ready: Option<Instant>,
     sent: bool,
     last_sent: Option<Instant>,
@@ -164,7 +164,8 @@ impl Switcher {
         self.handoff_requested = false;
     }
 
-    fn abort(&mut self, session: &Session) {
+    fn abort(&mut self, session: &Session, screens: &mut Screens) {
+        screens.hide();
         self.finish(false, false);
         let mut state = session.shortcuts.borrow_mut();
         state.selection.selected = None;
@@ -173,7 +174,7 @@ impl Switcher {
 
     fn focus_result(&mut self, session: &Session, screens: &mut Screens, success: bool) {
         unsafe { win_keys_cancel_focus() };
-        if let Some(press) = self.current {
+        if let Some((press, _)) = self.current {
             session.shortcuts.borrow_mut().selection.finish_focus(press, success);
         }
         self.focus = FocusPhase::Idle;
@@ -210,14 +211,14 @@ impl Switcher {
             let state = session.shortcuts.borrow();
             (state.selection.press, state.selection.input_epoch)
         };
-        let same_gesture = self.current == Some(press);
+        let same_gesture = self.current.is_some_and(|(current, _)| current == press);
         let now = Instant::now();
         match self.focus {
             FocusPhase::Idle => return false,
             FocusPhase::Settling { requested, epoch: expected } => {
                 if !same_gesture || epoch != expected {
                     eprintln!("space deferred focus cancelled: newer input");
-                    if same_gesture { self.abort(session); } else { self.finish(false, false); }
+                    if same_gesture { self.abort(session, screens); } else { self.finish(false, false); }
                     return true;
                 }
                 let space = unsafe { win_keys_destination_space() };
@@ -235,7 +236,7 @@ impl Switcher {
                 match verification_action(deadline, next_poll, now, same_gesture, epoch == expected) {
                     Verification::Cancel => {
                         eprintln!("space focus verification cancelled: newer input");
-                        if same_gesture { self.abort(session); } else { self.finish(false, false); }
+                        if same_gesture { self.abort(session, screens); } else { self.finish(false, false); }
                     }
                     Verification::Timeout => {
                         eprintln!("space focus verification timed out");
@@ -264,43 +265,54 @@ impl Switcher {
             self.finish(false, false);
         }
         loop {
-            let ready = self.ready.is_none_or(|at| Instant::now() >= at);
-            // A cursor warp is asynchronous. Wait the positioning interval
-            // before checking its final coordinates, never before sending.
-            if self.active() && ready && !unsafe { win_keys_step_safe() } {
-                eprintln!("space selection cancelled: pointer or display changed");
-                self.abort(session);
+            if self.current.is_some_and(|(_, g)| g != generation()) {
+                self.finish(false, false);
+                screens.update(session);
                 break;
             }
-            // I owns the request until it is verified or fails. This also
-            // handles early key release without repeating the native action.
+            let ready = self.ready.is_none_or(|at| Instant::now() >= at);
+            // A cursor warp is asynchronous: check after the positioning interval.
+            if self.active() && ready && !unsafe { win_keys_step_safe() } {
+                eprintln!("space selection cancelled: pointer or display changed");
+                self.abort(session, screens);
+                break;
+            }
             if self.advance_focus(session, screens) {
                 break;
             }
-            let action = next(self.current, &session.shortcuts.borrow().selection, ready);
+            let action = next(
+                self.current.map(|(press, _)| press),
+                &session.shortcuts.borrow().selection,
+                ready,
+            );
             match action {
                 Action::Idle => break,
                 Action::End => {
                     self.finish(true, self.handoff_requested);
                     break;
                 }
-                Action::Begin(press, index) => {
-                    let Some(display) = screens.displays.get(index) else {
-                        self.abort(session);
-                        break;
-                    };
-                    let mode = unsafe { win_keys_select_display(display.id, display.bounds) };
-                    if mode == 0 {
-                        eprintln!("space selection cancelled: native positioning unavailable");
-                        self.abort(session);
+                Action::Begin(press, display) => {
+                    if display.generation != generation() {
+                        self.abort(session, screens);
                         break;
                     }
-                    self.current = Some(press);
+                    let mode = unsafe { win_keys_select_display(display.id, display.bounds) };
+                    if mode == 0 {
+                        self.abort(session, screens);
+                        break;
+                    }
+                    self.current = Some((press, display.generation));
                     if mode == 2 {
                         self.ready = Some(Instant::now() + POSITION_DELAY);
                     }
                 }
                 Action::Send(step) => {
+                    if step.target.generation != generation()
+                        || unsafe { super::IsSecureEventInputEnabled() } != 0
+                    {
+                        self.abort(session, screens);
+                        break;
+                    }
                     if step.key == 34 {
                         session.shortcuts.borrow_mut().selection.steps.pop_front();
                         let (epoch, press) = {
@@ -309,7 +321,7 @@ impl Switcher {
                         };
                         if epoch != step.input_epoch || press != step.press {
                             eprintln!("space focus skipped: newer input or gesture");
-                            if press == step.press { self.abort(session); } else { self.finish(false, false); }
+                            if press == step.press { self.abort(session, screens); } else { self.finish(false, false); }
                             break;
                         }
                         if self.sent {
@@ -326,8 +338,10 @@ impl Switcher {
                     }
                     // Allocate the entire chord before posting, without waits.
                     let events = chord(step.key)?;
-                    if unsafe { super::IsSecureEventInputEnabled() } != 0 {
-                        self.abort(session);
+                    if step.target.generation != generation()
+                        || unsafe { super::IsSecureEventInputEnabled() } != 0
+                    {
+                        self.abort(session, screens);
                         break;
                     }
                     session.shortcuts.borrow_mut().selection.steps.pop_front();
@@ -361,21 +375,23 @@ mod tests {
     };
 
     fn key(s: &mut Selection, code: u16, kind: Kind) {
-        s.filter(KeyEvent {
-            keycode: code,
-            kind,
-            flags: if code == 58 && s.selected.is_some() {
-                0
-            } else {
-                1 << 19
+        s.filter_with(
+            KeyEvent {
+                keycode: code,
+                kind,
+                flags: if code == 58 && s.selected.is_some() {
+                    0
+                } else {
+                    1 << 19
+                },
+                synthetic: false,
             },
-            synthetic: false,
-        });
+            macos::monitors::fixture,
+        );
     }
 
     fn selected() -> Selection {
         let mut s = Selection::default();
-        s.count = 2;
         key(&mut s, 58, FlagsChanged);
         key(&mut s, 18, Down);
         s
@@ -384,7 +400,10 @@ mod tests {
     #[test]
     fn preview_starts_before_arrows_and_ends_without_waiting() {
         let mut s = selected();
-        assert_eq!(next(None, &s, false), Action::Begin(1, 0));
+        assert_eq!(
+            next(None, &s, false),
+            Action::Begin(1, macos::monitors::fixture(0).unwrap())
+        );
         assert_eq!(next(Some(1), &s, false), Action::Idle);
         key(&mut s, 18, Up);
         assert_eq!(next(Some(1), &s, false), Action::Idle);
@@ -424,14 +443,17 @@ mod tests {
         key(&mut s, 18, Up);
         key(&mut s, 19, Down);
         assert_eq!(next(Some(1), &s, true), Action::End);
-        assert_eq!(next(None, &s, true), Action::Begin(2, 1));
+        assert_eq!(
+            next(None, &s, true),
+            Action::Begin(2, macos::monitors::fixture(1).unwrap())
+        );
     }
     #[test]
     fn i_is_queued_after_direction_even_before_native_positioning() {
         let mut s = selected();
         key(&mut s, 38, Down);
         key(&mut s, 34, Down);
-        assert_eq!(next(None, &s, false), Action::Begin(1, 0));
+        assert_eq!(next(None, &s, false), Action::Begin(1, macos::monitors::fixture(0).unwrap()));
         assert_eq!(next(Some(1), &s, false), Action::Idle);
         let Action::Send(direction) = next(Some(1), &s, true) else {
             panic!()
@@ -455,7 +477,7 @@ mod tests {
     fn direct_i_waits_for_position_without_sending_direction() {
         let mut s = selected();
         key(&mut s, 34, Down);
-        assert_eq!(next(None, &s, false), Action::Begin(1, 0));
+        assert_eq!(next(None, &s, false), Action::Begin(1, macos::monitors::fixture(0).unwrap()));
         assert_eq!(next(Some(1), &s, false), Action::Idle);
         let Action::Send(focus) = next(Some(1), &s, true) else {
             panic!()
