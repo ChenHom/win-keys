@@ -7,13 +7,16 @@ const LEFT_OPTION: u16 = 58;
 const OPTION: u64 = 1 << 19;
 const LEFT: u64 = 0x20;
 const RIGHT: u64 = 0x40;
-const EXTRA: u64 = (1 << 17) | (1 << 18) | (1 << 20) | RIGHT;
+const SHIFT: u64 = 1 << 17;
+const EXTRA: u64 = (1 << 18) | (1 << 20) | RIGHT;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) struct Step {
     pub index: usize,
     pub press: u64,
     pub key: u16,
+    pub follow: bool,
+    pub input_epoch: u64,
 }
 
 #[derive(Default)]
@@ -23,6 +26,9 @@ pub(super) struct Selection {
     pub steps: VecDeque<Step>,
     pub press: u64,
     pub cancelled: bool,
+    pub follow_default: bool,
+    pub input_epoch: u64,
+    switched: bool,
     left: bool,
     captured: u16,
 }
@@ -31,6 +37,7 @@ impl Selection {
     pub fn reset(&mut self) {
         *self = Self {
             count: self.count,
+            follow_default: self.follow_default,
             cancelled: true,
             ..Self::default()
         };
@@ -58,6 +65,9 @@ impl Selection {
         let index = match key.keycode {
             123 => 9,
             124 => 10,
+            38 => 11, // J
+            37 => 12, // L (only when a monitor is selected)
+            34 => 13, // I: focus only after a direction in this gesture
             code => match DIGITS.iter().position(|&k| k == code) {
                 Some(i) => i,
                 None => return false,
@@ -80,12 +90,24 @@ impl Selection {
             let Some(index) = self.selected else {
                 return false;
             };
+            if key.keycode == 34 && !self.switched {
+                return false;
+            }
             // Bound the backlog when physical presses outpace the system animation.
             if self.steps.len() < 8 {
+                if key.keycode != 34 {
+                    self.switched = true;
+                }
                 self.steps.push_back(Step {
                     index,
                     press: self.press,
-                    key: key.keycode,
+                    key: match key.keycode {
+                        34 => 34,
+                        123 | 38 => 123,
+                        _ => 124,
+                    },
+                    follow: key.keycode == 34 || self.follow_default ^ (flags & SHIFT != 0),
+                    input_epoch: self.input_epoch,
                 });
             }
             self.captured |= bit;
@@ -96,6 +118,7 @@ impl Selection {
         }
         self.press = self.press.wrapping_add(1);
         self.selected = Some(index);
+        self.switched = false;
         self.captured |= bit;
         true
     }
@@ -142,13 +165,57 @@ mod tests {
     #[test]
     fn invalid_modifiers_and_unselected_arrow_pass() {
         let mut s = held();
-        for extra in [1 << 17, 1 << 18, 1 << 20, RIGHT] {
+        for extra in [1 << 18, 1 << 20, RIGHT] {
             assert!(!s.filter(event(18, Down, OPTION | extra)));
         }
         assert!(!s.filter(event(20, Down, OPTION)));
         assert!(!s.filter(event(123, Down, OPTION)));
         assert!(!s.filter(event(18, Repeat, OPTION)));
         assert_eq!(s.selected, None);
+    }
+    #[test]
+    fn arrow_and_jl_mode_pairs_are_equivalent_and_reversible() {
+        for default in [false, true] {
+            for shift in [0, SHIFT] {
+                let flags = OPTION | shift;
+                let mut s = held();
+                s.follow_default = default;
+                for code in [123, 124, 38, 37] {
+                    assert!(!s.filter(event(code, Down, flags)));
+                    assert!(!s.filter(event(code, Up, flags)));
+                }
+                assert!(s.filter(event(18, Down, flags)));
+                for (code, arrow) in [(123, 123), (124, 124), (38, 123), (37, 124)] {
+                    assert!(s.filter(event(code, Down, flags)));
+                    assert!(s.filter(event(code, Repeat, flags)));
+                    assert!(s.filter(event(code, Up, 0)));
+                    let step = s.steps.pop_front().unwrap();
+                    assert_eq!(step.key, arrow);
+                    assert_eq!(step.follow, default ^ (shift != 0));
+                }
+                assert!(s.filter(event(18, Up, 0)));
+                assert!(!s.filter(event(37, Down, OPTION)));
+                s.reset();
+                assert_eq!(s.follow_default, default);
+            }
+        }
+    }
+    #[test]
+    fn i_requires_direction_and_is_owned_until_release() {
+        let mut s = held();
+        assert!(!s.filter(event(34, Down, OPTION)));
+        assert!(s.filter(event(18, Down, OPTION)));
+        assert!(!s.filter(event(34, Down, OPTION)));
+        assert!(s.filter(event(38, Down, OPTION)));
+        assert!(!s.filter(event(14, Down, OPTION))); // E remains Finder even after direction
+        assert!(s.filter(event(34, Down, OPTION)));
+        assert_eq!(s.steps[0].key, 123);
+        assert_eq!(s.steps[1].key, 34);
+        assert!(s.steps[1].follow);
+        assert!(s.filter(event(34, Repeat, OPTION)));
+        assert!(s.filter(event(18, Up, 0)));
+        assert!(s.filter(event(34, Up, 0)));
+        assert!(!s.filter(event(34, Down, OPTION)));
     }
     #[test]
     fn layout_change_cancels_and_pairs_release() {

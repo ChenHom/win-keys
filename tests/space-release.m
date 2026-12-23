@@ -35,6 +35,24 @@ static AXError getAttribute(AXUIElementRef element, CFStringRef key, CFTypeRef *
 
 int main(void) {
     @autoreleasepool {
+        destinationBounds = CGRectMake(0,0,1000,800);
+        CGRect frame;
+        NSMutableDictionary *candidate = [@{@"kCGWindowIsOnscreen":@YES,
+            @"kCGWindowNumber":@42, @"kCGWindowLayer":@0,
+            @"kCGWindowOwnerPID":@123, @"kCGWindowAlpha":@1,
+            @"kCGWindowBounds":CFBridgingRelease(CGRectCreateDictionaryRepresentation(CGRectMake(10,20,500,500)))} mutableCopy];
+        assert(eligibleWindow(candidate, &frame));
+        candidate[@"kCGWindowLayer"] = @3;
+        assert(!eligibleWindow(candidate, &frame));
+        candidate[@"kCGWindowLayer"] = @0;
+        candidate[@"kCGWindowIsOnscreen"] = @NO;
+        assert(!eligibleWindow(candidate, &frame));
+        candidate[@"kCGWindowIsOnscreen"] = @YES;
+        candidate[@"kCGWindowAlpha"] = @0;
+        assert(!eligibleWindow(candidate, &frame));
+        candidate[@"kCGWindowAlpha"] = @1;
+        candidate[@"kCGWindowBounds"] = CFBridgingRelease(CGRectCreateDictionaryRepresentation(CGRectMake(950,20,500,500)));
+        assert(!eligibleWindow(candidate, &frame));
         original = (id)[FakeApp new];
         windowID = @42;
         destinationBounds = CGRectMake(0,0,1000,800);

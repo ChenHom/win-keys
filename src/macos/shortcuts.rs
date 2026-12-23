@@ -88,6 +88,9 @@ impl Shortcuts {
         if self.selection.filter(key) {
             return Decision::Suppress;
         }
+        if key.kind == win_keys::hotkeys::Kind::Down {
+            self.selection.input_epoch = self.selection.input_epoch.wrapping_add(1);
+        }
         let decision = self.keys.handle(key);
         if let Decision::Trigger(action) = decision {
             self.pending = Some((action, timestamp));
