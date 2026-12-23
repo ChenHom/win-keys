@@ -1,0 +1,31 @@
+schema_version: 1
+kind: change
+id: C-27
+title: 按下左 Option 加數字才偵測螢幕並在操作結束釋放
+status: accepted
+description: 服務閒置時不保留螢幕配置或面板，不靠配置通知重建快取。每次選取依實際配置重新編號，同次提示與切換使用同一目標。沿用既有唯讀查詢，不新增私有 API。
+refs:
+- S-7
+- S-24
+- S-26
+- S-28
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-23T04:40:12.264Z
+updated_at: 2026-12-23T04:40:12.660Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: 86a1a2b0de33ca705b75a0d25d1c0aadf02c4407d1fb92e479b442434dcbeb18
+    capability: monitor-selection
+    path: .project-ledger/changes/C-27/specs/monitor-selection/spec.md
