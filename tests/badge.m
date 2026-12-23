@@ -3,7 +3,9 @@
 #include <assert.h>
 static void checkRow(NSRect frame, SpaceRow row) {
     assert(panel.contentView.subviews.count == 1 + row.left + row.right);
-    assert(NSWidth(box.frame) == NSHeight(box.frame));
+    assert(NSWidth(box.frame) == 112 && NSHeight(box.frame) == 112);
+    assert(panel.contentView.clipsToBounds);
+    assert(NSHeight(panel.frame) <= NSHeight(frame));
     assert(NSWidth(panel.frame) <= NSWidth(frame));
     assert(fabs(NSMinX(panel.frame)+NSMidX(box.frame)-NSMidX(frame)) < 1);
     assert(fabs(NSMinY(panel.frame)+NSMidY(box.frame)-NSMidY(frame)) < 1);
@@ -79,8 +81,17 @@ int main(void) {
         for (size_t i = 0; i < sizeof(cases)/sizeof(*cases); ++i) {
             drawRow(frame, cases[i]);
             checkRow(frame, cases[i]);
-            if (i < 4) assert(NSWidth(box.frame) == 168);
-            else assert(NSWidth(box.frame) < 168);
+            if (i >= 4) assert(NSWidth(panel.frame) == NSWidth(frame));
+        }
+        // At 300 points wide, both neighboring tiles are cut off by 32 points.
+        NSRect narrow = NSMakeRect(-300, 100, 300, 240);
+        drawRow(narrow, (SpaceRow){1,1});
+        checkRow(narrow, (SpaceRow){1,1});
+        assert(NSEqualRects(panel.frame, NSMakeRect(-300,164,300,112)));
+        for (NSView *tile in panel.contentView.subviews) {
+            if (tile == box) continue;
+            assert(fabs(NSMidX(tile.frame) - NSMidX(box.frame)) == 126);
+            assert(NSWidth(NSIntersectionRect(tile.frame, panel.contentView.bounds)) == 80);
         }
         // A three-Space transition must not resize the window or replace its tiles.
         drawRow(frame, (SpaceRow){0,2});
