@@ -7,7 +7,6 @@ mod macos;
 use std::{env, process::ExitCode};
 
 mod cli;
-mod focus;
 use clap::{CommandFactory, Parser};
 use cli::{Cli, Command};
 
@@ -18,7 +17,6 @@ fn main() -> ExitCode {
         return ExitCode::SUCCESS;
     }
     let result = match cli.command {
-        Some(Command::FocusMode { mode }) => focus::command(mode),
         Some(Command::Monitors) => macos::monitors::list(),
         Some(Command::Doctor) => check_access(true),
         Some(Command::Run { probe }) => run(probe),

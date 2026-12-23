@@ -8,14 +8,13 @@ const OPTION: u64 = 1 << 19;
 const LEFT: u64 = 0x20;
 const RIGHT: u64 = 0x40;
 const SHIFT: u64 = 1 << 17;
-const EXTRA: u64 = (1 << 18) | (1 << 20) | RIGHT;
+const EXTRA: u64 = SHIFT | (1 << 18) | (1 << 20) | RIGHT;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) struct Step {
     pub index: usize,
     pub press: u64,
     pub key: u16,
-    pub follow: bool,
     pub input_epoch: u64,
 }
 
@@ -26,7 +25,6 @@ pub(super) struct Selection {
     pub steps: VecDeque<Step>,
     pub press: u64,
     pub cancelled: bool,
-    pub follow_default: bool,
     pub input_epoch: u64,
     switched: bool,
     left: bool,
@@ -37,7 +35,6 @@ impl Selection {
     pub fn reset(&mut self) {
         *self = Self {
             count: self.count,
-            follow_default: self.follow_default,
             cancelled: true,
             ..Self::default()
         };
@@ -106,7 +103,6 @@ impl Selection {
                         123 | 38 => 123,
                         _ => 124,
                     },
-                    follow: key.keycode == 34 || self.follow_default ^ (flags & SHIFT != 0),
                     input_epoch: self.input_epoch,
                 });
             }
@@ -165,7 +161,7 @@ mod tests {
     #[test]
     fn invalid_modifiers_and_unselected_arrow_pass() {
         let mut s = held();
-        for extra in [1 << 18, 1 << 20, RIGHT] {
+        for extra in [SHIFT, 1 << 18, 1 << 20, RIGHT] {
             assert!(!s.filter(event(18, Down, OPTION | extra)));
         }
         assert!(!s.filter(event(20, Down, OPTION)));
@@ -174,31 +170,35 @@ mod tests {
         assert_eq!(s.selected, None);
     }
     #[test]
-    fn arrow_and_jl_mode_pairs_are_equivalent_and_reversible() {
-        for default in [false, true] {
-            for shift in [0, SHIFT] {
-                let flags = OPTION | shift;
-                let mut s = held();
-                s.follow_default = default;
-                for code in [123, 124, 38, 37] {
-                    assert!(!s.filter(event(code, Down, flags)));
-                    assert!(!s.filter(event(code, Up, flags)));
-                }
-                assert!(s.filter(event(18, Down, flags)));
-                for (code, arrow) in [(123, 123), (124, 124), (38, 123), (37, 124)] {
-                    assert!(s.filter(event(code, Down, flags)));
-                    assert!(s.filter(event(code, Repeat, flags)));
-                    assert!(s.filter(event(code, Up, 0)));
-                    let step = s.steps.pop_front().unwrap();
-                    assert_eq!(step.key, arrow);
-                    assert_eq!(step.follow, default ^ (shift != 0));
-                }
-                assert!(s.filter(event(18, Up, 0)));
-                assert!(!s.filter(event(37, Down, OPTION)));
-                s.reset();
-                assert_eq!(s.follow_default, default);
-            }
+    fn arrows_and_jl_are_equivalent_and_shift_passes() {
+        let mut s = held();
+        for code in [123, 124, 38, 37] {
+            assert!(!s.filter(event(code, Down, OPTION)));
+            assert!(!s.filter(event(code, Up, OPTION)));
         }
+        assert!(!s.filter(event(18, Down, OPTION | SHIFT)));
+        assert!(!s.filter(event(18, Up, OPTION | SHIFT)));
+        assert!(s.filter(event(18, Down, OPTION)));
+        for code in [123, 124, 38, 37, 34] {
+            assert!(!s.filter(event(code, Down, OPTION | SHIFT)));
+            assert!(!s.filter(event(code, Repeat, OPTION | SHIFT)));
+            assert!(!s.filter(event(code, Up, OPTION | SHIFT)));
+        }
+        assert!(s.steps.is_empty());
+        for (code, arrow) in [(123, 123), (124, 124), (38, 123), (37, 124)] {
+            assert!(s.filter(event(code, Down, OPTION)));
+            // Even if Shift is pressed mid-key, we still own its release.
+            assert!(s.filter(event(code, Repeat, OPTION | SHIFT)));
+            assert!(s.filter(event(code, Up, OPTION | SHIFT)));
+            assert_eq!(s.steps.pop_front().unwrap().key, arrow);
+        }
+        assert!(!s.filter(event(34, Down, OPTION | SHIFT)));
+        assert!(!s.filter(event(34, Up, OPTION | SHIFT)));
+        assert!(s.filter(event(34, Down, OPTION)));
+        assert_eq!(s.steps.pop_front().unwrap().key, 34);
+        assert!(s.filter(event(34, Up, 0)));
+        assert!(s.filter(event(18, Up, 0)));
+        assert!(!s.filter(event(37, Down, OPTION)));
     }
     #[test]
     fn i_requires_direction_and_is_owned_until_release() {
@@ -211,7 +211,6 @@ mod tests {
         assert!(s.filter(event(34, Down, OPTION)));
         assert_eq!(s.steps[0].key, 123);
         assert_eq!(s.steps[1].key, 34);
-        assert!(s.steps[1].follow);
         assert!(s.filter(event(34, Repeat, OPTION)));
         assert!(s.filter(event(18, Up, 0)));
         assert!(s.filter(event(34, Up, 0)));

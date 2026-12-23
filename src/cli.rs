@@ -13,7 +13,7 @@ use clap::{Parser, Subcommand, ValueEnum};
   Option+L       Request screen lock
   Option+S       Put the whole Mac to sleep
   Left Option+N  Show monitor N and adjacent Spaces. Hold and tap Left/Right or J/L to switch.
-  Add Shift      Swap the focus behavior; tap I after a switch to focus target.
+  Hold Option+N  Tap I only after a Space switch to focus target.
 
 Either Option works for letters. Hold a letter to trigger once. Release Option or N
 to hide the indicator.
@@ -45,11 +45,6 @@ pub enum Command {
         #[arg(long)]
         probe: bool,
     },
-    /// View or change default Space focus mode (restart service to apply)
-    FocusMode {
-        #[arg(value_enum)]
-        mode: Option<FocusMode>,
-    },
     /// List shortcut numbers, display IDs, positions and names
     Monitors,
     /// Check this process only, without testing the background service
@@ -75,20 +70,6 @@ impl Skill {
             Self::Spaces => include_str!("../guides/spaces.md"),
             Self::Service => include_str!("../guides/service.md"),
             Self::Author => include_str!("../guides/author.md"),
-        }
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
-pub enum FocusMode {
-    Preserve,
-    Follow,
-}
-impl FocusMode {
-    pub fn name(self) -> &'static str {
-        match self {
-            Self::Preserve => "preserve",
-            Self::Follow => "follow",
         }
     }
 }

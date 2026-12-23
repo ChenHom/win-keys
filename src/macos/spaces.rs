@@ -227,7 +227,7 @@ impl Switcher {
                     self.sent = true;
                     self.explicit_focus = false;
                     self.focus_done = false;
-                    self.follow = step.follow;
+                    self.follow = false;
                     self.input_epoch = step.input_epoch;
                     self.last_sent = Some(Instant::now());
                     self.settling = Settling::default();
@@ -334,7 +334,6 @@ mod tests {
             panic!()
         };
         assert_eq!(focus.key, 34);
-        assert!(focus.follow);
         s.steps.pop_front();
         assert_eq!(next(Some(1), &s, true), Action::Idle);
         key(&mut s, 18, Up);

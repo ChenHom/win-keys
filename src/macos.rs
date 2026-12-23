@@ -405,8 +405,6 @@ pub fn run(probe: bool) -> Result<(), &'static str> {
     } else {
         State::Shortcuts
     });
-    session.shortcuts.borrow_mut().selection.follow_default =
-        crate::focus::read() == crate::cli::FocusMode::Follow;
     // The input mask only contains keyboard events. If the session cannot
     // supply them, creating the active tap must fail.
     unsafe {
