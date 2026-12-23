@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-27
 title: 螢幕拔插與休眠喚醒後自動恢復 Space 快捷鍵
-status: pending
+status: integrated
 description: |-
   目標是讓服務在螢幕配置穩定後自動恢復左 Option + 數字的預覽與方向鍵切換，無須手動重啟或重新授權。
 
@@ -46,5 +46,6 @@ required_checks:
 required_gates: []
 risk: standard
 created_at: 2026-12-22T14:56:50.145Z
-updated_at: 2026-12-23T04:40:13.252Z
-data: {}
+updated_at: 2026-12-23T04:45:53.601Z
+data:
+  delivery: delivery-18f3c885d89313f8-2374-0
