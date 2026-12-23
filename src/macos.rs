@@ -343,7 +343,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
             }
             last_check = Instant::now();
         }
-        switcher.tick(session, &screens)?;
+        switcher.tick(session, &mut screens)?;
         dispatch(
             session,
             system::perform,

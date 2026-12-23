@@ -26,9 +26,9 @@ pub(super) struct Selection {
     pub press: u64,
     pub cancelled: bool,
     pub input_epoch: u64,
-    switched: bool,
     left: bool,
-    captured: u16,
+    captured: u32,
+    focus_requested: bool,
 }
 
 impl Selection {
@@ -48,6 +48,19 @@ impl Selection {
         self.count = 0;
     }
 
+    // Only close the gesture that requested focus, never a newer selection.
+    pub fn finish_focus(&mut self, press: u64, success: bool) {
+        if self.press != press {
+            return;
+        }
+        if success {
+            self.selected = None;
+            self.steps.retain(|step| step.press != press);
+        } else {
+            self.focus_requested = false;
+        }
+    }
+
     pub fn filter(&mut self, key: KeyEvent) -> bool {
         let flags = key.flags;
         if key.kind == Kind::FlagsChanged {
@@ -64,7 +77,10 @@ impl Selection {
             124 => 10,
             38 => 11, // J
             37 => 12, // L (only when a monitor is selected)
-            34 => 13, // I: focus only after a direction in this gesture
+            34 => 13, // I: focus the selected display
+            14 => 14, // E (only consumed while finishing)
+            0 => 15, // A
+            1 => 16, // S
             code => match DIGITS.iter().position(|&k| k == code) {
                 Some(i) => i,
                 None => return false,
@@ -77,23 +93,39 @@ impl Selection {
                 if self.selected == Some(index) {
                     self.selected = None;
                 }
+                if self.captured & 0x1ff == 0 {
+                    self.focus_requested = false;
+                }
             }
             return true;
         }
         if key.kind != Kind::Down || !self.left || flags & (OPTION | EXTRA) != OPTION {
             return false;
         }
+        // I is the terminal action. Ignore further shortcut presses while
+        // the selected digit is held, including while animation settles.
+        if self.focus_requested && self.captured & 0x1ff != 0 {
+            self.captured |= bit;
+            return true;
+        }
+        if index >= 14 {
+            return false;
+        }
         if index >= 9 {
             let Some(index) = self.selected else {
+                // An aborted display selection still owns its held digit. Do
+                // not reopen Settings or lock the Mac when the user presses I/L.
+                if self.captured & 0x1ff != 0 {
+                    self.captured |= bit;
+                    return true;
+                }
                 return false;
             };
-            if key.keycode == 34 && !self.switched {
-                return false;
-            }
             // Bound the backlog when physical presses outpace the system animation.
-            if self.steps.len() < 8 {
-                if key.keycode != 34 {
-                    self.switched = true;
+            // Reserve the terminal I action even when the direction queue is full.
+            if self.steps.len() < 8 || key.keycode == 34 {
+                if key.keycode == 34 {
+                    self.focus_requested = true;
                 }
                 self.steps.push_back(Step {
                     index,
@@ -114,7 +146,7 @@ impl Selection {
         }
         self.press = self.press.wrapping_add(1);
         self.selected = Some(index);
-        self.switched = false;
+        self.focus_requested = false;
         self.captured |= bit;
         true
     }
@@ -201,20 +233,61 @@ mod tests {
         assert!(!s.filter(event(37, Down, OPTION)));
     }
     #[test]
-    fn i_requires_direction_and_is_owned_until_release() {
+    fn i_works_without_direction_and_finishes_until_release() {
         let mut s = held();
         assert!(!s.filter(event(34, Down, OPTION)));
         assert!(s.filter(event(18, Down, OPTION)));
-        assert!(!s.filter(event(34, Down, OPTION)));
-        assert!(s.filter(event(38, Down, OPTION)));
-        assert!(!s.filter(event(14, Down, OPTION))); // E remains Finder even after direction
         assert!(s.filter(event(34, Down, OPTION)));
-        assert_eq!(s.steps[0].key, 123);
-        assert_eq!(s.steps[1].key, 34);
+        assert_eq!(s.steps.pop_front().unwrap().key, 34);
+        // No directions or unrelated global shortcuts while I is pending.
+        for code in [38, 37, 123, 124, 14, 0, 1, 19] {
+            assert!(s.filter(event(code, Down, OPTION)));
+            assert!(s.filter(event(code, Up, OPTION)));
+        }
+        assert!(s.steps.is_empty());
+        let press = s.press;
+        s.finish_focus(press, true);
+        assert_eq!(s.selected, None);
         assert!(s.filter(event(34, Repeat, OPTION)));
-        assert!(s.filter(event(18, Up, 0)));
-        assert!(s.filter(event(34, Up, 0)));
+        assert!(s.filter(event(34, Up, OPTION)));
+        assert!(s.filter(event(37, Down, OPTION)));
+        assert!(s.filter(event(37, Up, OPTION)));
+        assert!(s.steps.is_empty());
+        assert!(s.filter(event(18, Up, OPTION)));
         assert!(!s.filter(event(34, Down, OPTION)));
+        assert!(!s.filter(event(37, Down, OPTION)));
+        assert!(s.filter(event(19, Down, OPTION)));
+    }
+    #[test]
+    fn failed_focus_can_retry_and_old_completion_cannot_close_new_selection() {
+        let mut s = held();
+        assert!(s.filter(event(18, Down, OPTION)));
+        assert!(s.filter(event(34, Down, OPTION)));
+        let press = s.press;
+        s.steps.clear();
+        s.finish_focus(press, false);
+        assert_eq!(s.selected, Some(0));
+        assert!(s.filter(event(34, Up, OPTION)));
+        assert!(s.filter(event(34, Down, OPTION)));
+        assert_eq!(s.steps.pop_front().unwrap().key, 34);
+        assert!(s.filter(event(18, Up, OPTION)));
+        assert!(s.filter(event(19, Down, OPTION)));
+        s.finish_focus(press, true);
+        assert_eq!(s.selected, Some(1));
+    }
+    #[test]
+    fn aborted_selection_cannot_trigger_standalone_i_or_l() {
+        let mut s = held();
+        assert!(s.filter(event(18, Down, OPTION)));
+        s.invalidate();
+        for code in [34, 37, 38, 123, 124] {
+            assert!(s.filter(event(code, Down, OPTION)));
+            assert!(s.filter(event(code, Up, OPTION)));
+        }
+        assert!(s.steps.is_empty());
+        assert!(s.filter(event(18, Up, OPTION)));
+        assert!(!s.filter(event(34, Down, OPTION)));
+        assert!(!s.filter(event(37, Down, OPTION)));
     }
     #[test]
     fn layout_change_cancels_and_pairs_release() {

@@ -22,7 +22,7 @@ fn usage_describes_the_opt_in_probe() {
             "Option+I",
             "Option+A",
             "Left/Right or J/L",
-            "Tap I only after a Space switch",
+            "Tap I to focus target, with or without switching",
             "lock",
             "--probe",
             "F20",

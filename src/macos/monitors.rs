@@ -119,11 +119,15 @@ impl Screens {
 
     pub fn update(&mut self, session: &super::Session) {
         if unsafe { win_keys_layout_changed() } {
-            session.shortcuts.borrow_mut().selection.invalidate();
-            unsafe { win_keys_badge(0, 0) };
-            self.shown = None;
-            self.displays = snapshot();
-            session.shortcuts.borrow_mut().selection.count = self.displays.len();
+            let updated = snapshot();
+            if updated != self.displays {
+                eprintln!("space selection cancelled: monitor topology changed");
+                session.shortcuts.borrow_mut().selection.invalidate();
+                unsafe { win_keys_badge(0, 0) };
+                self.shown = None;
+                self.displays = updated;
+                session.shortcuts.borrow_mut().selection.count = self.displays.len();
+            }
         }
         // A release and a new press can target the same display between updates.
         let selected = {
