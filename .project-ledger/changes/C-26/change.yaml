@@ -2,7 +2,7 @@ schema_version: 1
 kind: change
 id: C-26
 title: 固定 Space 方框為原尺寸兩倍並裁切超出螢幕的部分
-status: accepted
+status: closed
 description: 每格固定 112 點，保留 14 點間距和中央編號，取消依螢幕寬度縮小的行為。
 refs:
 - S-23
@@ -19,10 +19,23 @@ required_checks: []
 required_gates: []
 risk: standard
 created_at: 2026-12-23T02:24:56.358Z
-updated_at: 2026-12-23T02:24:56.698Z
+updated_at: 2026-12-23T02:25:59.803Z
 data:
   acceptance_class: attributed_decision
   accepted_by: Codex
+  publication_evidence:
+  - delivery: delivery-18f3c0e36901a300-48fd-0
+    environment: local/CI only; release evidence is separate
+    implementation_head: 4fd30a849fa49b835daaf11ce3c19770abc3eab8
+    integration_fingerprint: e705cbbab381bc5539a2e2c7d99d82cfb01fe8c483cc62ea6e1133fdf05e2bd0
+    integration_head: 4fd30a849fa49b835daaf11ce3c19770abc3eab8
+    producer:
+      binary_sha256: 683309411fb451cc9c1a7bdb068e415ffea89686dc4acf661efddad008f9b96c
+      cli_version: 5.0.4
+    story: S-28
+    verification_evidence:
+    - check-18f3c0e31adc0d50-476b-0
+    verification_fingerprint: e705cbbab381bc5539a2e2c7d99d82cfb01fe8c483cc62ea6e1133fdf05e2bd0
   specs:
   - baseline: 73befd0491fc021545b587856bdb9b9d409a45fe063535d476acc367102ac01c
     capability: display-badge

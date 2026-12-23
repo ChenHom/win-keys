@@ -1,0 +1,28 @@
+schema_version: 1
+kind: attempt
+id: attempt-18f3c0d50a6f4418-3f74-0
+title: Implement S-28
+status: done
+description: ''
+refs:
+- S-28
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: Codex
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-23T02:24:57.486Z
+updated_at: 2026-12-23T02:25:59.357Z
+data:
+  base: a23772bdc0bc4a2e1cfd4140214f2895bdbd1820
+  branch: aep/S-28-attempt-18f3c0d50a6f4418-3f74-0
+  cli_version: 5.0.4
+  guidance_digest: c5513c4eaded04be0d9990e78c9fa8ec57380d2d7365d899863e5dee4ee49e3b
+  store: /Users/andrew/Workspace/Code/win-keys
+  worktree: /Users/andrew/Workspace/Code/win-keys/.aep/worktrees/attempt-18f3c0d50a6f4418-3f74-0
