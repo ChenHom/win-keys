@@ -74,6 +74,13 @@ static void checkVisibility(uint32_t display) {
 int main(void) {
     @autoreleasepool {
         assert(win_keys_prepare_badge());
+        assert(!panel && !box && !label && !timer);
+        assert(!win_keys_badge(0, 1));
+        assert(!panel && !box && !label && !timer);
+        uint64_t before = win_keys_layout_generation();
+        reconfigure(0, 0, NULL);
+        assert(win_keys_layout_generation() != before);
+        assert(!panel && !timer);
         NSScreen *first = NSScreen.screens.firstObject;
         prepareWinKeysBadge(first);
         SpaceRow cases[] = {{0,0},{0,2},{1,1},{2,0},{0,16},{13,3}};

@@ -444,7 +444,7 @@ fn interrupted_request_does_not_resolve_finder_or_post_later() {
 #[test]
 fn monitor_gesture_through_quartz_filter_ignores_our_events_and_secure_input_cancels() {
     let session = Session::new(State::Shortcuts);
-    session.shortcuts.borrow_mut().selection.count = 2;
+    session.shortcuts.borrow_mut().resolve = super::monitors::fixture;
     let now = Sample::clock(false);
     let filter = |code, kind, flags| {
         let event = fixture(code, true, flags, now);

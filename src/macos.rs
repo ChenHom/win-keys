@@ -300,7 +300,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
     const RUN_TIMED_OUT: i32 = 3;
     const RUN_HANDLED_SOURCE: i32 = 4;
     const POLL: Duration = Duration::from_millis(250);
-    let mut screens = monitors::Screens::new(session);
+    let mut screens = monitors::Screens::new();
     let mut switcher = spaces::Switcher::default();
     let mut last_check = Instant::now();
     let mut last_sample = Instant::now();
@@ -343,7 +343,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
             }
             last_check = Instant::now();
         }
-        switcher.tick(session, &screens)?;
+        switcher.tick(session, &mut screens)?;
         dispatch(
             session,
             system::perform,

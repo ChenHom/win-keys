@@ -37,6 +37,7 @@ const MAX_AGE_NS: u64 = 250_000_000;
 const SLEEP_TOLERANCE_NS: u64 = 10_000_000;
 
 pub(super) struct Shortcuts {
+    pub resolve: fn(usize) -> Option<super::monitors::Target>,
     pub selection: super::selection::Selection,
     keys: Hotkeys,
     pending: Option<(Action, u64)>,
@@ -47,6 +48,7 @@ pub(super) struct Shortcuts {
 impl Shortcuts {
     pub fn new(now: Sample) -> Self {
         Self {
+            resolve: super::monitors::resolve,
             selection: Default::default(),
             keys: Hotkeys::default(),
             pending: None,
@@ -85,7 +87,7 @@ impl Shortcuts {
             self.reset(now);
             return Decision::Pass;
         }
-        if self.selection.filter(key) {
+        if self.selection.filter_with(key, self.resolve) {
             return Decision::Suppress;
         }
         let decision = self.keys.handle(key);

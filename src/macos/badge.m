@@ -3,13 +3,13 @@
 #include <stdatomic.h>
 
 // CoreGraphics may notify us off the main thread. No AppKit work in this callback.
-static atomic_bool changed;
+static _Atomic uint64_t generation;
 static void reconfigure(CGDirectDisplayID display, CGDisplayChangeSummaryFlags flags, void *context) {
-    atomic_store(&changed, true);
+    atomic_fetch_add(&generation, 1);
 }
 
-bool win_keys_layout_changed(void) {
-    return atomic_exchange(&changed, false);
+uint64_t win_keys_layout_generation(void) {
+    return atomic_load(&generation);
 }
 
 @interface WinKeysBadge : NSPanel
@@ -23,7 +23,6 @@ static const CGFloat tileSize = 112, tileGap = 14;
 static WinKeysBadge *panel;
 static NSView *box;
 static NSTimer *timer;
-static bool reading;
 static SpaceRow shown;
 static RowRefresh refresh;
 static NSTextField *label;
@@ -70,11 +69,9 @@ static void prepareWinKeysBadge(NSScreen *screen) {
 
 bool win_keys_prepare_badge(void) {
     @autoreleasepool {
-        if (CGDisplayRegisterReconfigurationCallback(reconfigure, NULL) != kCGErrorSuccess)
-            return false;
         [NSApplication.sharedApplication setActivationPolicy:NSApplicationActivationPolicyAccessory];
         [NSApp finishLaunching];
-        return true;
+        return CGDisplayRegisterReconfigurationCallback(reconfigure, NULL) == kCGErrorSuccess;
     }
 }
 
@@ -168,13 +165,15 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                 if ([screen.deviceDescription[@"NSScreenNumber"] unsignedIntValue] != display) continue;
                 if (NSIsEmptyRect(badgeFrame(display))) break;
                 prepareWinKeysBadge(screen);
+                if (!panel) { endBadge(); return false; }
                 label.stringValue = @(number).stringValue;
                 bool separate = NSScreen.screensHaveSeparateSpaces;
+                __block bool reading = false;
                 timer = [NSTimer scheduledTimerWithTimeInterval:0.12 repeats:YES block:^(NSTimer *tick) {
                     NSRect current = badgeFrame(display);
                     if (NSIsEmptyRect(current)) {
                         endBadge();
-                        atomic_store(&changed, true);
+                        atomic_fetch_add(&generation, 1);
                         return;
                     }
                     // macOS can reposition an existing panel without a Space change.
@@ -196,8 +195,9 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                         }
                     });
                 }];
+                if (!timer) { endBadge(); return false; }
                 [timer fire];
-                return true;
+                return timer != nil;
             }
         }
         return !number;

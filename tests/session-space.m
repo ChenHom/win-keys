@@ -87,6 +87,10 @@ static void releaseCase(bool local, uint64_t final, bool moved, unsigned expecte
     win_keys_end_step(true, true);
     assert(warps == expected);
     assert(!destination && !sourceSpace && !sourceDisplay);
+    assert(!original && !windowID && !focusedWindow);
+    assert(CGRectEqualToRect(destinationBounds, CGRectZero));
+    assert(CGRectEqualToRect(sourceBounds, CGRectZero));
+    assert(CGPointEqualToPoint(origin, CGPointZero) && CGPointEqualToPoint(target, CGPointZero));
 }
 
 int main(int argc, char **argv) {

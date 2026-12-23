@@ -20,8 +20,9 @@ pub(super) struct Display {
 unsafe extern "C" {
     fn win_keys_displays(
         context: *mut std::ffi::c_void,
+        names: bool,
         visit: unsafe extern "C" fn(*mut std::ffi::c_void, u32, Bounds, *const c_char),
-    );
+    ) -> bool;
 }
 
 unsafe extern "C" fn collect(
@@ -47,9 +48,11 @@ fn sort(displays: &mut [Display]) {
     });
 }
 
-pub(super) fn snapshot() -> Vec<Display> {
+fn snapshot(names: bool) -> Vec<Display> {
     let mut displays = Vec::new();
-    unsafe { win_keys_displays(std::ptr::from_mut(&mut displays).cast(), collect) };
+    if !unsafe { win_keys_displays(std::ptr::from_mut(&mut displays).cast(), names, collect) } {
+        return Vec::new();
+    }
     sort(&mut displays);
     displays
 }
@@ -74,7 +77,7 @@ fn table(displays: &[Display]) -> String {
 }
 
 pub fn list() -> Result<(), &'static str> {
-    let displays = snapshot();
+    let displays = snapshot(true);
     if displays.is_empty() {
         return Err("no active displays in this GUI session");
     }
@@ -85,72 +88,119 @@ pub fn list() -> Result<(), &'static str> {
 unsafe extern "C" {
     fn win_keys_prepare_badge() -> bool;
     fn win_keys_badge_will_switch(right: bool);
-    fn win_keys_layout_changed() -> bool;
+    fn win_keys_layout_generation() -> u64;
     fn win_keys_badge(display: u32, number: u32) -> bool;
 }
 
-// Owned by the main loop. Never hold a RefCell borrow across AppKit calls.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Target {
+    pub index: usize,
+    pub id: u32,
+    pub bounds: Bounds,
+    pub generation: u64,
+}
+
+pub(super) fn generation() -> u64 {
+    unsafe { win_keys_layout_generation() }
+}
+
+pub(super) fn resolve(index: usize) -> Option<Target> {
+    let before = generation();
+    let display = snapshot(false).into_iter().nth(index)?;
+    (generation() == before).then_some(Target {
+        index,
+        id: display.id,
+        bounds: display.bounds,
+        generation: before,
+    })
+}
+
+#[cfg(test)]
+pub(super) fn fixture(index: usize) -> Option<Target> {
+    (index < 2).then_some(Target {
+        index,
+        id: index as u32 + 10,
+        generation: 0,
+        bounds: Bounds {
+            x: index as f64 * 100.,
+            y: 0.,
+            width: 100.,
+            height: 100.,
+        },
+    })
+}
+
+// Main loop only. The press serial identifies the panel even after rapid reselection.
+#[derive(Default)]
 pub(super) struct Screens {
-    pub(super) displays: Vec<Display>,
-    shown: Option<(usize, u64)>,
+    shown: Option<u64>,
 }
 
 impl Screens {
-    pub fn new(session: &super::Session) -> Self {
-        let displays = if unsafe { win_keys_prepare_badge() } {
-            snapshot()
-        } else {
-            eprintln!("monitor shortcuts unavailable");
-            Vec::new()
-        };
-        session.shortcuts.borrow_mut().selection.count = displays.len();
-        Self {
-            displays,
-            shown: None,
+    pub fn new() -> Self {
+        if !unsafe { win_keys_prepare_badge() } {
+            eprintln!("display change notifications unavailable");
         }
+        Self::default()
     }
 
     pub fn will_switch(&self, step: super::selection::Step) {
-        // Previously queued steps can outlive their selection.
-        if self.shown == Some((step.index, step.press)) {
+        if self.shown == Some(step.press) {
             unsafe { win_keys_badge_will_switch(step.key == 124) };
         }
     }
 
-    pub fn update(&mut self, session: &super::Session) {
-        if unsafe { win_keys_layout_changed() } {
-            session.shortcuts.borrow_mut().selection.invalidate();
+    pub fn hide(&mut self) {
+        if self.shown.take().is_some() {
             unsafe { win_keys_badge(0, 0) };
-            self.shown = None;
-            self.displays = snapshot();
-            session.shortcuts.borrow_mut().selection.count = self.displays.len();
         }
-        // A release and a new press can target the same display between updates.
+    }
+
+    pub fn update(&mut self, session: &super::Session) {
         let selected = {
-            let state = session.shortcuts.borrow();
-            state
-                .selection
-                .selected
-                .map(|index| (index, state.selection.press))
+            let mut state = session.shortcuts.borrow_mut();
+            let selection = &mut state.selection;
+            selection.cancel_stale(generation());
+            selection.selected.map(|target| (selection.press, target))
         };
-        if selected == self.shown {
+        // Never hold a RefCell borrow across AppKit calls.
+        let Some((press, target)) = selected else {
+            self.hide();
+            return;
+        };
+        if self.shown == Some(press) {
             return;
         }
-        if let Some((index, _)) = selected {
-            if !unsafe { win_keys_badge(self.displays[index].id, index as u32 + 1) } {
-                session.shortcuts.borrow_mut().selection.invalidate();
-                self.shown = None;
-                return;
-            }
+        self.hide();
+        if unsafe { win_keys_badge(target.id, target.index as u32 + 1) } {
+            self.shown = Some(press);
         } else {
-            unsafe { win_keys_badge(0, 0) };
+            session.shortcuts.borrow_mut().selection.invalidate();
         }
-        self.shown = selected;
+    }
+}
+
+impl Drop for Screens {
+    fn drop(&mut self) {
+        self.hide();
     }
 }
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    #[ignore = "requires a stable GUI session"]
+    fn live_selection_matches_cli() {
+        let cli = snapshot(true);
+        assert!(!cli.is_empty());
+        for (index, display) in cli.iter().take(9).enumerate() {
+            let target = resolve(index).unwrap();
+            assert_eq!(target.id, display.id);
+            assert_eq!(target.bounds, display.bounds);
+        }
+        assert!(resolve(cli.len()).is_none());
+    }
+
     fn display(id: u32, x: f64, y: f64) -> Display {
         Display {
             id,
