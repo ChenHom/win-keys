@@ -499,3 +499,64 @@ fn native_actions_are_consumed_once_and_never_replayed_after_sleep() {
         }
     }
 }
+
+#[test]
+fn normal_turns_stay_cheap_and_only_a_healthy_tap_can_resume() {
+    for result in [RUN_HANDLED_SOURCE, RUN_TIMED_OUT] {
+        assert!(
+            check_shortcut_turn(State::Shortcuts, result, || panic!("unnecessary check")).is_ok()
+        );
+    }
+    assert!(check_shortcut_turn(State::Shortcuts, RUN_STOPPED, || true).is_ok());
+    assert!(check_shortcut_turn(State::Shortcuts, RUN_STOPPED, || false).is_err());
+    for result in [RUN_FINISHED, RUN_STOPPED, RUN_TIMED_OUT, RUN_HANDLED_SOURCE] {
+        assert!(check_shortcut_turn(State::Disabled, result, || true).is_err());
+    }
+    for result in [RUN_FINISHED, -1] {
+        assert!(check_shortcut_turn(State::Shortcuts, result, || true).is_err());
+    }
+}
+
+#[test]
+fn stopped_cf_run_loop_can_process_the_next_turn() {
+    // Use the test thread's own run loop. No event tap, input or permissions.
+    unsafe extern "C" {
+        fn CFAbsoluteTimeGetCurrent() -> f64;
+        fn CFRunLoopTimerCreate(
+            allocator: Ref,
+            fire: f64,
+            interval: f64,
+            flags: usize,
+            order: isize,
+            callback: unsafe extern "C" fn(Ref, Ref),
+            context: Ref,
+        ) -> Ref;
+        fn CFRunLoopAddTimer(run_loop: Ref, timer: Ref, mode: Ref);
+        fn CFRunLoopTimerInvalidate(timer: Ref);
+    }
+    unsafe extern "C" fn stop(_: Ref, _: Ref) {
+        unsafe { CFRunLoopStop(CFRunLoopGetCurrent()) };
+    }
+    unsafe {
+        let timer = Owned::new(
+            CFRunLoopTimerCreate(
+                ptr::null_mut(),
+                CFAbsoluteTimeGetCurrent(),
+                60.,
+                0,
+                0,
+                stop,
+                ptr::null_mut(),
+            ),
+            "timer",
+        )
+        .unwrap();
+        CFRunLoopAddTimer(CFRunLoopGetCurrent(), timer.raw(), kCFRunLoopDefaultMode);
+        let first = CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.25, 1);
+        let second = CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.01, 1);
+        CFRunLoopTimerInvalidate(timer.raw());
+        assert_eq!(first, RUN_STOPPED);
+        assert!(check_shortcut_turn(State::Shortcuts, first, || true).is_ok());
+        assert_eq!(second, RUN_TIMED_OUT);
+    }
+}

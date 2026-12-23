@@ -296,14 +296,42 @@ fn dispatch(
     Ok(())
 }
 
+// CFRunLoop.h: a stop ends one run invocation. It need not disable the
+// keyboard tap. A finished mode, on the other hand, has no sources to wait on.
+const RUN_FINISHED: i32 = 1;
+const RUN_STOPPED: i32 = 2;
+const RUN_TIMED_OUT: i32 = 3;
+const RUN_HANDLED_SOURCE: i32 = 4;
+
+fn check_shortcut_turn(
+    state: State,
+    result: i32,
+    healthy: impl FnOnce() -> bool,
+) -> Result<(), &'static str> {
+    if state == State::Disabled {
+        return Err("session tap disabled, stopping. Check access and restart the service.");
+    }
+    match result {
+        RUN_HANDLED_SOURCE | RUN_TIMED_OUT => Ok(()),
+        RUN_STOPPED if healthy() => Ok(()),
+        RUN_STOPPED => Err(
+            "session run loop stopped with tap or access lost. Check Accessibility and restart the service.",
+        ),
+        RUN_FINISHED => {
+            Err("session run loop finished without active sources. Restart the service.")
+        }
+        _ => Err("unexpected session run loop result"),
+    }
+}
+
 fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
-    const RUN_TIMED_OUT: i32 = 3;
-    const RUN_HANDLED_SOURCE: i32 = 4;
     const POLL: Duration = Duration::from_millis(250);
     let mut screens = monitors::Screens::new();
     let mut switcher = spaces::Switcher::default();
     let mut last_check = Instant::now();
     let mut last_sample = Instant::now();
+    let healthy = || unsafe { CGEventTapIsEnabled(tap.raw()) && access() == (true, true) };
+    let mut reported_stop = false;
     eprintln!("pid={} tap=active mode=shortcuts", std::process::id());
     loop {
         // Return after handling one source. A trigger is consumed on this
@@ -320,15 +348,20 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
             POLL.as_secs_f64()
         };
         let result = unsafe { CFRunLoopRunInMode(kCFRunLoopDefaultMode, timeout, 1) };
-        if session.state.get() == State::Disabled {
-            return Err("session tap disabled, stopping. Check access and restart the service.");
+        if let Err(error) = check_shortcut_turn(session.state.get(), result, healthy) {
+            eprintln!("pid={} run_loop_result={result}", std::process::id());
+            return Err(error);
         }
-        if !matches!(result, RUN_TIMED_OUT | RUN_HANDLED_SOURCE) {
-            return Err("session run loop exited unexpectedly");
+        if result == RUN_STOPPED && !reported_stop {
+            eprintln!(
+                "pid={} run_loop_result={result} tap=active resuming",
+                std::process::id()
+            );
+            reported_stop = true;
         }
         // Other run-loop sources can keep firing even when no key events
         // arrive. Do not rely on a timeout alone to notice Secure Input.
-        if switcher.active() || last_sample.elapsed() >= POLL {
+        if result == RUN_STOPPED || switcher.active() || last_sample.elapsed() >= POLL {
             session.shortcuts.borrow_mut().observe(Sample::now());
             last_sample = Instant::now();
         }
@@ -336,7 +369,7 @@ fn serve_shortcuts(tap: &Owned, session: &Session) -> Result<(), &'static str> {
         let pending = session.shortcuts.borrow().pending_action();
         let starting = !switcher.active() && requested();
         if starting || pending.is_some() || last_check.elapsed() >= Duration::from_secs(2) {
-            if !unsafe { CGEventTapIsEnabled(tap.raw()) } || access() != (true, true) {
+            if !healthy() {
                 return Err(
                     "session tap or access lost. Check Accessibility and restart the service.",
                 );

@@ -40,7 +40,8 @@ static void endBadge(void) {
 }
 
 static void prepareWinKeysBadge(NSScreen *screen) {
-    panel=[[WinKeysBadge alloc] initWithContentRect:NSMakeRect(0,0,tileSize,tileSize)
+    panel=[[WinKeysBadge alloc] initWithContentRect:NSMakeRect(
+        (NSWidth(screen.frame)-tileSize)/2, (NSHeight(screen.frame)-tileSize)/2, tileSize,tileSize)
         styleMask:NSWindowStyleMaskBorderless | NSWindowStyleMaskNonactivatingPanel
         backing:NSBackingStoreBuffered defer:NO screen:screen];
     panel.releasedWhenClosed=NO;
@@ -84,9 +85,39 @@ static NSRect badgeFrame(CGDirectDisplayID display) {
     return bounds;
 }
 
-static bool centered(NSRect frame) {
-    return fabs(NSMidX(panel.frame) - NSMidX(frame)) < 1 &&
-           fabs(NSMidY(panel.frame) - NSMidY(frame)) < 1;
+static bool windowBounds(CGRect *actual) {
+    @autoreleasepool {
+        NSInteger number = panel.windowNumber;
+        if (number <= 0) return false;
+        NSArray *windows = CFBridgingRelease(CGWindowListCopyWindowInfo(
+            kCGWindowListOptionIncludingWindow, (CGWindowID)number));
+        NSDictionary *bounds = windows.firstObject[@"kCGWindowBounds"];
+        return bounds && CGRectMakeWithDictionaryRepresentation((__bridge CFDictionaryRef)bounds, actual)
+            && !CGRectIsEmpty(*actual);
+    }
+}
+
+static bool offCenter(CGRect actual, CGRect target) {
+    return !CGRectIsEmpty(target) &&
+        (fabs(CGRectGetMidX(actual)-CGRectGetMidX(target)) >= 1 ||
+         fabs(CGRectGetMidY(actual)-CGRectGetMidY(target)) >= 1);
+}
+
+// Check the visible window independently of AppKit's requested frame.
+static void verifyPlacement(CGDirectDisplayID display, NSRect frame) {
+    if (!panel.visible) return;
+    CGRect actual;
+    bool measured = windowBounds(&actual);
+    if (measured && !offCenter(actual, CGDisplayBounds(display))) return;
+    NSRect current = panel.frame;
+    NSPoint origin = NSMakePoint(NSMidX(frame)-NSWidth(current)/2,
+                                 NSMidY(frame)-NSHeight(current)/2);
+    if (NSEqualPoints(origin, current.origin)) {
+        // Avoid a no-op setFrame when the cached position disagrees.
+        if (!measured) return;
+        [panel setFrameOrigin:NSMakePoint(origin.x+1, origin.y)];
+    }
+    [panel setFrameOrigin:origin];
 }
 
 // Keep the number centered even at the first and last Space.
@@ -154,7 +185,7 @@ static void presentRow(NSTimer *tick, uint64_t revision, CGDirectDisplayID displ
     if (NSIsEmptyRect(frame)) return;
     drawRow(frame, row);
     if (!panel.visible) [panel orderFrontRegardless];
-    if (!centered(frame)) drawRow(frame, row);
+    verifyPlacement(display, frame);
 }
 
 bool win_keys_badge(uint32_t display, uint32_t number) {
@@ -177,7 +208,7 @@ bool win_keys_badge(uint32_t display, uint32_t number) {
                         return;
                     }
                     // macOS can reposition an existing panel without a Space change.
-                    if (panel.visible && !centered(current)) drawRow(current, shown);
+                    verifyPlacement(display, current);
                     if (!separate) {
                         presentRow(tick, refresh.revision, display, (SpaceRow){0,0});
                         return;

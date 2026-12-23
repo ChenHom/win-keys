@@ -125,7 +125,16 @@ int main(void) {
             checkRow(screen.frame, expected);
             checkPlacement(display);
             // Simulate an external relocation without changing the Space row.
-            [panel setFrameOrigin:NSMakePoint(10,10)];
+            timer.fireDate = NSDate.distantFuture;
+            [panel setFrameOrigin:NSMakePoint(0, CGRectGetHeight(CGDisplayBounds(CGMainDisplayID()))-NSHeight(panel.frame))];
+            [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.08]];
+            CGRect displaced;
+            assert(windowBounds(&displaced));
+            CGRect target = CGDisplayBounds(display);
+            assert(offCenter(CGRectMake(0,0,616,112), target));
+            fprintf(stderr, "before correction %.0f %.0f\n",displaced.origin.x,displaced.origin.y);
+            assert(offCenter(displaced, target));
+            timer.fireDate = NSDate.date;
             [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.45]];
             checkPlacement(display);
             assert(panel == initial);
