@@ -2,7 +2,7 @@ schema_version: 1
 kind: story
 id: S-27
 title: 螢幕拔插與休眠喚醒後自動恢復 Space 快捷鍵
-status: integrated
+status: pending
 description: |-
   目標是讓服務在螢幕配置穩定後自動恢復左 Option + 數字的預覽與方向鍵切換，無須手動重啟或重新授權。
 
@@ -20,6 +20,8 @@ description: |-
 
   2026-12-23 追加實測與確認範圍
   Andrew 回報重啟前再次出現 Option + 1 提示位置偏移且控制鍵失效，原因尚未證實。取消跨次螢幕配置與畫面快取。左 Option + N 當下才重新偵測、排序與確認目標，同一次操作沿用該目標。放鍵釋放面板，完成必要的收尾後清除目標、游標與焦點狀態。配置通知僅用於取消失效的操作，不在背景維護清單。保留原生按鍵放行、S-26 顯示時機與 S-28 固定兩倍方框。
+
+  2026-12-23 S-27 再驗收失敗。兩台面板實際中心皆為 (308,56)，新程序中心正常，方向鍵切換正確。
 refs:
 - S-7
 - S-8
@@ -27,6 +29,8 @@ refs:
 - S-23
 - S-26
 - S-28
+- delivery-18f3c885d89313f8-2374-0
+- C-27
 paths:
 - src/macos
 - src/macos.rs
@@ -38,7 +42,7 @@ depends_on: []
 layer: null
 wave: null
 release: null
-change: C-27
+change: C-29
 changes: []
 owner: null
 required_checks:
@@ -46,6 +50,5 @@ required_checks:
 required_gates: []
 risk: standard
 created_at: 2026-12-22T14:56:50.145Z
-updated_at: 2026-12-23T04:45:53.601Z
-data:
-  delivery: delivery-18f3c885d89313f8-2374-0
+updated_at: 2026-12-23T10:55:52.664Z
+data: {}

@@ -1,0 +1,31 @@
+schema_version: 1
+kind: change
+id: C-29
+title: 配置變動後驗證提示面板的實際位置
+status: accepted
+description: 修正已選到正確目標但提示仍在主螢幕左上角的問題，保留按次選取與原生切換。
+refs:
+- S-7
+- S-24
+- S-26
+- S-28
+paths: []
+depends_on: []
+layer: null
+wave: null
+release: null
+change: null
+changes: []
+owner: null
+required_checks: []
+required_gates: []
+risk: standard
+created_at: 2026-12-23T10:55:52.328Z
+updated_at: 2026-12-23T10:55:52.537Z
+data:
+  acceptance_class: attributed_decision
+  accepted_by: Codex
+  specs:
+  - baseline: 466a4c1e2341c4189fcfe911ee7d4cb2aae54297416d57bed94cffcbd69d8800
+    capability: monitor-selection
+    path: .project-ledger/changes/C-29/specs/monitor-selection/spec.md
