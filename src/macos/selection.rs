@@ -27,6 +27,7 @@ pub(super) struct Selection {
     pub cancelled: bool,
     pub input_epoch: u64,
     left: bool,
+    display_attempted: bool,
     captured: u32,
     focus_requested: bool,
 }
@@ -78,6 +79,7 @@ impl Selection {
             if key.keycode == LEFT_OPTION {
                 self.left = flags & OPTION != 0 && (flags & RIGHT == 0 || flags & LEFT != 0);
                 if !self.left {
+                    self.display_attempted = false;
                     self.selected = None;
                 }
             }
@@ -90,8 +92,8 @@ impl Selection {
             37 => 12, // L (only when a monitor is selected)
             34 => 13, // I: focus the selected display
             14 => 14, // E (only consumed while finishing)
-            0 => 15, // A
-            1 => 16, // S
+            0 => 15,  // A
+            1 => 16,  // S
             code => match DIGITS.iter().position(|&k| k == code) {
                 Some(i) => i,
                 None => return false,
@@ -118,7 +120,16 @@ impl Selection {
                 return true;
             }
         }
-        if key.kind != Kind::Down || !self.left || flags & (OPTION | EXTRA) != OPTION {
+        if key.kind != Kind::Down || !self.left || flags & (OPTION | (EXTRA & !RIGHT)) != OPTION {
+            return false;
+        }
+        // Both Option keys are still a bare Option chord to Hotkeys.
+        // While left Option owns display mode, prevent only L/I fallback.
+        if flags & RIGHT != 0 {
+            if self.display_attempted && matches!(index, 12 | 13) {
+                self.captured |= bit;
+                return true;
+            }
             return false;
         }
         // I is the terminal action. Ignore further shortcut presses while
@@ -132,9 +143,11 @@ impl Selection {
         }
         if index >= 9 {
             let Some(target) = self.selected else {
-                // An aborted display selection still owns its held digit. Do
-                // not reopen Settings or lock the Mac when the user presses I/L.
-                if self.captured & 0x1ff != 0 {
+                // Keep L/I in display mode until left Option-up, even if the
+                // digit was invalid, released, or focus already completed.
+                if self.captured & 0x1ff != 0
+                    || (self.display_attempted && matches!(index, 12 | 13))
+                {
                     self.captured |= bit;
                     return true;
                 }
@@ -160,6 +173,7 @@ impl Selection {
             self.captured |= bit;
             return true;
         }
+        self.display_attempted = true;
         if self.selected.is_some() {
             return false;
         }
@@ -254,7 +268,7 @@ mod tests {
         assert_eq!(s.steps.pop_front().unwrap().key, 34);
         assert!(s.filter(event(34, Up, 0)));
         assert!(s.filter(event(18, Up, 0)));
-        assert!(!s.filter(event(37, Down, OPTION)));
+        assert!(s.filter(event(37, Down, OPTION)));
     }
     #[test]
     fn i_works_without_direction_and_finishes_until_release() {
@@ -278,8 +292,8 @@ mod tests {
         assert!(s.filter(event(37, Up, OPTION)));
         assert!(s.steps.is_empty());
         assert!(s.filter(event(18, Up, OPTION)));
-        assert!(!s.filter(event(34, Down, OPTION)));
-        assert!(!s.filter(event(37, Down, OPTION)));
+        assert!(s.filter(event(34, Down, OPTION)));
+        assert!(s.filter(event(37, Down, OPTION)));
         assert!(s.filter(event(19, Down, OPTION)));
     }
     #[test]
@@ -310,8 +324,8 @@ mod tests {
         }
         assert!(s.steps.is_empty());
         assert!(s.filter(event(18, Up, OPTION)));
-        assert!(!s.filter(event(34, Down, OPTION)));
-        assert!(!s.filter(event(37, Down, OPTION)));
+        assert!(s.filter(event(34, Down, OPTION)));
+        assert!(s.filter(event(37, Down, OPTION)));
     }
     #[test]
     fn layout_change_cancels_and_pairs_release() {

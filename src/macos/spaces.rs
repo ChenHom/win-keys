@@ -55,10 +55,10 @@ impl Settling {
             self.observed = None;
             return None;
         }
-        if let Some((id, since)) = self.observed {
-            if id == space {
-                return (now.duration_since(since) >= FOCUS_STABLE).then_some(space);
-            }
+        if let Some((id, since)) = self.observed
+            && id == space
+        {
+            return (now.duration_since(since) >= FOCUS_STABLE).then_some(space);
         }
         self.observed = Some((space, now));
         None
@@ -98,8 +98,15 @@ fn next(current: Option<u64>, selection: &Selection, ready: bool) -> Action {
 enum FocusPhase {
     #[default]
     Idle,
-    Settling { requested: Instant, epoch: u64 },
-    Verifying { deadline: Instant, next_poll: Instant, epoch: u64 },
+    Settling {
+        requested: Instant,
+        epoch: u64,
+    },
+    Verifying {
+        deadline: Instant,
+        next_poll: Instant,
+        epoch: u64,
+    },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -175,7 +182,11 @@ impl Switcher {
     fn focus_result(&mut self, session: &Session, screens: &mut Screens, success: bool) {
         unsafe { win_keys_cancel_focus() };
         if let Some((press, _)) = self.current {
-            session.shortcuts.borrow_mut().selection.finish_focus(press, success);
+            session
+                .shortcuts
+                .borrow_mut()
+                .selection
+                .finish_focus(press, success);
         }
         self.focus = FocusPhase::Idle;
         if success {
@@ -187,7 +198,13 @@ impl Switcher {
         }
     }
 
-    fn handle_request(&mut self, session: &Session, screens: &mut Screens, status: i32, epoch: u64) {
+    fn handle_request(
+        &mut self,
+        session: &Session,
+        screens: &mut Screens,
+        status: i32,
+        epoch: u64,
+    ) {
         match status {
             1 => {
                 self.handoff_requested = true;
@@ -215,14 +232,24 @@ impl Switcher {
         let now = Instant::now();
         match self.focus {
             FocusPhase::Idle => return false,
-            FocusPhase::Settling { requested, epoch: expected } => {
+            FocusPhase::Settling {
+                requested,
+                epoch: expected,
+            } => {
                 if !same_gesture || epoch != expected {
                     eprintln!("space deferred focus cancelled: newer input");
-                    if same_gesture { self.abort(session, screens); } else { self.finish(false, false); }
+                    if same_gesture {
+                        self.abort(session, screens);
+                    } else {
+                        self.finish(false, false);
+                    }
                     return true;
                 }
                 let space = unsafe { win_keys_destination_space() };
-                if let Some(space) = self.settling.poll(self.last_sent.unwrap(), requested, now, space) {
+                if let Some(space) =
+                    self.settling
+                        .poll(self.last_sent.unwrap(), requested, now, space)
+                {
                     if space == 0 {
                         eprintln!("space deferred focus skipped: target Space not stable");
                         self.focus_result(session, screens, false);
@@ -232,11 +259,20 @@ impl Switcher {
                     }
                 }
             }
-            FocusPhase::Verifying { deadline, next_poll, epoch: expected } => {
-                match verification_action(deadline, next_poll, now, same_gesture, epoch == expected) {
+            FocusPhase::Verifying {
+                deadline,
+                next_poll,
+                epoch: expected,
+            } => {
+                match verification_action(deadline, next_poll, now, same_gesture, epoch == expected)
+                {
                     Verification::Cancel => {
                         eprintln!("space focus verification cancelled: newer input");
-                        if same_gesture { self.abort(session, screens); } else { self.finish(false, false); }
+                        if same_gesture {
+                            self.abort(session, screens);
+                        } else {
+                            self.finish(false, false);
+                        }
                     }
                     Verification::Timeout => {
                         eprintln!("space focus verification timed out");
@@ -321,7 +357,11 @@ impl Switcher {
                         };
                         if epoch != step.input_epoch || press != step.press {
                             eprintln!("space focus skipped: newer input or gesture");
-                            if press == step.press { self.abort(session, screens); } else { self.finish(false, false); }
+                            if press == step.press {
+                                self.abort(session, screens);
+                            } else {
+                                self.finish(false, false);
+                            }
                             break;
                         }
                         if self.sent {
@@ -453,7 +493,10 @@ mod tests {
         let mut s = selected();
         key(&mut s, 38, Down);
         key(&mut s, 34, Down);
-        assert_eq!(next(None, &s, false), Action::Begin(1, macos::monitors::fixture(0).unwrap()));
+        assert_eq!(
+            next(None, &s, false),
+            Action::Begin(1, macos::monitors::fixture(0).unwrap())
+        );
         assert_eq!(next(Some(1), &s, false), Action::Idle);
         let Action::Send(direction) = next(Some(1), &s, true) else {
             panic!()
@@ -477,7 +520,10 @@ mod tests {
     fn direct_i_waits_for_position_without_sending_direction() {
         let mut s = selected();
         key(&mut s, 34, Down);
-        assert_eq!(next(None, &s, false), Action::Begin(1, macos::monitors::fixture(0).unwrap()));
+        assert_eq!(
+            next(None, &s, false),
+            Action::Begin(1, macos::monitors::fixture(0).unwrap())
+        );
         assert_eq!(next(Some(1), &s, false), Action::Idle);
         let Action::Send(focus) = next(Some(1), &s, true) else {
             panic!()
@@ -516,28 +562,52 @@ mod tests {
             let requested = sent + Duration::from_millis(delay);
             let mut wait = Settling::default();
             assert_eq!(wait.poll(sent, requested, requested, 27), None);
-            assert_eq!(wait.poll(sent, requested, requested + Duration::from_millis(119), 27), None);
-            assert_eq!(wait.poll(sent, requested, requested + Duration::from_millis(120), 27), Some(27));
+            assert_eq!(
+                wait.poll(sent, requested, requested + Duration::from_millis(119), 27),
+                None
+            );
+            assert_eq!(
+                wait.poll(sent, requested, requested + Duration::from_millis(120), 27),
+                Some(27)
+            );
         }
         let requested = sent + Duration::from_secs(5);
         let mut wait = Settling::default();
         assert_eq!(wait.poll(sent, requested, requested, 0), None);
-        assert_eq!(wait.poll(sent, requested, requested + FOCUS_TIMEOUT, 0), Some(0));
+        assert_eq!(
+            wait.poll(sent, requested, requested + FOCUS_TIMEOUT, 0),
+            Some(0)
+        );
     }
     #[test]
     fn confirmation_waits_polls_once_per_interval_and_expires() {
         let now = Instant::now();
         let deadline = now + VERIFY_TIMEOUT;
         let next_poll = now + VERIFY_INTERVAL;
-        assert_eq!(verification_action(deadline, next_poll, now, true, true), Verification::Wait);
-        assert_eq!(verification_action(deadline, next_poll, next_poll, true, true), Verification::Poll);
-        assert_eq!(verification_action(deadline, next_poll, deadline, true, true), Verification::Timeout);
+        assert_eq!(
+            verification_action(deadline, next_poll, now, true, true),
+            Verification::Wait
+        );
+        assert_eq!(
+            verification_action(deadline, next_poll, next_poll, true, true),
+            Verification::Poll
+        );
+        assert_eq!(
+            verification_action(deadline, next_poll, deadline, true, true),
+            Verification::Timeout
+        );
     }
     #[test]
     fn new_input_or_selection_cancels_pending_confirmation() {
         let now = Instant::now();
-        assert_eq!(verification_action(now + VERIFY_TIMEOUT, now, now, false, true), Verification::Cancel);
-        assert_eq!(verification_action(now + VERIFY_TIMEOUT, now, now, true, false), Verification::Cancel);
+        assert_eq!(
+            verification_action(now + VERIFY_TIMEOUT, now, now, false, true),
+            Verification::Cancel
+        );
+        assert_eq!(
+            verification_action(now + VERIFY_TIMEOUT, now, now, true, false),
+            Verification::Cancel
+        );
     }
     #[test]
     fn tagged_control_arrows_are_balanced_without_posting() {
